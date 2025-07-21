@@ -1,0 +1,28 @@
+/* src/app/components.css */
+
+/* Search Input Styles */
+.search-input {
+  @apply pl-10 pr-4 py-2 w-64 rounded-lg border;
+}
+
+.search-input-light {
+  @apply bg-white border-gray-200 text-gray-900 placeholder-gray-500;
+}
+
+.search-input-dark {
+  @apply bg-gray-800 border-gray-700 text-gray-100 placeholder-gray-400;
+}
+
+.search-input:focus {
+  @apply ring-2 ring-blue-500 border-blue-500;
+}
+
+/* Progress Bar Styles */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-bar-fill {
+  @apply bg-blue-500 h-2 rounded-full transition-all duration-300;
+  width: var(--progress-width);
+}

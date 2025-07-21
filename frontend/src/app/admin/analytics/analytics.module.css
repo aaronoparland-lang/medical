@@ -1,0 +1,52 @@
+/* Analytics Dashboard Styles */
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+}
+
+.header {
+  @apply mb-8;
+}
+
+.title {
+  @apply text-3xl font-bold text-gray-900 dark:text-white mb-2;
+}
+
+.subtitle {
+  @apply text-gray-600 dark:text-gray-400;
+}
+
+.grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8;
+}
+
+.card {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6;
+}
+
+.cardTitle {
+  @apply text-lg font-semibold text-gray-900 dark:text-white mb-2;
+}
+
+.cardValue {
+  @apply text-3xl font-bold text-blue-600 dark:text-blue-400;
+}
+
+.cardDescription {
+  @apply text-sm text-gray-600 dark:text-gray-400 mt-1;
+}
+
+.chartContainer {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6;
+}
+
+.chartTitle {
+  @apply text-xl font-semibold text-gray-900 dark:text-white mb-4;
+}
+
+.loading {
+  @apply flex items-center justify-center h-64;
+}
+
+.error {
+  @apply text-red-600 dark:text-red-400 text-center p-4;
+}
