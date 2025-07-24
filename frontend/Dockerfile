@@ -12,15 +12,11 @@ WORKDIR /app
 # Copy package files with correct ownership
 COPY --chown=nextjs:nodejs package.json package-lock.json* ./
 
-# Install dependencies with non-root user
-USER nextjs
+# Install dependencies
 RUN npm ci --only=production --ignore-scripts && npm cache clean --force
 
-# Validate environment variables
-COPY --chown=nextjs:nodejs scripts/validate-env.js ./scripts/
-
 # Copy source code
-COPY . .
+COPY --chown=nextjs:nodejs . .
 
 # Build the application
 RUN npm run build
