@@ -25,14 +25,14 @@ async function testBackendDirectly() {
     
     // Test registration
     console.log('📝 Testing direct registration...');
-    const registerResponse = await axios.post(`${config.backend}/v1/auth/register`, testUser);
+    const registerResponse = await axios.post(`${config.backend}/auth/register`, testUser);
     console.log('✅ Registration successful');
     console.log('📊 User:', registerResponse.data.user.email);
     console.log('📊 Token present:', !!registerResponse.data.accessToken);
-    
+
     // Test login
     console.log('🔐 Testing direct login...');
-    const loginResponse = await axios.post(`${config.backend}/v1/auth/login`, {
+    const loginResponse = await axios.post(`${config.backend}/auth/login`, {
       email: testUser.email,
       password: testUser.password
     });
@@ -115,32 +115,32 @@ async function testAuthFlow() {
     };
     
     // Register via backend
-    const registerResponse = await axios.post(`${config.backend}/v1/auth/register`, registerData);
+    const registerResponse = await axios.post(`${config.backend}/auth/register`, registerData);
     const { accessToken, user } = registerResponse.data;
-    
+
     console.log('✅ Registration completed');
     console.log('📊 User ID:', user.id);
     console.log('📊 Email:', user.email);
     console.log('📊 Role:', user.role);
-    
+
     console.log('2️⃣ Testing login flow...');
-    
+
     // Login via backend
-    const loginResponse = await axios.post(`${config.backend}/v1/auth/login`, {
+    const loginResponse = await axios.post(`${config.backend}/auth/login`, {
       email: registerData.email,
       password: registerData.password
     });
-    
+
     const { accessToken: loginToken, user: loginUser } = loginResponse.data;
-    
+
     console.log('✅ Login completed');
     console.log('📊 User ID:', loginUser.id);
     console.log('📊 Token valid:', !!loginToken);
-    
+
     console.log('3️⃣ Testing protected endpoint...');
-    
+
     // Test protected endpoint
-    const protectedResponse = await axios.get(`${config.backend}/v1/auth/protected`, {
+    const protectedResponse = await axios.get(`${config.backend}/auth/protected`, {
       headers: { 'Authorization': `Bearer ${loginToken}` }
     });
     

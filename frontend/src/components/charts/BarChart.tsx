@@ -53,4 +53,4 @@ export const BarChart: React.FC<BarChartProps> = ({ data, title, height = 400 })
       <Bar options={options} data={data} />
     </div>
   );
-}; 
+};

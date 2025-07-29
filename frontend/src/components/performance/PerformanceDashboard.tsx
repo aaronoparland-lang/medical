@@ -10,7 +10,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer
+  ResponsiveContainer,
 } from 'recharts';
 
 interface MetricData {
@@ -31,7 +31,7 @@ export function PerformanceDashboard() {
       const formattedMetrics = allMetrics.map(metric => ({
         timestamp: new Date(metric.timestamp).toLocaleTimeString(),
         value: metric.value,
-        name: metric.name
+        name: metric.name,
       }));
       setMetrics(formattedMetrics);
 
@@ -62,10 +62,7 @@ export function PerformanceDashboard() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {pageLoadMetrics[0] && (
             <>
-              <MetricCard
-                title="Load Time"
-                value={`${pageLoadMetrics[0].loadTime.toFixed(2)}ms`}
-              />
+              <MetricCard title="Load Time" value={`${pageLoadMetrics[0].loadTime.toFixed(2)}ms`} />
               <MetricCard
                 title="First Contentful Paint"
                 value={`${pageLoadMetrics[0].firstContentfulPaint.toFixed(2)}ms`}
@@ -94,12 +91,7 @@ export function PerformanceDashboard() {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Line
-                type="monotone"
-                dataKey="duration"
-                stroke="#8884d8"
-                name="Duration (ms)"
-              />
+              <Line type="monotone" dataKey="duration" stroke="#8884d8" name="Duration (ms)" />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -123,12 +115,8 @@ export function PerformanceDashboard() {
                 <tr key={index}>
                   <td className="px-4 py-2">{resource.name}</td>
                   <td className="px-4 py-2">{resource.type}</td>
-                  <td className="px-4 py-2">
-                    {(resource.size / 1024).toFixed(2)}
-                  </td>
-                  <td className="px-4 py-2">
-                    {resource.loadTime.toFixed(2)}
-                  </td>
+                  <td className="px-4 py-2">{(resource.size / 1024).toFixed(2)}</td>
+                  <td className="px-4 py-2">{resource.loadTime.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -147,12 +135,7 @@ export function PerformanceDashboard() {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Line
-                type="monotone"
-                dataKey="value"
-                stroke="#82ca9d"
-                name="Value"
-              />
+              <Line type="monotone" dataKey="value" stroke="#82ca9d" name="Value" />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -168,4 +151,4 @@ function MetricCard({ title, value }: { title: string; value: string }) {
       <p className="text-2xl font-semibold text-gray-900">{value}</p>
     </div>
   );
-} 
+}

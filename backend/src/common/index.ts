@@ -1,9 +1,13 @@
 export * from './decorators/roles.decorator';
 export * from './guards/roles.guards';
 export * from './interceptors/transform.interceptor';
-import { ExceptionFilter, Catch, ArgumentsHost, HttpException } from '@nestjs/common';
+import {
+  ExceptionFilter,
+  Catch,
+  ArgumentsHost,
+  HttpException,
+} from '@nestjs/common';
 import { Response } from 'express';
-
 
 @Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -18,5 +22,5 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message: exception.message,
     });
   }
-};
+}
 export * from './utils/date.utils';

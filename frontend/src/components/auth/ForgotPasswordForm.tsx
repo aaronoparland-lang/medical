@@ -54,15 +54,13 @@ export const ForgotPasswordForm: React.FC = () => {
           type="email"
           id="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={e => setEmail(e.target.value)}
           className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
           required
         />
       </div>
 
-      {error && (
-        <div className="text-red-500 text-sm">{error}</div>
-      )}
+      {error && <div className="text-red-500 text-sm">{error}</div>}
 
       <RateLimitInfo endpoint="auth/forgot-password" className="mt-2" />
 
@@ -75,4 +73,4 @@ export const ForgotPasswordForm: React.FC = () => {
       </button>
     </form>
   );
-}; 
+};

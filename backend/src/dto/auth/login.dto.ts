@@ -1,14 +1,22 @@
 // src/dto/auth/login.dto.ts
-import { IsEmail, IsNotEmpty, MinLength, IsString, IsBoolean, IsOptional, ValidateIf } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  MinLength,
+  IsString,
+  IsBoolean,
+  IsOptional,
+  ValidateIf,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class LoginDto {
-  @ValidateIf(o => !o.username)
+  @ValidateIf((o) => !o.username)
   @IsEmail()
   @IsNotEmpty()
   email?: string;
 
-  @ValidateIf(o => !o.email)
+  @ValidateIf((o) => !o.email)
   @IsString()
   @IsNotEmpty()
   username?: string;
@@ -22,7 +30,10 @@ export class LoginDto {
   @IsOptional()
   deviceId?: string;
 
-  @ApiProperty({ description: 'Two-factor authentication token', required: false })
+  @ApiProperty({
+    description: 'Two-factor authentication token',
+    required: false,
+  })
   @IsString()
   @IsOptional()
   twoFactorToken?: string;
@@ -36,7 +47,10 @@ export class LoginDto {
   @IsString()
   @IsOptional()
   deviceName?: string;
-  @ApiProperty({ description: 'Device type (mobile, desktop, tablet)', required: false })
+  @ApiProperty({
+    description: 'Device type (mobile, desktop, tablet)',
+    required: false,
+  })
   @IsString()
   @IsOptional()
   deviceType?: string;
@@ -56,7 +70,10 @@ export class LoginDto {
   @IsOptional()
   deviceBrowserVersion?: string;
 
-  @ApiProperty({ description: 'Device push notification token', required: false })
+  @ApiProperty({
+    description: 'Device push notification token',
+    required: false,
+  })
   @IsString()
   @IsOptional()
   deviceToken?: string;
@@ -71,4 +88,3 @@ export class LoginDto {
   @IsOptional()
   ipAddress?: string;
 }
-

@@ -9,7 +9,9 @@ async function bootstrap() {
   const userRepository = app.get(getRepositoryToken(User));
 
   // Check if admin user exists
-  const adminUser = await userRepository.findOne({ where: { email: 'admin@dev.local' } });
+  const adminUser = await userRepository.findOne({
+    where: { email: 'admin@dev.local' },
+  });
 
   if (!adminUser) {
     console.log('Creating admin user...');
@@ -37,4 +39,4 @@ async function bootstrap() {
   await app.close();
 }
 
-bootstrap().catch(console.error); 
+bootstrap().catch(console.error);

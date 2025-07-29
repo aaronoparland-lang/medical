@@ -3,10 +3,14 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies
+# Install system dependencies (including TensorFlow requirements)
 RUN apt-get update && apt-get install -y \
     build-essential \
     gcc \
+    g++ \
+    python3-dev \
+    libhdf5-dev \
+    pkg-config \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

@@ -4,15 +4,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { 
-  BookOpen, 
-  Calendar, 
-  Target, 
-  Award, 
-  Users, 
+import {
+  BookOpen,
+  Calendar,
+  Target,
+  Award,
+  Users,
   BarChart3,
   Menu,
-  X
+  X,
+  Bot,
+  Zap,
 } from 'lucide-react';
 
 export const Navigation = () => {
@@ -23,6 +25,8 @@ export const Navigation = () => {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
     { name: 'Courses', href: '/courses', icon: BookOpen },
+    { name: 'Rapid Review', href: '/rapid-review', icon: Zap, highlight: true },
+    { name: 'AI Tutor', href: '/chat', icon: Bot },
     { name: 'Schedule', href: '/schedule', icon: Calendar },
     { name: 'Goals', href: '/goals', icon: Target },
     { name: 'Achievements', href: '/achievements', icon: Award },
@@ -54,16 +58,21 @@ export const Navigation = () => {
       >
         <div className="pt-20 pb-6 px-4">
           <nav className="space-y-1">
-            {navigation.map((item) => {
+            {navigation.map(item => {
               const Icon = item.icon;
+              const isHighlighted = item.highlight;
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   className={`flex items-center px-3 py-2 text-base font-medium rounded-md ${
                     isActive(item.href)
-                      ? 'bg-blue-50 text-blue-600'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? isHighlighted
+                        ? 'bg-yellow-100 text-yellow-800 border border-yellow-300'
+                        : 'bg-blue-50 text-blue-600'
+                      : isHighlighted
+                        ? 'bg-yellow-50 text-yellow-700 hover:bg-yellow-100 border border-yellow-200'
+                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
@@ -81,20 +90,25 @@ export const Navigation = () => {
         <div className="flex flex-col flex-grow bg-white border-r border-gray-200 pt-5 pb-4 overflow-y-auto">
           <div className="flex items-center flex-shrink-0 px-4">
             <Link href="/" className="text-2xl font-bold text-blue-600">
-              MedTrack
+              MedTrack Hub
             </Link>
           </div>
           <nav className="mt-8 flex-1 px-2 space-y-1">
-            {navigation.map((item) => {
+            {navigation.map(item => {
               const Icon = item.icon;
+              const isHighlighted = item.highlight;
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   className={`flex items-center px-3 py-2 text-sm font-medium rounded-md ${
                     isActive(item.href)
-                      ? 'bg-blue-50 text-blue-600'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? isHighlighted
+                        ? 'bg-yellow-100 text-yellow-800 border border-yellow-300'
+                        : 'bg-blue-50 text-blue-600'
+                      : isHighlighted
+                        ? 'bg-yellow-50 text-yellow-700 hover:bg-yellow-100 border border-yellow-200'
+                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                   }`}
                 >
                   <Icon className="mr-3 h-5 w-5" aria-hidden="true" />
@@ -107,4 +121,4 @@ export const Navigation = () => {
       </div>
     </>
   );
-}; 
+};

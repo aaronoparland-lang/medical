@@ -53,5 +53,3 @@ describe('App Integration Tests', () => {
     expect(screen.getByText(/welcome back, test user/i)).toBeInTheDocument();
   });
 });
-
-

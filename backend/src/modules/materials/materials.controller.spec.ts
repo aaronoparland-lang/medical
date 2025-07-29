@@ -8,22 +8,32 @@ describe('MaterialsController', () => {
 
   const mockMaterialsService = {
     findAll: jest.fn().mockResolvedValue([]),
-    create: jest.fn().mockImplementation((material) => Promise.resolve(material)),
-    findOne: jest.fn().mockImplementation((id) => Promise.resolve({ id, title: 'Test Material' })),
+    create: jest
+      .fn()
+      .mockImplementation((material) => Promise.resolve(material)),
+    findOne: jest
+      .fn()
+      .mockImplementation((id) =>
+        Promise.resolve({ id, title: 'Test Material' }),
+      ),
     remove: jest.fn().mockResolvedValue(undefined),
-    uploadFile: jest.fn().mockImplementation((file, userId, unitId, title, description, type) =>
-      Promise.resolve({
-        id: '1',
-        title,
-        description,
-        type,
-        uploadedBy: { id: userId },
-        unit: { id: unitId }
-      })
-    ),
-    shareMaterial: jest.fn().mockImplementation((materialId, sharedByUserId, sharedWithUserId) =>
-      Promise.resolve({ materialId, sharedByUserId, sharedWithUserId })
-    ),
+    uploadFile: jest
+      .fn()
+      .mockImplementation((file, userId, unitId, title, description, type) =>
+        Promise.resolve({
+          id: '1',
+          title,
+          description,
+          type,
+          uploadedBy: { id: userId },
+          unit: { id: unitId },
+        }),
+      ),
+    shareMaterial: jest
+      .fn()
+      .mockImplementation((materialId, sharedByUserId, sharedWithUserId) =>
+        Promise.resolve({ materialId, sharedByUserId, sharedWithUserId }),
+      ),
   };
 
   const mockMaterial: Partial<Material> = {
@@ -111,7 +121,7 @@ describe('MaterialsController', () => {
         description: 'Test Description',
         type: 'text/plain',
         uploadedBy: { id: '1' },
-        unit: { id: '1' }
+        unit: { id: '1' },
       });
       expect(mockMaterialsService.uploadFile).toHaveBeenCalledWith(
         file,
@@ -131,8 +141,16 @@ describe('MaterialsController', () => {
         sharedByUserId: '1',
         sharedWithUserId: '2',
       });
-      expect(result).toEqual({ materialId: '1', sharedByUserId: '1', sharedWithUserId: '2' });
-      expect(mockMaterialsService.shareMaterial).toHaveBeenCalledWith('1', '1', '2');
+      expect(result).toEqual({
+        materialId: '1',
+        sharedByUserId: '1',
+        sharedWithUserId: '2',
+      });
+      expect(mockMaterialsService.shareMaterial).toHaveBeenCalledWith(
+        '1',
+        '1',
+        '2',
+      );
     });
   });
 });

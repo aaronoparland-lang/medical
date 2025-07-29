@@ -3,14 +3,21 @@ import { UsersService } from './users.service';
 
 @Controller('users')
 export class UsersController {
-    constructor(private readonly usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService) {}
 
-    @Post()
-    async create(@Body() createUserDto: { email: string; username: string; password: string }) {
-        return this.usersService.create(
-            createUserDto.email,
-            createUserDto.username,
-            createUserDto.password,
-        );
-    }
+  @Post()
+  async create(
+    @Body()
+    createUserDto: {
+      email: string;
+      username: string;
+      password: string;
+    },
+  ) {
+    return this.usersService.create(
+      createUserDto.email,
+      createUserDto.username,
+      createUserDto.password,
+    );
+  }
 }

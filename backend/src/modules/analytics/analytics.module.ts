@@ -16,4 +16,4 @@ import { UnitQuizScore } from './unit-quiz-score.entity';
   providers: [AnalyticsService],
   exports: [AnalyticsService],
 })
-export class AnalyticsModule {} 
+export class AnalyticsModule {}

@@ -42,7 +42,7 @@ describe('API (e2e)', () => {
       userAgent: 'test-agent',
       deviceOs: 'test-os',
       deviceBrowser: 'test-browser',
-      deviceBrowserVersion: 'test-version'
+      deviceBrowserVersion: 'test-version',
     });
     authToken = accessToken;
   });

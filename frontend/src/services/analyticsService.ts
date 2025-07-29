@@ -62,7 +62,7 @@ class AnalyticsService {
     const token = await getAuthToken();
     const response = await fetch(`${this.baseUrl}${endpoint}`, {
       headers: {
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
     });
@@ -91,4 +91,4 @@ class AnalyticsService {
   }
 }
 
-export const analyticsService = new AnalyticsService(); 
+export const analyticsService = new AnalyticsService();

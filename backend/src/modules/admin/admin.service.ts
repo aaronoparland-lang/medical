@@ -31,4 +31,4 @@ export class AdminService {
     await this.usersRepository.update(id, userData);
     return this.getUserById(id);
   }
-} 
+}

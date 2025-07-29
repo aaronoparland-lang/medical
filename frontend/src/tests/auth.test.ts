@@ -116,8 +116,9 @@ describe('Authentication Module', () => {
     });
 
     it('should reject forgot password for non-existent user', async () => {
-      await expect(mockApiService.forgotPassword('nonexistent@example.com'))
-        .rejects.toThrow('User not found');
+      await expect(mockApiService.forgotPassword('nonexistent@example.com')).rejects.toThrow(
+        'User not found'
+      );
     });
 
     it('should handle password reset with valid token', async () => {
@@ -128,8 +129,9 @@ describe('Authentication Module', () => {
     });
 
     it('should reject password reset with invalid token', async () => {
-      await expect(mockApiService.resetPassword('invalid-token', 'newPassword123'))
-        .rejects.toThrow('Invalid or expired reset token');
+      await expect(mockApiService.resetPassword('invalid-token', 'newPassword123')).rejects.toThrow(
+        'Invalid or expired reset token'
+      );
     });
   });
 });

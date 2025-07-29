@@ -1,6 +1,6 @@
 /**
  * Users Module Tests
- * 
+ *
  * This file contains tests for the users module.
  */
 
@@ -29,7 +29,7 @@ const usersService = {
       return mockApiService.getUsers();
     }
   },
-  
+
   async createUser(userData: any) {
     try {
       const response = await api.post('/users', userData);
@@ -38,7 +38,7 @@ const usersService = {
       console.warn('Error creating user via API, using mock data:', error);
       return mockApiService.createUser(userData);
     }
-  }
+  },
 };
 
 describe('Users Module', () => {
@@ -52,12 +52,12 @@ describe('Users Module', () => {
         { id: '1', username: 'user1', email: 'user1@example.com' },
         { id: '2', username: 'user2', email: 'user2@example.com' },
       ];
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockUsers });
-      
+
       const users = await usersService.getUsers();
-      
+
       expect(api.get).toHaveBeenCalledWith('/users');
       expect(users).toEqual(mockUsers);
     });
@@ -65,12 +65,12 @@ describe('Users Module', () => {
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockGetUsers = vi.spyOn(mockApiService, 'getUsers');
-      
+
       const users = await usersService.getUsers();
-      
+
       expect(api.get).toHaveBeenCalledWith('/users');
       expect(mockGetUsers).toHaveBeenCalled();
       expect(users.length).toBeGreaterThan(0);
@@ -84,18 +84,18 @@ describe('Users Module', () => {
         email: 'newuser@example.com',
         password: 'password123',
       };
-      
+
       const mockResponse = {
         id: '3',
         username: 'newuser',
         email: 'newuser@example.com',
       };
-      
+
       // Mock successful API response
       (api.post as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await usersService.createUser(userData);
-      
+
       expect(api.post).toHaveBeenCalledWith('/users', userData);
       expect(result).toEqual(mockResponse);
     });
@@ -106,15 +106,15 @@ describe('Users Module', () => {
         email: 'newuser@example.com',
         password: 'password123',
       };
-      
+
       // Mock API failure
       (api.post as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockCreateUser = vi.spyOn(mockApiService, 'createUser');
-      
+
       const result = await usersService.createUser(userData);
-      
+
       expect(api.post).toHaveBeenCalledWith('/users', userData);
       expect(mockCreateUser).toHaveBeenCalledWith(userData);
       expect(result.username).toBe(userData.username);
@@ -124,7 +124,7 @@ describe('Users Module', () => {
   describe('Mock API Users', () => {
     it('should return users from mock API', async () => {
       const users = await mockApiService.getUsers();
-      
+
       expect(users).toBeDefined();
       expect(Array.isArray(users)).toBe(true);
       expect(users.length).toBeGreaterThan(0);
@@ -139,9 +139,9 @@ describe('Users Module', () => {
         email: 'test@example.com',
         password: 'password123',
       };
-      
+
       const user = await mockApiService.createUser(userData);
-      
+
       expect(user).toBeDefined();
       expect(user.id).toBeDefined();
       expect(user.username).toBe(userData.username);

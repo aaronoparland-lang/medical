@@ -1,6 +1,6 @@
-"use client";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+'use client';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export default function UnitQuizPage({ params }) {
   const { unitId } = params;
@@ -25,11 +25,11 @@ export default function UnitQuizPage({ params }) {
     setAnswers(a => ({ ...a, [qid]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     const res = await fetch(`/api/quiz/unit/${unitId}/submit`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ answers }),
     });
     const data = await res.json();
@@ -40,7 +40,7 @@ export default function UnitQuizPage({ params }) {
     return (
       <div>
         <h2>Your Score: {result.score}%</h2>
-        <p>{result.passed ? "Passed!" : "Try again for mastery."}</p>
+        <p>{result.passed ? 'Passed!' : 'Try again for mastery.'}</p>
         {result.feedback && <div>{result.feedback}</div>}
       </div>
     );
@@ -68,7 +68,9 @@ export default function UnitQuizPage({ params }) {
           ))}
         </div>
       ))}
-      <button type="submit" className="btn-primary">Submit Quiz</button>
+      <button type="submit" className="btn-primary">
+        Submit Quiz
+      </button>
     </form>
   );
-} 
+}

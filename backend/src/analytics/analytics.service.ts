@@ -1,19 +1,22 @@
-import { Injectable } from "@nestjs/common";
-import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
-import { Progress } from "../entities/progress.entity";
-import { UserResponse } from "../entities/user-response.entity";
+/* eslint-disable prettier/prettier */
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Progress } from '../entities/progress.entity';
+import { UserResponse } from '../entities/user-response.entity';
 import { StudyEvent } from '../entities/study-event.entity';
 import { Flashcard } from '../entities/flashcard.entity';
 import { QuizAttempt } from '../entities/quiz-attempt.entity';
-import * as tf from '@tensorflow/tfjs-node';
 import * as fs from 'fs';
 import * as path from 'path';
 
 @Injectable()
 export class AnalyticsService {
-  private predictionModel: tf.LayersModel;
-  private readonly modelPath = path.join(process.cwd(), 'models', 'performance-prediction');
+  private readonly modelPath = path.join(
+    process.cwd(),
+    'models',
+    'performance-prediction',
+  );
 
   constructor(
     @InjectRepository(Progress)
@@ -27,44 +30,22 @@ export class AnalyticsService {
     @InjectRepository(QuizAttempt)
     private quizAttemptRepository: Repository<QuizAttempt>,
   ) {
-    this.initializeModel();
+    // Model initialization removed - using statistical methods instead
   }
 
-  private async initializeModel() {
-    try {
-      // Ensure model directory exists
-      if (!fs.existsSync(this.modelPath)) {
-        fs.mkdirSync(this.modelPath, { recursive: true });
-      }
+  // Statistical prediction methods (replacing TensorFlow)
+  private calculateStatisticalPrediction(features: number[]): number {
+    // Simple weighted average prediction based on historical performance
+    const weights = [0.3, 0.25, 0.2, 0.15, 0.1]; // Recent performance weighted more heavily
+    let weightedSum = 0;
+    let totalWeight = 0;
 
-      const modelJsonPath = path.join(this.modelPath, 'model.json');
-      if (fs.existsSync(modelJsonPath)) {
-        // Load model from local file system
-        const modelJson = fs.readFileSync(modelJsonPath, 'utf8');
-        const modelData = JSON.parse(modelJson);
-        // For now, create a new model instead of loading from memory
-        // TODO: Implement proper model persistence
-        this.predictionModel = this.createPredictionModel();
-      } else {
-        // Create new model if it doesn't exist
-        this.predictionModel = this.createPredictionModel();
-        // TODO: Implement model saving
-        console.log('Model created successfully');
-      }
-    } catch (error) {
-      console.error('Error initializing model:', error);
-      this.predictionModel = this.createPredictionModel();
+    for (let i = 0; i < Math.min(features.length, weights.length); i++) {
+      weightedSum += features[i] * weights[i];
+      totalWeight += weights[i];
     }
-  }
 
-  private createPredictionModel(): tf.LayersModel {
-    const model = tf.sequential();
-    model.add(tf.layers.dense({ units: 64, activation: 'relu', inputShape: [10] }));
-    model.add(tf.layers.dropout({ rate: 0.2 }));
-    model.add(tf.layers.dense({ units: 32, activation: 'relu' }));
-    model.add(tf.layers.dense({ units: 1, activation: 'sigmoid' }));
-    model.compile({ optimizer: 'adam', loss: 'meanSquaredError' });
-    return model;
+    return totalWeight > 0 ? weightedSum / totalWeight : 0.5;
   }
 
   async trackEvent(eventData: {
@@ -82,19 +63,21 @@ export class AnalyticsService {
     return this.studyEventRepository.save(event);
   }
 
-  async batchTrackEvents(events: Array<{
-    user_id: string;
-    event_type: string;
-    data: any;
-    timestamp: string;
-  }>) {
-    const studyEvents = events.map(event => 
+  async batchTrackEvents(
+    events: Array<{
+      user_id: string;
+      event_type: string;
+      data: any;
+      timestamp: string;
+    }>,
+  ) {
+    const studyEvents = events.map((event) =>
       this.studyEventRepository.create({
         user_id: event.user_id,
         event_type: event.event_type,
         data: event.data,
         timestamp: new Date(event.timestamp),
-      })
+      }),
     );
     return this.studyEventRepository.save(studyEvents);
   }
@@ -108,7 +91,9 @@ export class AnalyticsService {
     const now = new Date();
     const metrics = {
       totalCards: flashcards.length,
-      cardsDue: flashcards.filter((card: Flashcard) => new Date(card.next_review) <= now).length,
+      cardsDue: flashcards.filter(
+        (card: Flashcard) => new Date(card.next_review) <= now,
+      ).length,
       averageInterval: this.calculateAverageInterval(flashcards),
       successRate: this.calculateSuccessRate(flashcards),
       quizPerformance: this.calculateQuizPerformance(quizAttempts),
@@ -120,11 +105,10 @@ export class AnalyticsService {
 
   async generatePredictions(user_id: string) {
     const features = await this.extractFeatures(user_id);
-    const prediction = await this.predictionModel.predict(tf.tensor2d([features])) as tf.Tensor;
-    const predictionValue = await prediction.data();
+    const prediction = this.calculateStatisticalPrediction(features);
 
     return {
-      predictedSuccessRate: predictionValue[0],
+      predictedSuccessRate: prediction,
       confidence: this.calculateConfidence(features),
       recommendedStudyTime: this.calculateRecommendedStudyTime(features),
     };
@@ -154,24 +138,38 @@ export class AnalyticsService {
     return {
       studySchedule: this.generateStudySchedule(metrics, patterns),
       focusAreas: this.identifyFocusAreas(metrics),
-      improvementTips: this.generateImprovementTips(metrics, patterns, predictions),
+      improvementTips: this.generateImprovementTips(
+        metrics,
+        patterns,
+        predictions,
+      ),
     };
   }
 
   private calculateAverageInterval(flashcards: Flashcard[]): number {
     if (flashcards.length === 0) return 0;
-    return flashcards.reduce((sum, card) => sum + card.interval, 0) / flashcards.length;
+    return (
+      flashcards.reduce((sum, card) => sum + card.interval, 0) /
+      flashcards.length
+    );
   }
 
   private calculateSuccessRate(flashcards: Flashcard[]): number {
     if (flashcards.length === 0) return 0;
-    return flashcards.reduce((sum, card) => sum + (card.correct_streak > 0 ? 1 : 0), 0) / flashcards.length;
+    return (
+      flashcards.reduce(
+        (sum, card) => sum + (card.correct_streak > 0 ? 1 : 0),
+        0,
+      ) / flashcards.length
+    );
   }
 
   private calculateQuizPerformance(attempts: QuizAttempt[]): any {
     if (attempts.length === 0) return { averageScore: 0, totalAttempts: 0 };
-    
-    const averageScore = attempts.reduce((sum, attempt) => sum + attempt.score, 0) / attempts.length;
+
+    const averageScore =
+      attempts.reduce((sum, attempt) => sum + attempt.score, 0) /
+      attempts.length;
     return {
       averageScore,
       totalAttempts: attempts.length,
@@ -280,7 +278,11 @@ export class AnalyticsService {
     return ['Topic A', 'Topic B'];
   }
 
-  private generateImprovementTips(metrics: any, patterns: any, predictions: any): string[] {
+  private generateImprovementTips(
+    metrics: any,
+    patterns: any,
+    predictions: any,
+  ): string[] {
     // Implement improvement tips generation
     return [
       'Focus on reviewing difficult topics',
@@ -292,7 +294,8 @@ export class AnalyticsService {
   private calculateImprovement(attempts: QuizAttempt[]): number {
     if (attempts.length < 2) return 0;
     const recentAttempts = attempts.slice(-5);
-    const improvement = recentAttempts[recentAttempts.length - 1].score - recentAttempts[0].score;
+    const improvement =
+      recentAttempts[recentAttempts.length - 1].score - recentAttempts[0].score;
     return improvement;
   }
 }

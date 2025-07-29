@@ -18,7 +18,10 @@ export class SyncService {
 
   async syncBulk(userId: string, syncData: SyncBulkDto) {
     const results = {
-      quiz_attempts: await this.processQuizAttempts(userId, syncData.quizAttempts),
+      quiz_attempts: await this.processQuizAttempts(
+        userId,
+        syncData.quizAttempts,
+      ),
       progress: await this.processProgress(userId, syncData.progress),
     };
 
@@ -139,10 +142,10 @@ export class SyncService {
       },
       pendingChanges: {
         quiz_attempts: await this.quizAttemptRepository.count({
-          where: { user: { id: userId } }
+          where: { user: { id: userId } },
         }),
         progress: await this.progressRepository.count({
-          where: { user: { id: userId } }
+          where: { user: { id: userId } },
         }),
       },
     };
@@ -151,7 +154,7 @@ export class SyncService {
   async syncUserProgress(userId: string): Promise<void> {
     const unsyncedProgress = await this.progressRepository.find({
       where: { user: { id: userId } },
-      relations: ['user', 'material']
+      relations: ['user', 'material'],
     });
 
     for (const progress of unsyncedProgress) {
@@ -160,4 +163,4 @@ export class SyncService {
       await this.progressRepository.save(progress);
     }
   }
-} 
+}

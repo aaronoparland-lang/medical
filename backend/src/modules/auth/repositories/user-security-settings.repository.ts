@@ -17,7 +17,9 @@ export class UserSecuritySettingsRepository extends BaseRepository<UserSecurityS
     return this.repository.create(data);
   }
 
-  async save(entity: UserSecuritySettings | DeepPartial<UserSecuritySettings>): Promise<UserSecuritySettings> {
+  async save(
+    entity: UserSecuritySettings | DeepPartial<UserSecuritySettings>,
+  ): Promise<UserSecuritySettings> {
     const saved = await this.repository.save(entity);
     return Array.isArray(saved) ? saved[0] : saved;
   }

@@ -67,7 +67,12 @@ export class MetricsService {
   }
 
   // Increment error counter
-  incrementErrorCounter(method: string, path: string, status: number, error: string): void {
+  incrementErrorCounter(
+    method: string,
+    path: string,
+    status: number,
+    error: string,
+  ): void {
     // this.errorCounter.inc({ method, path, status, error });
     console.log(`Error: ${method} ${path} - ${status} - ${error}`);
   }

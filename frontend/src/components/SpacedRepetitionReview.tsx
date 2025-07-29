@@ -19,14 +19,9 @@ export function SpacedRepetitionReview({
   answer,
 }: SpacedRepetitionReviewProps) {
   const { data: session } = useSession();
-  const {
-    currentCard,
-    stats,
-    isLoading,
-    error,
-    rateCard,
-    createCard,
-  } = useSpacedRepetition(session?.user?.id || '');
+  const { currentCard, stats, isLoading, error, rateCard, createCard } = useSpacedRepetition(
+    session?.user?.id || ''
+  );
 
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -43,9 +38,7 @@ export function SpacedRepetitionReview({
   if (error) {
     return (
       <Alert variant="destructive">
-        <AlertDescription>
-          {error.message}
-        </AlertDescription>
+        <AlertDescription>{error.message}</AlertDescription>
       </Alert>
     );
   }
@@ -81,9 +74,7 @@ export function SpacedRepetitionReview({
           <div className="text-sm font-medium text-gray-500">Next Review</div>
           <div className="flex items-center space-x-1 text-sm text-gray-500">
             <Clock className="h-4 w-4" />
-            <span>
-              {currentCard.nextReview.toLocaleDateString()}
-            </span>
+            <span>{currentCard.nextReview.toLocaleDateString()}</span>
           </div>
         </div>
       </div>
@@ -91,13 +82,13 @@ export function SpacedRepetitionReview({
       <Card className="p-6">
         <div className="space-y-4">
           <h2 className="text-xl font-semibold">{question}</h2>
-          
+
           {showAnswer ? (
             <div className="space-y-4">
               <div className="p-4 bg-gray-50 rounded-lg">
                 <p className="text-gray-700">{answer}</p>
               </div>
-              
+
               <div className="flex justify-between space-x-4">
                 <Button
                   variant="outline"
@@ -134,10 +125,7 @@ export function SpacedRepetitionReview({
               </div>
             </div>
           ) : (
-            <Button
-              className="w-full"
-              onClick={() => setShowAnswer(true)}
-            >
+            <Button className="w-full" onClick={() => setShowAnswer(true)}>
               Show Answer
             </Button>
           )}
@@ -145,4 +133,4 @@ export function SpacedRepetitionReview({
       </Card>
     </div>
   );
-} 
+}

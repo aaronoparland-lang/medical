@@ -72,7 +72,7 @@ class SpacedRepetitionService {
     if (!this.db) await this.init();
     const tx = this.db!.transaction('flashcards', 'readwrite');
     const card = await tx.store.get(cardId);
-    
+
     if (!card) return null;
 
     // SM-2 Algorithm
@@ -149,4 +149,4 @@ class SpacedRepetitionService {
   }
 }
 
-export const spacedRepetition = new SpacedRepetitionService(); 
+export const spacedRepetition = new SpacedRepetitionService();

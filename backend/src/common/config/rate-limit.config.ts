@@ -35,4 +35,4 @@ export const getRateLimitKey = (req: any): string => {
   }
 
   return key;
-}; 
+};

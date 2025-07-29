@@ -26,24 +26,24 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
   progress: [],
   isLoading: false,
   error: null,
-  
+
   fetchUserProgress: async () => {
     try {
       set({ isLoading: true, error: null });
       const userId = localStorage.getItem('userId'); // Get from auth store in real app
       if (!userId) throw new Error('User not authenticated');
-      
+
       const progress = await syncService.getProgress(userId);
       set({ progress, isLoading: false });
     } catch (error: any) {
-      set({ 
+      set({
         error: error.message || 'Failed to fetch progress',
-        isLoading: false 
+        isLoading: false,
       });
     }
   },
-  
-  updateProgress: async (progressData) => {
+
+  updateProgress: async progressData => {
     try {
       set({ isLoading: true, error: null });
       const userId = localStorage.getItem('userId'); // Get from auth store in real app
@@ -57,33 +57,33 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
       };
 
       await syncService.saveProgress(progressToSave);
-      
-      const updatedProgress = get().progress.map(p => 
+
+      const updatedProgress = get().progress.map(p =>
         p.id === progressToSave.id ? progressToSave : p
       );
-      
+
       if (!updatedProgress.find(p => p.id === progressToSave.id)) {
         updatedProgress.push(progressToSave as Progress);
       }
-      
+
       set({ progress: updatedProgress, isLoading: false });
     } catch (error: any) {
-      set({ 
+      set({
         error: error.message || 'Failed to update progress',
-        isLoading: false 
+        isLoading: false,
       });
     }
   },
-  
-  getProgressForCourse: (courseId) => {
+
+  getProgressForCourse: courseId => {
     return get().progress.filter(p => p.courseId === courseId);
   },
-  
-  getCompletionPercentage: (courseId) => {
+
+  getCompletionPercentage: courseId => {
     const courseProgress = get().getProgressForCourse(courseId);
     if (courseProgress.length === 0) return 0;
-    
+
     const completedUnits = courseProgress.filter(p => p.status === 'completed').length;
     return Math.round((completedUnits / courseProgress.length) * 100);
-  }
+  },
 }));

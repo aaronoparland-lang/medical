@@ -1,4 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Unique } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  CreateDateColumn,
+  UpdateDateColumn,
+  Unique,
+} from 'typeorm';
 import { User } from '../../entities/user.entity';
 import { Unit } from '../../entities/unit.entity';
 
@@ -25,4 +33,4 @@ export class UnitQuizScore {
 
   @UpdateDateColumn()
   updatedAt: Date;
-} 
+}

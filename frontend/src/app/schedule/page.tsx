@@ -34,8 +34,20 @@ export default function SchedulePage() {
             id: '1',
             title: 'Anatomy Lecture',
             description: 'Introduction to the skeletal system',
-            date: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate(), 10, 0),
-            endDate: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate(), 12, 0),
+            date: new Date(
+              currentDate.getFullYear(),
+              currentDate.getMonth(),
+              currentDate.getDate(),
+              10,
+              0
+            ),
+            endDate: new Date(
+              currentDate.getFullYear(),
+              currentDate.getMonth(),
+              currentDate.getDate(),
+              12,
+              0
+            ),
             type: 'lecture',
             location: 'Room 101',
             instructor: 'Dr. Sarah Johnson',
@@ -60,14 +72,22 @@ export default function SchedulePage() {
     return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   };
 
-  const getEventBadgeVariant = (type: string): "default" | "secondary" | "outline" | "destructive" => {
+  const getEventBadgeVariant = (
+    type: string
+  ): 'default' | 'secondary' | 'outline' | 'destructive' => {
     switch (type?.toLowerCase()) {
-      case 'lecture': return 'default';
-      case 'lab': return 'secondary';
-      case 'discussion': return 'outline';
-      case 'seminar': return 'destructive';
-      case 'study': return 'outline';
-      default: return 'outline';
+      case 'lecture':
+        return 'default';
+      case 'lab':
+        return 'secondary';
+      case 'discussion':
+        return 'outline';
+      case 'seminar':
+        return 'destructive';
+      case 'study':
+        return 'outline';
+      default:
+        return 'outline';
     }
   };
 
@@ -107,17 +127,20 @@ export default function SchedulePage() {
 
   const getFilteredEvents = () => {
     if (view === 'day') {
-      return events.filter(event => 
-        event.date.getDate() === currentDate.getDate() &&
-        event.date.getMonth() === currentDate.getMonth() &&
-        event.date.getFullYear() === currentDate.getFullYear()
+      return events.filter(
+        event =>
+          event.date.getDate() === currentDate.getDate() &&
+          event.date.getMonth() === currentDate.getMonth() &&
+          event.date.getFullYear() === currentDate.getFullYear()
       );
     } else if (view === 'week') {
       const startOfWeek = weekDays[0];
       const endOfWeek = weekDays[6];
-      return events.filter(event => 
-        event.date >= startOfWeek &&
-        event.date <= new Date(endOfWeek.getFullYear(), endOfWeek.getMonth(), endOfWeek.getDate(), 23, 59, 59)
+      return events.filter(
+        event =>
+          event.date >= startOfWeek &&
+          event.date <=
+            new Date(endOfWeek.getFullYear(), endOfWeek.getMonth(), endOfWeek.getDate(), 23, 59, 59)
       );
     }
     return events;
@@ -156,18 +179,32 @@ export default function SchedulePage() {
           </Button>
         </div>
         <h2 className="text-lg font-medium">
-          {view === 'day' ? formatDate(currentDate) : 
-           view === 'week' ? `${formatDate(weekDays[0])} - ${formatDate(weekDays[6])}` :
-           currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          {view === 'day'
+            ? formatDate(currentDate)
+            : view === 'week'
+              ? `${formatDate(weekDays[0])} - ${formatDate(weekDays[6])}`
+              : currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
         </h2>
         <div className="flex items-center space-x-2">
-          <Button variant={view === 'day' ? "default" : "secondary"} size="sm" onClick={() => setView('day')}>
+          <Button
+            variant={view === 'day' ? 'default' : 'secondary'}
+            size="sm"
+            onClick={() => setView('day')}
+          >
             Day
           </Button>
-          <Button variant={view === 'week' ? "default" : "secondary"} size="sm" onClick={() => setView('week')}>
+          <Button
+            variant={view === 'week' ? 'default' : 'secondary'}
+            size="sm"
+            onClick={() => setView('week')}
+          >
             Week
           </Button>
-          <Button variant={view === 'month' ? "default" : "secondary"} size="sm" onClick={() => setView('month')}>
+          <Button
+            variant={view === 'month' ? 'default' : 'secondary'}
+            size="sm"
+            onClick={() => setView('month')}
+          >
             Month
           </Button>
         </div>
@@ -175,18 +212,20 @@ export default function SchedulePage() {
 
       {view === 'week' && (
         <div className="grid grid-cols-7 gap-2 mb-4">
-          {weekDays.map((day) => (
-            <div 
+          {weekDays.map(day => (
+            <div
               key={day.toISOString()}
               className={`text-center p-2 rounded-lg ${
-                day.getDate() === new Date().getDate() && 
-                day.getMonth() === new Date().getMonth() && 
-                day.getFullYear() === new Date().getFullYear() 
-                  ? 'bg-blue-100' 
+                day.getDate() === new Date().getDate() &&
+                day.getMonth() === new Date().getMonth() &&
+                day.getFullYear() === new Date().getFullYear()
+                  ? 'bg-blue-100'
                   : 'bg-white'
               }`}
             >
-              <div className="text-xs text-gray-500">{day.toLocaleDateString('en-US', { weekday: 'short' })}</div>
+              <div className="text-xs text-gray-500">
+                {day.toLocaleDateString('en-US', { weekday: 'short' })}
+              </div>
               <div className="text-lg font-medium">{day.getDate()}</div>
             </div>
           ))}
@@ -198,15 +237,17 @@ export default function SchedulePage() {
           <Calendar className="h-12 w-12 mx-auto text-gray-400" />
           <h3 className="mt-2 text-lg font-medium text-gray-900">No events scheduled</h3>
           <p className="mt-1 text-sm text-gray-500">
-            {view === 'day' ? 'There are no events scheduled for today.' :
-             view === 'week' ? 'There are no events scheduled for this week.' :
-             'There are no events scheduled for this month.'}
+            {view === 'day'
+              ? 'There are no events scheduled for today.'
+              : view === 'week'
+                ? 'There are no events scheduled for this week.'
+                : 'There are no events scheduled for this month.'}
           </p>
         </div>
       ) : (
         <div className="space-y-4">
           {view === 'day' ? (
-            filteredEvents.map((event) => (
+            filteredEvents.map(event => (
               <Card key={event.id} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-4">
                   <div className="flex items-start">
@@ -233,18 +274,19 @@ export default function SchedulePage() {
             ))
           ) : (
             <div>
-              {weekDays.map((day) => {
-                const dayEvents = events.filter(event => 
-                  event.date.getDate() === day.getDate() &&
-                  event.date.getMonth() === day.getMonth() &&
-                  event.date.getFullYear() === day.getFullYear()
+              {weekDays.map(day => {
+                const dayEvents = events.filter(
+                  event =>
+                    event.date.getDate() === day.getDate() &&
+                    event.date.getMonth() === day.getMonth() &&
+                    event.date.getFullYear() === day.getFullYear()
                 );
                 if (dayEvents.length === 0) return null;
                 return (
                   <div key={day.toISOString()} className="mb-6">
                     <h3 className="text-lg font-medium mb-2">{formatDate(day)}</h3>
                     <div className="space-y-2">
-                      {dayEvents.map((event) => (
+                      {dayEvents.map(event => (
                         <Card key={event.id} className="hover:shadow-md transition-shadow">
                           <CardContent className="p-3">
                             <div className="flex items-center">
@@ -255,7 +297,8 @@ export default function SchedulePage() {
                                 <div className="flex items-center justify-between">
                                   <h4 className="font-medium">{event.title}</h4>
                                   <Badge variant={getEventBadgeVariant(event.type)}>
-                                    {event.type?.charAt(0).toUpperCase() + event.type?.slice(1) || 'Event'}
+                                    {event.type?.charAt(0).toUpperCase() + event.type?.slice(1) ||
+                                      'Event'}
                                   </Badge>
                                 </div>
                                 <div className="text-xs text-gray-500">{event.location}</div>

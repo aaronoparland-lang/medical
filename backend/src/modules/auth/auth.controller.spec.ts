@@ -7,17 +7,28 @@ describe('AuthController', () => {
   let controller: AuthController;
 
   const mockAuthService = {
-    login: jest.fn().mockResolvedValue({ id: '1', username: 'testuser', token: 'jwt-token' }),
-    register: jest.fn().mockResolvedValue({ id: '1', email: 'test@example.com', username: 'testuser', role: 'student' }),
+    login: jest
+      .fn()
+      .mockResolvedValue({ id: '1', username: 'testuser', token: 'jwt-token' }),
+    register: jest
+      .fn()
+      .mockResolvedValue({
+        id: '1',
+        email: 'test@example.com',
+        username: 'testuser',
+        role: 'student',
+      }),
   };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       imports: [
-        ThrottlerModule.forRoot([{
-          ttl: 60,
-          limit: 10,
-        }]),
+        ThrottlerModule.forRoot([
+          {
+            ttl: 60,
+            limit: 10,
+          },
+        ]),
       ],
       controllers: [AuthController],
       providers: [

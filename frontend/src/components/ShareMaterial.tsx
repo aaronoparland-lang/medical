@@ -1,20 +1,26 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-export default function ShareMaterial({ materialId, userId }: { materialId: string; userId: string }) {
-  const [sharedWithUserId, setSharedWithUserId] = useState("");
+export default function ShareMaterial({
+  materialId,
+  userId,
+}: {
+  materialId: string;
+  userId: string;
+}) {
+  const [sharedWithUserId, setSharedWithUserId] = useState('');
 
   const handleShare = async () => {
-    const res = await fetch("/api/materials/share", {
-      method: "POST",
+    const res = await fetch('/api/materials/share', {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
       body: JSON.stringify({ materialId, sharedByUserId: userId, sharedWithUserId }),
     });
     if (res.ok) {
-      alert("Material shared!");
-      setSharedWithUserId("");
+      alert('Material shared!');
+      setSharedWithUserId('');
     }
   };
 
@@ -23,11 +29,14 @@ export default function ShareMaterial({ materialId, userId }: { materialId: stri
       <h2 className="text-xl font-semibold mb-2">Share Material</h2>
       <input
         value={sharedWithUserId}
-        onChange={(e) => setSharedWithUserId(e.target.value)}
+        onChange={e => setSharedWithUserId(e.target.value)}
         placeholder="User ID to share with"
         className="w-full p-2 border rounded mb-4"
       />
-      <button onClick={handleShare} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+      <button
+        onClick={handleShare}
+        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+      >
         Share
       </button>
     </div>

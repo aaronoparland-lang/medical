@@ -1,38 +1,55 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany, ManyToOne, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  ManyToOne,
+  CreateDateColumn,
+  UpdateDateColumn,
+  JoinColumn,
+} from 'typeorm';
 import { Material } from './materials.entity';
 import { Progress } from './progress.entity';
 import { Topic } from './topic.entity';
 import { UnitQuiz } from './unit-quiz.entity';
+import { Course } from './course.entity';
 
 @Entity('units')
 export class Unit {
-    @PrimaryGeneratedColumn('uuid')
-    id: string;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-    @Column()
-    title: string;
+  @Column()
+  title: string;
 
-    @Column('text')
-    description: string;
+  @Column('text')
+  description: string;
 
-    @Column()
-    order_index: number;
+  @Column()
+  order_index: number;
 
-    @ManyToOne(() => Topic, (topic: Topic) => topic.units, { nullable: true })
-    topic: Topic;
+  @Column({ type: 'uuid', nullable: true })
+  course_id: string;
 
-    @OneToMany(() => Material, (material: Material) => material.unit)
-    materials: Material[];
+  @ManyToOne(() => Course, (course) => course.units, { nullable: true })
+  @JoinColumn({ name: 'course_id' })
+  course: Course;
 
-    @OneToMany(() => Progress, (progress: Progress) => progress.unit)
-    progress: Progress[];
+  @ManyToOne(() => Topic, (topic: Topic) => topic.units, { nullable: true })
+  topic: Topic;
 
-    @OneToMany(() => UnitQuiz, (quiz: UnitQuiz) => quiz.unit)
-    unitQuizzes: UnitQuiz[];
+  @OneToMany(() => Material, (material: Material) => material.unit)
+  materials: Material[];
 
-    @CreateDateColumn()
-    created_at: Date;
+  @OneToMany(() => Progress, (progress: Progress) => progress.unit)
+  progress: Progress[];
 
-    @UpdateDateColumn()
-    updated_at: Date;
+  @OneToMany(() => UnitQuiz, (quiz: UnitQuiz) => quiz.unit)
+  unitQuizzes: UnitQuiz[];
+
+  @CreateDateColumn()
+  created_at: Date;
+
+  @UpdateDateColumn()
+  updated_at: Date;
 }

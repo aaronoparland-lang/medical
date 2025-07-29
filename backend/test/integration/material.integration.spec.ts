@@ -45,7 +45,8 @@ describe('Materials Integration', () => {
     }).compile();
 
     materialsService = moduleRef.get<MaterialsService>(MaterialsService);
-    materialsController = moduleRef.get<MaterialsController>(MaterialsController);
+    materialsController =
+      moduleRef.get<MaterialsController>(MaterialsController);
   });
 
   it('should create a material', async () => {

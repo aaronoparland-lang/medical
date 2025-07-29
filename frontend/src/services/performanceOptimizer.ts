@@ -1,113 +1,110 @@
 import { Flashcard } from './flashcardApi';
 
 export class PerformanceOptimizer {
-    private static readonly BATCH_SIZE = 50;
-    private static readonly CACHE_EXPIRY = 5 * 60 * 1000; // 5 minutes
-    private static readonly MAX_CACHE_SIZE = 1000;
+  private static readonly BATCH_SIZE = 50;
+  private static readonly CACHE_EXPIRY = 5 * 60 * 1000; // 5 minutes
+  private static readonly MAX_CACHE_SIZE = 1000;
 
-    private static cache: Map<string, { data: any; timestamp: number }> = new Map();
+  private static cache: Map<string, { data: any; timestamp: number }> = new Map();
 
-    static async batchProcess<T>(
-        items: T[],
-        processFn: (item: T) => Promise<void>
-    ): Promise<void> {
-        for (let i = 0; i < items.length; i += this.BATCH_SIZE) {
-            const batch = items.slice(i, i + this.BATCH_SIZE);
-            await Promise.all(batch.map(processFn));
-        }
+  static async batchProcess<T>(items: T[], processFn: (item: T) => Promise<void>): Promise<void> {
+    for (let i = 0; i < items.length; i += this.BATCH_SIZE) {
+      const batch = items.slice(i, i + this.BATCH_SIZE);
+      await Promise.all(batch.map(processFn));
+    }
+  }
+
+  static setCache(key: string, data: any): void {
+    this.cleanCache();
+    this.cache.set(key, {
+      data,
+      timestamp: Date.now(),
+    });
+  }
+
+  static getCache<T>(key: string): T | null {
+    const cached = this.cache.get(key);
+    if (!cached) return null;
+
+    if (Date.now() - cached.timestamp > this.CACHE_EXPIRY) {
+      this.cache.delete(key);
+      return null;
     }
 
-    static setCache(key: string, data: any): void {
-        this.cleanCache();
-        this.cache.set(key, {
-            data,
-            timestamp: Date.now(),
-        });
-    }
+    return cached.data as T;
+  }
 
-    static getCache<T>(key: string): T | null {
-        const cached = this.cache.get(key);
-        if (!cached) return null;
+  static optimizeFlashcards(cards: Flashcard[]): Flashcard[] {
+    // Sort cards by next review date
+    return cards.sort((a, b) => {
+      const dateA = new Date(a.nextReview);
+      const dateB = new Date(b.nextReview);
+      return dateA.getTime() - dateB.getTime();
+    });
+  }
 
-        if (Date.now() - cached.timestamp > this.CACHE_EXPIRY) {
-            this.cache.delete(key);
-            return null;
-        }
+  static debounce<T extends (...args: any[]) => any>(
+    func: T,
+    wait: number
+  ): (...args: Parameters<T>) => void {
+    let timeout: NodeJS.Timeout;
 
-        return cached.data as T;
-    }
+    return (...args: Parameters<T>) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => func(...args), wait);
+    };
+  }
 
-    static optimizeFlashcards(cards: Flashcard[]): Flashcard[] {
-        // Sort cards by next review date
-        return cards.sort((a, b) => {
-            const dateA = new Date(a.nextReview);
-            const dateB = new Date(b.nextReview);
-            return dateA.getTime() - dateB.getTime();
-        });
-    }
+  static throttle<T extends (...args: any[]) => any>(
+    func: T,
+    limit: number
+  ): (...args: Parameters<T>) => void {
+    let inThrottle: boolean;
+    let lastFunc: NodeJS.Timeout;
+    let lastRan: number;
 
-    static debounce<T extends (...args: any[]) => any>(
-        func: T,
-        wait: number
-    ): (...args: Parameters<T>) => void {
-        let timeout: NodeJS.Timeout;
-
-        return (...args: Parameters<T>) => {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => func(...args), wait);
-        };
-    }
-
-    static throttle<T extends (...args: any[]) => any>(
-        func: T,
-        limit: number
-    ): (...args: Parameters<T>) => void {
-        let inThrottle: boolean;
-        let lastFunc: NodeJS.Timeout;
-        let lastRan: number;
-
-        return (...args: Parameters<T>) => {
-            if (!inThrottle) {
-                func(...args);
-                lastRan = Date.now();
-                inThrottle = true;
-            } else {
-                clearTimeout(lastFunc);
-                lastFunc = setTimeout(() => {
-                    if (Date.now() - lastRan >= limit) {
-                        func(...args);
-                        lastRan = Date.now();
-                    }
-                }, limit - (Date.now() - lastRan));
+    return (...args: Parameters<T>) => {
+      if (!inThrottle) {
+        func(...args);
+        lastRan = Date.now();
+        inThrottle = true;
+      } else {
+        clearTimeout(lastFunc);
+        lastFunc = setTimeout(
+          () => {
+            if (Date.now() - lastRan >= limit) {
+              func(...args);
+              lastRan = Date.now();
             }
-        };
+          },
+          limit - (Date.now() - lastRan)
+        );
+      }
+    };
+  }
+
+  static async prefetchData<T>(fetchFn: () => Promise<T>, key: string): Promise<void> {
+    try {
+      const data = await fetchFn();
+      this.setCache(key, data);
+    } catch (error) {
+      console.error('Prefetch failed:', error);
+    }
+  }
+
+  private static cleanCache(): void {
+    const now = Date.now();
+    for (const [key, value] of this.cache.entries()) {
+      if (now - value.timestamp > this.CACHE_EXPIRY) {
+        this.cache.delete(key);
+      }
     }
 
-    static async prefetchData<T>(
-        fetchFn: () => Promise<T>,
-        key: string
-    ): Promise<void> {
-        try {
-            const data = await fetchFn();
-            this.setCache(key, data);
-        } catch (error) {
-            console.error('Prefetch failed:', error);
-        }
+    if (this.cache.size > this.MAX_CACHE_SIZE) {
+      const entries = Array.from(this.cache.entries());
+      entries.sort((a, b) => a[1].timestamp - b[1].timestamp);
+      const toDelete = entries.slice(0, entries.length - this.MAX_CACHE_SIZE);
+      toDelete.forEach(([key]) => this.cache.delete(key));
     }
-
-    private static cleanCache(): void {
-        const now = Date.now();
-        for (const [key, value] of this.cache.entries()) {
-            if (now - value.timestamp > this.CACHE_EXPIRY) {
-                this.cache.delete(key);
-            }
-        }
-
-        if (this.cache.size > this.MAX_CACHE_SIZE) {
-            const entries = Array.from(this.cache.entries());
-            entries.sort((a, b) => a[1].timestamp - b[1].timestamp);
-            const toDelete = entries.slice(0, entries.length - this.MAX_CACHE_SIZE);
-            toDelete.forEach(([key]) => this.cache.delete(key));
-        }
-    }
-} 
+  }
+}

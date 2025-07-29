@@ -16,4 +16,4 @@ export class SyncBulkDto {
   @ValidateNested({ each: true })
   @Type(() => ProgressSyncDto)
   progress: ProgressSyncDto[];
-} 
+}

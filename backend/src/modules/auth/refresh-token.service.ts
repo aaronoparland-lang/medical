@@ -22,25 +22,32 @@ export class RefreshTokenService {
 
   async createRefreshToken(userId: string): Promise<string> {
     const refreshToken = uuidv4();
-    const refreshTokenExpiry = parseInt(this.configService.get('JWT_REFRESH_EXPIRATION', '604800')); // 7 days
+    const refreshTokenExpiry = parseInt(
+      this.configService.get('JWT_REFRESH_EXPIRATION', '604800'),
+    ); // 7 days
 
     // Store the refresh token with user association
     const tokenData: TokenData = {
       userId,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
 
     await this.cacheService.set(
       `refresh_token:${refreshToken}`,
       tokenData,
-      refreshTokenExpiry
+      refreshTokenExpiry,
     );
 
     return refreshToken;
   }
 
-  async validateRefreshToken(refreshToken: string, userId: string): Promise<boolean> {
-    const tokenData = await this.cacheService.get(`refresh_token:${refreshToken}`) as TokenData | null;
+  async validateRefreshToken(
+    refreshToken: string,
+    userId: string,
+  ): Promise<boolean> {
+    const tokenData = (await this.cacheService.get(
+      `refresh_token:${refreshToken}`,
+    )) as TokenData | null;
 
     if (!tokenData || tokenData.userId !== userId) {
       return false;
@@ -48,7 +55,9 @@ export class RefreshTokenService {
 
     // Check if token is too old (optional additional security)
     const createdAt = new Date(tokenData.createdAt);
-    const maxAge = parseInt(this.configService.get('REFRESH_TOKEN_MAX_AGE', '2592000')); // 30 days
+    const maxAge = parseInt(
+      this.configService.get('REFRESH_TOKEN_MAX_AGE', '2592000'),
+    ); // 30 days
     if (Date.now() - createdAt.getTime() > maxAge * 1000) {
       await this.revokeRefreshToken(refreshToken);
       return false;
@@ -62,8 +71,13 @@ export class RefreshTokenService {
     await this.cacheService.delete(`refresh_token:${refreshToken}`);
 
     // Add to blacklist for extra security
-    const blacklistExpiry = parseInt(this.configService.get('JWT_REFRESH_EXPIRATION', '604800')); // 7 days
-    await this.tokenBlacklistService.addToBlacklist(refreshToken, blacklistExpiry);
+    const blacklistExpiry = parseInt(
+      this.configService.get('JWT_REFRESH_EXPIRATION', '604800'),
+    ); // 7 days
+    await this.tokenBlacklistService.addToBlacklist(
+      refreshToken,
+      blacklistExpiry,
+    );
   }
 
   async revokeAllUserTokens(userId: string): Promise<void> {
@@ -73,7 +87,9 @@ export class RefreshTokenService {
     const tokens = await this.cacheService.keys(pattern);
 
     for (const tokenKey of tokens) {
-      const tokenData = await this.cacheService.get(tokenKey) as TokenData | null;
+      const tokenData = (await this.cacheService.get(
+        tokenKey,
+      )) as TokenData | null;
       if (tokenData && tokenData.userId === userId) {
         const refreshToken = tokenKey.replace('refresh_token:', '');
         await this.revokeRefreshToken(refreshToken);

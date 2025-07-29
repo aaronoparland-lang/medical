@@ -7,11 +7,9 @@ import { User } from '../../entities/user.entity';
 import { Material } from '../../entities/materials.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([CPDActivity, CPDCycle, User, Material]),
-    ],
-    providers: [CPDService],
-    controllers: [CPDController],
-    exports: [CPDService],
+  imports: [TypeOrmModule.forFeature([CPDActivity, CPDCycle, User, Material])],
+  providers: [CPDService],
+  controllers: [CPDController],
+  exports: [CPDService],
 })
-export class CPDModule {} 
+export class CPDModule {}

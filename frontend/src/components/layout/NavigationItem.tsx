@@ -19,14 +19,14 @@ interface NavigationItemProps {
   onClick?: () => void;
 }
 
-export const NavigationItemComponent: React.FC<NavigationItemProps> = ({ 
-  item, 
-  sidebarCollapsed = false, 
-  sidebarOpen = false, 
-  onClick
+export const NavigationItemComponent: React.FC<NavigationItemProps> = ({
+  item,
+  sidebarCollapsed = false,
+  sidebarOpen = false,
+  onClick,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  
+
   const handleClick = () => {
     if (item.children) {
       setIsExpanded(!isExpanded);
@@ -59,16 +59,18 @@ export const NavigationItemComponent: React.FC<NavigationItemProps> = ({
           )}
         </div>
         {item.children && showLabel && (
-          <ChevronRight className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
+          <ChevronRight
+            className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+          />
         )}
       </button>
-      
+
       {item.children && isExpanded && showLabel && (
         <div className="ml-6 mt-1 space-y-1">
           {item.children.map(child => (
-            <NavigationItemComponent 
-              key={child.id} 
-              item={child} 
+            <NavigationItemComponent
+              key={child.id}
+              item={child}
               sidebarCollapsed={sidebarCollapsed}
               sidebarOpen={sidebarOpen}
             />

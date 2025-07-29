@@ -6,7 +6,7 @@ import { NextAuthOptions } from 'next-auth';
 import { JWT } from 'next-auth/jwt';
 
 // Extend the built-in session types
-declare module "next-auth" {
+declare module 'next-auth' {
   interface Session {
     user: {
       id: string;
@@ -15,7 +15,7 @@ declare module "next-auth" {
       image?: string | null;
       role?: string;
       accessToken?: string;
-    }
+    };
   }
 
   interface User {
@@ -28,7 +28,7 @@ declare module "next-auth" {
   }
 }
 
-declare module "next-auth/jwt" {
+declare module 'next-auth/jwt' {
   interface JWT {
     id?: string;
     role?: string;
@@ -43,8 +43,8 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
-        username: { label: "Username", type: "text" },
-        password: { label: "Password", type: "password" }
+        username: { label: 'Username', type: 'text' },
+        password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
         if (!credentials?.username || !credentials?.password) {
@@ -66,7 +66,7 @@ export const authOptions: NextAuthOptions = {
                   : { username: credentials.username, password: credentials.password }
               ),
               // Set a short timeout to quickly fall back to test accounts if backend is not available
-              signal: AbortSignal.timeout(2000)
+              signal: AbortSignal.timeout(2000),
             });
 
             const data = await response.json();
@@ -106,8 +106,8 @@ export const authOptions: NextAuthOptions = {
         } catch (error: any) {
           throw new Error(error.message || 'Authentication failed');
         }
-      }
-    })
+      },
+    }),
   ],
   pages: {
     signIn: '/auth/login',
@@ -130,8 +130,9 @@ export const authOptions: NextAuthOptions = {
         session.user.accessToken = token.accessToken as string;
       }
       return session;
-    }
-  },  session: {
+    },
+  },
+  session: {
     strategy: 'jwt',
     // Reduced session duration for security
     maxAge: 3600, // 1 hour

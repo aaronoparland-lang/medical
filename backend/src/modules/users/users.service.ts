@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException, UnauthorizedException, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+  ConflictException,
+} from '@nestjs/common';
 import { UsersRepository } from './repositories/users.repository';
 import { CacheService } from '../../cache/cache.service';
 import { User, UserRole } from '../../entities/user.entity';
@@ -50,7 +55,9 @@ export class UsersService {
 
     console.log(`[USERS-SERVICE] Finding user by email: ${email}`);
 
-    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, { email });
+    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      email,
+    });
     const cachedUser = await this.cacheService.get<User>(cacheKey);
 
     if (cachedUser) {
@@ -58,15 +65,21 @@ export class UsersService {
       return cachedUser;
     }
 
-    console.log(`[USERS-SERVICE] User not in cache, querying database: ${email}`);
+    console.log(
+      `[USERS-SERVICE] User not in cache, querying database: ${email}`,
+    );
     const user = await this.usersRepository.findByEmail(email);
 
     if (user) {
-      console.log(`[USERS-SERVICE] User found in database: ${email}, ID: ${user.id}`);
+      console.log(
+        `[USERS-SERVICE] User found in database: ${email}, ID: ${user.id}`,
+      );
       await this.cacheService.set(cacheKey, user, this.CACHE_TTL);
-      
+
       // Also cache by ID for consistency
-      const idCacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, { id: user.id });
+      const idCacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+        id: user.id,
+      });
       await this.cacheService.set(idCacheKey, user, this.CACHE_TTL);
     } else {
       console.log(`[USERS-SERVICE] User not found in database: ${email}`);
@@ -76,14 +89,22 @@ export class UsersService {
   }
 
   /** Create a new user with proper validation and password hashing */
-  async create(emailOrUser: string | User, name?: string, password?: string): Promise<User> {
-    console.log(`[USERS-SERVICE] Creating new user: ${typeof emailOrUser === 'string' ? emailOrUser : emailOrUser.email}`);
+  async create(
+    emailOrUser: string | User,
+    name?: string,
+    password?: string,
+  ): Promise<User> {
+    console.log(
+      `[USERS-SERVICE] Creating new user: ${typeof emailOrUser === 'string' ? emailOrUser : emailOrUser.email}`,
+    );
 
     let user: User;
 
     if (emailOrUser instanceof User) {
       user = emailOrUser;
-      console.log(`[USERS-SERVICE] Creating user from User object: ${user.email}`);
+      console.log(
+        `[USERS-SERVICE] Creating user from User object: ${user.email}`,
+      );
     } else {
       // Validate email format
       if (!this.isValidEmail(emailOrUser)) {
@@ -96,23 +117,31 @@ export class UsersService {
         throw new ConflictException('User with this email already exists');
       }
 
-      console.log(`[USERS-SERVICE] Creating user from email: ${emailOrUser}, name: ${name}`);
+      console.log(
+        `[USERS-SERVICE] Creating user from email: ${emailOrUser}, name: ${name}`,
+      );
       user = new User();
       user.email = emailOrUser;
       user.name = name ?? '';
       user.username = await this.generateUniqueUsername(emailOrUser);
-      
+
       if (!password) {
-        console.error(`[USERS-SERVICE] Password missing for new user: ${emailOrUser}`);
+        console.error(
+          `[USERS-SERVICE] Password missing for new user: ${emailOrUser}`,
+        );
         throw new Error('Password is required for new users');
       }
 
       // Validate password strength
       if (!this.isValidPassword(password)) {
-        throw new Error('Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character');
+        throw new Error(
+          'Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character',
+        );
       }
 
-      console.log(`[USERS-SERVICE] Hashing password for new user: ${emailOrUser}`);
+      console.log(
+        `[USERS-SERVICE] Hashing password for new user: ${emailOrUser}`,
+      );
       user.password_hash = await bcryptjs.hash(password, this.SALT_ROUNDS);
       user.role = UserRole.STUDENT;
       user.createdAt = new Date();
@@ -125,14 +154,14 @@ export class UsersService {
 
     // Cache by both ID and email
     await this.setCacheForUser(newUser);
-    
+
     return newUser;
   }
 
   /** Update a user and invalidate related cache */
   async update(user: User): Promise<User> {
     const { id, ...userData } = user;
-    
+
     if (!id) {
       throw new Error('User ID is required for update');
     }
@@ -144,10 +173,10 @@ export class UsersService {
 
     // Update timestamp
     userData.updatedAt = new Date();
-    
+
     await this.usersRepository.update(id, userData);
     const updatedUser = await this.usersRepository.findById(id);
-    
+
     if (!updatedUser) {
       throw new NotFoundException('User not found after update');
     }
@@ -155,7 +184,7 @@ export class UsersService {
     // Clear old cache entries and set new ones
     await this.clearCacheForUser(existingUser);
     await this.setCacheForUser(updatedUser);
-    
+
     return updatedUser;
   }
 
@@ -176,7 +205,9 @@ export class UsersService {
 
   /** Fetch all users with caching */
   async getAllUsers(): Promise<User[]> {
-    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, { type: 'all_users' });
+    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      type: 'all_users',
+    });
     const cachedUsers = await this.cacheService.get<User[]>(cacheKey);
 
     if (cachedUsers) {
@@ -195,7 +226,9 @@ export class UsersService {
       throw new Error('Username is required');
     }
 
-    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, { username });
+    const cacheKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      username,
+    });
     const cachedUser = await this.cacheService.get<User>(cacheKey);
 
     if (cachedUser) {
@@ -222,7 +255,10 @@ export class UsersService {
       throw new UnauthorizedException('Invalid username or password');
     }
 
-    const isPasswordValid = await bcryptjs.compare(password, user.password_hash);
+    const isPasswordValid = await bcryptjs.compare(
+      password,
+      user.password_hash,
+    );
     if (!isPasswordValid) {
       throw new UnauthorizedException('Invalid username or password');
     }
@@ -237,7 +273,9 @@ export class UsersService {
     }
 
     if (!this.isValidPassword(newPassword)) {
-      throw new Error('Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character');
+      throw new Error(
+        'Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character',
+      );
     }
 
     const user = await this.usersRepository.findByEmail(email);
@@ -246,9 +284,9 @@ export class UsersService {
     }
 
     const newPasswordHash = await bcryptjs.hash(newPassword, this.SALT_ROUNDS);
-    await this.usersRepository.update(user.id, { 
-      password_hash: newPasswordHash, 
-      updatedAt: new Date() 
+    await this.usersRepository.update(user.id, {
+      password_hash: newPasswordHash,
+      updatedAt: new Date(),
     });
 
     // Clear cache to ensure fresh data
@@ -256,13 +294,19 @@ export class UsersService {
   }
 
   /** Update a user's password with validation */
-  async updatePassword(userId: string, oldPassword: string, newPassword: string): Promise<void> {
+  async updatePassword(
+    userId: string,
+    oldPassword: string,
+    newPassword: string,
+  ): Promise<void> {
     if (!userId || !oldPassword || !newPassword) {
       throw new Error('User ID, old password, and new password are required');
     }
 
     if (!this.isValidPassword(newPassword)) {
-      throw new Error('New password must be at least 8 characters long and contain uppercase, lowercase, number, and special character');
+      throw new Error(
+        'New password must be at least 8 characters long and contain uppercase, lowercase, number, and special character',
+      );
     }
 
     const user = await this.usersRepository.findById(userId);
@@ -270,15 +314,18 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const isPasswordValid = await bcryptjs.compare(oldPassword, user.password_hash);
+    const isPasswordValid = await bcryptjs.compare(
+      oldPassword,
+      user.password_hash,
+    );
     if (!isPasswordValid) {
       throw new UnauthorizedException('Current password is incorrect');
     }
 
     const newPasswordHash = await bcryptjs.hash(newPassword, this.SALT_ROUNDS);
-    await this.usersRepository.update(userId, { 
+    await this.usersRepository.update(userId, {
       password_hash: newPasswordHash,
-      updatedAt: new Date()
+      updatedAt: new Date(),
     });
 
     // Clear cache
@@ -296,11 +343,11 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    await this.usersRepository.update(id, { 
-      role, 
-      updatedAt: new Date() 
+    await this.usersRepository.update(id, {
+      role,
+      updatedAt: new Date(),
     });
-    
+
     const updatedUser = await this.usersRepository.findById(id);
     if (!updatedUser) {
       throw new NotFoundException('User not found after update');
@@ -314,7 +361,10 @@ export class UsersService {
   }
 
   /** Update user details */
-  async updateUserDetails(id: string, userDetails: Partial<User>): Promise<User> {
+  async updateUserDetails(
+    id: string,
+    userDetails: Partial<User>,
+  ): Promise<User> {
     if (!id) {
       throw new Error('User ID is required');
     }
@@ -329,7 +379,7 @@ export class UsersService {
     safeDetails.updatedAt = new Date();
 
     await this.usersRepository.update(id, safeDetails);
-    
+
     const updatedUser = await this.usersRepository.findById(id);
     if (!updatedUser) {
       throw new NotFoundException('User not found after update');
@@ -345,7 +395,7 @@ export class UsersService {
   /** Clear cache for a specific user by ID */
   async clearCache(id: string): Promise<void> {
     if (!id) return;
-    
+
     const user = await this.usersRepository.findById(id);
     if (user) {
       await this.clearCacheForUser(user);
@@ -361,49 +411,63 @@ export class UsersService {
 
   private async setCacheForUser(user: User): Promise<void> {
     const promises = [];
-    
+
     // Cache by ID
-    const idKey = this.cacheService.generateKey(this.CACHE_PREFIX, { id: user.id });
+    const idKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      id: user.id,
+    });
     promises.push(this.cacheService.set(idKey, user, this.CACHE_TTL));
-    
+
     // Cache by email
     if (user.email) {
-      const emailKey = this.cacheService.generateKey(this.CACHE_PREFIX, { email: user.email });
+      const emailKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+        email: user.email,
+      });
       promises.push(this.cacheService.set(emailKey, user, this.CACHE_TTL));
     }
-    
+
     // Cache by username
     if (user.username) {
-      const usernameKey = this.cacheService.generateKey(this.CACHE_PREFIX, { username: user.username });
+      const usernameKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+        username: user.username,
+      });
       promises.push(this.cacheService.set(usernameKey, user, this.CACHE_TTL));
     }
-    
+
     await Promise.all(promises);
   }
 
   private async clearCacheForUser(user: User): Promise<void> {
     const promises = [];
-    
+
     // Clear cache by ID
-    const idKey = this.cacheService.generateKey(this.CACHE_PREFIX, { id: user.id });
+    const idKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      id: user.id,
+    });
     promises.push(this.cacheService.delete(idKey));
-    
+
     // Clear cache by email
     if (user.email) {
-      const emailKey = this.cacheService.generateKey(this.CACHE_PREFIX, { email: user.email });
+      const emailKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+        email: user.email,
+      });
       promises.push(this.cacheService.delete(emailKey));
     }
-    
+
     // Clear cache by username
     if (user.username) {
-      const usernameKey = this.cacheService.generateKey(this.CACHE_PREFIX, { username: user.username });
+      const usernameKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+        username: user.username,
+      });
       promises.push(this.cacheService.delete(usernameKey));
     }
-    
+
     // Clear all users cache as well
-    const allUsersKey = this.cacheService.generateKey(this.CACHE_PREFIX, { type: 'all_users' });
+    const allUsersKey = this.cacheService.generateKey(this.CACHE_PREFIX, {
+      type: 'all_users',
+    });
     promises.push(this.cacheService.delete(allUsersKey));
-    
+
     await Promise.all(promises);
   }
 
@@ -414,12 +478,16 @@ export class UsersService {
 
   private isValidPassword(password: string): boolean {
     // At least 8 characters, 1 uppercase, 1 lowercase, 1 number, 1 special character
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     return passwordRegex.test(password);
   }
 
   private async generateUniqueUsername(email: string): Promise<string> {
-    const baseUsername = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+    const baseUsername = email
+      .split('@')[0]
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
     let username = baseUsername;
     let counter = 1;
 

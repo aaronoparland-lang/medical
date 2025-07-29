@@ -21,7 +21,7 @@ interface UserProfile {
 
 export default function ProfilePage() {
   const { isLoading, session } = useRequireAuth();
-  
+
   const [profile, setProfile] = useState<UserProfile>({
     name: '',
     email: '',
@@ -33,7 +33,7 @@ export default function ProfilePage() {
     phone: '',
     avatar: null,
   });
-  
+
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [previewImage, setPreviewImage] = useState<string | null>(null);
@@ -54,7 +54,9 @@ export default function ProfilePage() {
     }
   }, [session]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setProfile(prev => ({ ...prev, [name]: value }));
   };
@@ -73,14 +75,14 @@ export default function ProfilePage() {
   const handleSaveProfile = async () => {
     setIsSaving(true);
     setSaveMessage('');
-    
+
     try {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
+
       // In a real app, you would save profile to the API
       // api.post('/user/profile', profile);
-      
+
       setSaveMessage('Profile saved successfully');
       setTimeout(() => setSaveMessage(''), 3000);
     } catch (error) {
@@ -123,18 +125,23 @@ export default function ProfilePage() {
                     profile.name.charAt(0) || 'U'
                   )}
                 </div>
-                <label htmlFor="avatar-upload" className="absolute bottom-0 right-0 bg-blue-500 text-white p-2 rounded-full cursor-pointer">
+                <label
+                  htmlFor="avatar-upload"
+                  className="absolute bottom-0 right-0 bg-blue-500 text-white p-2 rounded-full cursor-pointer"
+                >
                   <Camera className="h-4 w-4" />
-                  <input 
-                    id="avatar-upload" 
-                    type="file" 
-                    accept="image/*" 
-                    className="hidden" 
+                  <input
+                    id="avatar-upload"
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
                     onChange={handleImageChange}
                   />
                 </label>
               </div>
-              <p className="text-sm text-gray-500 mt-2">Click the camera icon to upload a profile picture</p>
+              <p className="text-sm text-gray-500 mt-2">
+                Click the camera icon to upload a profile picture
+              </p>
             </div>
 
             <div>
@@ -242,17 +249,17 @@ export default function ProfilePage() {
 
       <div className="flex justify-end">
         {saveMessage && (
-          <div className={`mr-4 py-2 px-4 rounded-md ${
-            saveMessage.includes('Error') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
-          }`}>
+          <div
+            className={`mr-4 py-2 px-4 rounded-md ${
+              saveMessage.includes('Error')
+                ? 'bg-red-100 text-red-700'
+                : 'bg-green-100 text-green-700'
+            }`}
+          >
             {saveMessage}
           </div>
         )}
-        <Button 
-          variant="primary" 
-          onClick={handleSaveProfile}
-          isLoading={isSaving}
-        >
+        <Button variant="primary" onClick={handleSaveProfile} isLoading={isSaving}>
           Save Profile
         </Button>
       </div>

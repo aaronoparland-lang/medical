@@ -79,4 +79,4 @@ export const rateLimiter = RateLimiter.getInstance();
 rateLimiter.setLimit('auth/login', { maxRequests: 5, timeWindow: 60000 }); // 5 requests per minute
 rateLimiter.setLimit('auth/register', { maxRequests: 3, timeWindow: 3600000 }); // 3 requests per hour
 rateLimiter.setLimit('auth/forgot-password', { maxRequests: 3, timeWindow: 3600000 }); // 3 requests per hour
-rateLimiter.setLimit('api/*', { maxRequests: 100, timeWindow: 60000 }); // 100 requests per minute for general API 
+rateLimiter.setLimit('api/*', { maxRequests: 100, timeWindow: 60000 }); // 100 requests per minute for general API

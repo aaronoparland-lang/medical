@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -26,7 +26,7 @@ export default function UploadPage() {
 
     setUploading(true);
     setError(null);
-    
+
     const formData = new FormData();
     formData.append('file', file);
     formData.append('userId', session.user.id);
@@ -49,7 +49,7 @@ export default function UploadPage() {
         throw new ApiError({
           code: 'UPLOAD_ERROR',
           message: errorData?.message || `Upload failed with status: ${response.status}`,
-          status: response.status
+          status: response.status,
         });
       }
 
@@ -67,7 +67,7 @@ export default function UploadPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold mb-6">Upload Material</h1>
-      
+
       {error && (
         <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-md">
           <p className="text-red-600">{error}</p>
@@ -80,7 +80,7 @@ export default function UploadPage() {
           <label className="block text-sm font-medium text-gray-700">File</label>
           <input
             type="file"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
+            onChange={e => setFile(e.target.files?.[0] || null)}
             className="mt-1 block w-full"
             required
           />
@@ -91,7 +91,7 @@ export default function UploadPage() {
           <input
             type="text"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={e => setTitle(e.target.value)}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
@@ -101,7 +101,7 @@ export default function UploadPage() {
           <label className="block text-sm font-medium text-gray-700">Description</label>
           <textarea
             value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            onChange={e => setDescription(e.target.value)}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             rows={3}
           />
@@ -112,7 +112,7 @@ export default function UploadPage() {
           <input
             type="text"
             value={unitId}
-            onChange={(e) => setUnitId(e.target.value)}
+            onChange={e => setUnitId(e.target.value)}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
@@ -123,7 +123,7 @@ export default function UploadPage() {
           <input
             type="text"
             value={type}
-            onChange={(e) => setType(e.target.value)}
+            onChange={e => setType(e.target.value)}
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />

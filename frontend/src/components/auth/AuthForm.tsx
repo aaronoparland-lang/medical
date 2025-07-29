@@ -11,31 +11,25 @@ interface AuthFormProps {
   footer?: ReactNode;
 }
 
-export function AuthForm({ 
-  title, 
-  subtitle, 
-  children, 
-  onSubmit, 
-  isLoading = false, 
+export function AuthForm({
+  title,
+  subtitle,
+  children,
+  onSubmit,
+  isLoading = false,
   submitText,
-  footer 
+  footer,
 }: AuthFormProps) {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            {subtitle}
-          </p>
-        )}
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h1>
+        {subtitle && <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{subtitle}</p>}
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
         {children}
-        
+
         <button
           type="submit"
           disabled={isLoading}
@@ -52,11 +46,7 @@ export function AuthForm({
         </button>
       </form>
 
-      {footer && (
-        <div className="mt-6">
-          {footer}
-        </div>
-      )}
+      {footer && <div className="mt-6">{footer}</div>}
     </div>
   );
-} 
+}

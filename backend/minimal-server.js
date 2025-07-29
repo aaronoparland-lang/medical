@@ -29,9 +29,9 @@ exports.MinimalAppModule = MinimalAppModule = __decorate([
                 type: 'postgres',
                 host: process.env.POSTGRES_HOST || 'localhost',
                 port: parseInt(process.env.POSTGRES_PORT) || 5432,
-                username: process.env.POSTGRES_USER || 'medical',
-                password: process.env.POSTGRES_PASSWORD || 'AU110s/6081/2021MT',
-                database: process.env.POSTGRES_DB || 'medical_tracker',
+                username: process.env.POSTGRES_USER,
+                password: process.env.POSTGRES_PASSWORD,
+                database: process.env.POSTGRES_DB,
                 entities: [user_entity_1.User],
                 synchronize: false,
                 logging: false, // Disable verbose logging

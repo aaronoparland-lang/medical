@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 export default function Notifications({ userId }: { userId: string }) {
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
     fetch(`/api/notifications?userId=${userId}`, {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
     })
-      .then((res) => res.json())
-      .then((data) => setNotifications(data));
+      .then(res => res.json())
+      .then(data => setNotifications(data));
   }, [userId]);
 
   return (
@@ -18,7 +18,7 @@ export default function Notifications({ userId }: { userId: string }) {
         <ul>
           {notifications.map((notif: any) => (
             <li key={notif.id} className="py-2">
-              {notif.message} - {notif.is_read ? "Read" : "Unread"}
+              {notif.message} - {notif.is_read ? 'Read' : 'Unread'}
             </li>
           ))}
         </ul>

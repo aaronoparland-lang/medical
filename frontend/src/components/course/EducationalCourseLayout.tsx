@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  BookOpen, 
-  ChevronRight, 
+import {
+  BookOpen,
+  ChevronRight,
   ChevronLeft,
   ChevronDown,
   ChevronUp,
@@ -31,7 +31,7 @@ import {
   Filter,
   PlusCircle,
   Eye,
-  EyeOff
+  EyeOff,
 } from 'lucide-react';
 
 export const EducationalCourseLayout = () => {
@@ -55,105 +55,126 @@ export const EducationalCourseLayout = () => {
 
   // Course data structure
   const [courseData] = useState({
-    title: "Advanced Medical Anatomy",
-    description: "Comprehensive study of human anatomy for medical students",
+    title: 'Advanced Medical Anatomy',
+    description: 'Comprehensive study of human anatomy for medical students',
     chapters: [
       {
         id: 1,
-        title: "Cardiovascular System",
-        duration: "4 hours",
+        title: 'Cardiovascular System',
+        duration: '4 hours',
         lessons: [
           {
             id: 1,
-            title: "Heart Structure and Function",
-            type: "video",
-            duration: "25 min",
+            title: 'Heart Structure and Function',
+            type: 'video',
+            duration: '25 min',
             content: {
-              video: "/api/video/heart-structure.mp4",
-              transcript: "The human heart is a four-chambered muscular organ...",
-              slides: ["heart-anatomy-1.pdf", "heart-function-2.pdf"]
+              video: '/api/video/heart-structure.mp4',
+              transcript: 'The human heart is a four-chambered muscular organ...',
+              slides: ['heart-anatomy-1.pdf', 'heart-function-2.pdf'],
             },
-            completed: true
+            completed: true,
           },
           {
             id: 2,
-            title: "Blood Circulation Pathways",
-            type: "interactive",
-            duration: "30 min",
+            title: 'Blood Circulation Pathways',
+            type: 'interactive',
+            duration: '30 min',
             content: {
-              text: "Blood circulation involves two main circuits: pulmonary and systemic circulation. The pulmonary circuit carries deoxygenated blood from the right ventricle to the lungs, where it picks up oxygen and releases carbon dioxide. The oxygenated blood then returns to the left atrium via the pulmonary veins.",
+              text: 'Blood circulation involves two main circuits: pulmonary and systemic circulation. The pulmonary circuit carries deoxygenated blood from the right ventricle to the lungs, where it picks up oxygen and releases carbon dioxide. The oxygenated blood then returns to the left atrium via the pulmonary veins.',
               interactive: true,
-              diagrams: ["circulation-diagram.svg"]
+              diagrams: ['circulation-diagram.svg'],
             },
-            completed: false
+            completed: false,
           },
           {
             id: 3,
-            title: "Cardiac Cycle and ECG",
-            type: "text",
-            duration: "20 min",
+            title: 'Cardiac Cycle and ECG',
+            type: 'text',
+            duration: '20 min',
             content: {
-              text: "The cardiac cycle represents the sequence of events that occur when the heart beats. It consists of two major phases: systole (contraction) and diastole (relaxation). Understanding the ECG helps in interpreting the electrical activity of the heart during these phases.",
-              images: ["ecg-normal.png", "cardiac-cycle.gif"]
+              text: 'The cardiac cycle represents the sequence of events that occur when the heart beats. It consists of two major phases: systole (contraction) and diastole (relaxation). Understanding the ECG helps in interpreting the electrical activity of the heart during these phases.',
+              images: ['ecg-normal.png', 'cardiac-cycle.gif'],
             },
-            completed: false
-          }
-        ]
+            completed: false,
+          },
+        ],
       },
       {
         id: 2,
-        title: "Respiratory System",
-        duration: "3.5 hours",
+        title: 'Respiratory System',
+        duration: '3.5 hours',
         lessons: [
           {
             id: 4,
-            title: "Lung Anatomy",
-            type: "video",
-            duration: "30 min",
+            title: 'Lung Anatomy',
+            type: 'video',
+            duration: '30 min',
             content: {
-              video: "/api/video/lung-anatomy.mp4",
-              transcript: "The respiratory system consists of the airways, lungs, and respiratory muscles...",
+              video: '/api/video/lung-anatomy.mp4',
+              transcript:
+                'The respiratory system consists of the airways, lungs, and respiratory muscles...',
             },
-            completed: false
+            completed: false,
           },
           {
             id: 5,
-            title: "Gas Exchange Mechanisms",
-            type: "interactive",
-            duration: "35 min",
+            title: 'Gas Exchange Mechanisms',
+            type: 'interactive',
+            duration: '35 min',
             content: {
-              text: "Gas exchange occurs in the alveoli through the process of diffusion. Oxygen moves from the alveolar air into the blood, while carbon dioxide moves from the blood into the alveolar air.",
-              interactive: true
+              text: 'Gas exchange occurs in the alveoli through the process of diffusion. Oxygen moves from the alveolar air into the blood, while carbon dioxide moves from the blood into the alveolar air.',
+              interactive: true,
             },
-            completed: false
-          }
-        ]
-      }
+            completed: false,
+          },
+        ],
+      },
     ],
     resources: [
-      { id: 1, title: "Anatomy Atlas", type: "pdf", size: "15 MB", url: "/resources/anatomy-atlas.pdf" },
-      { id: 2, title: "Interactive 3D Models", type: "link", url: "https://3d-anatomy.com" },
-      { id: 3, title: "Practice Questions", type: "pdf", size: "2 MB", url: "/resources/practice-questions.pdf" },
-      { id: 4, title: "Clinical Cases", type: "pdf", size: "8 MB", url: "/resources/clinical-cases.pdf" }
+      {
+        id: 1,
+        title: 'Anatomy Atlas',
+        type: 'pdf',
+        size: '15 MB',
+        url: '/resources/anatomy-atlas.pdf',
+      },
+      { id: 2, title: 'Interactive 3D Models', type: 'link', url: 'https://3d-anatomy.com' },
+      {
+        id: 3,
+        title: 'Practice Questions',
+        type: 'pdf',
+        size: '2 MB',
+        url: '/resources/practice-questions.pdf',
+      },
+      {
+        id: 4,
+        title: 'Clinical Cases',
+        type: 'pdf',
+        size: '8 MB',
+        url: '/resources/clinical-cases.pdf',
+      },
     ],
     discussions: [
       {
         id: 1,
-        user: "Dr. Sarah Johnson",
-        avatar: "/avatars/dr-johnson.jpg",
-        time: "2 hours ago",
-        message: "Great explanation of the cardiac cycle! For additional understanding, I recommend reviewing the pressure-volume loops.",
-        replies: 3
+        user: 'Dr. Sarah Johnson',
+        avatar: '/avatars/dr-johnson.jpg',
+        time: '2 hours ago',
+        message:
+          'Great explanation of the cardiac cycle! For additional understanding, I recommend reviewing the pressure-volume loops.',
+        replies: 3,
       },
       {
         id: 2,
-        user: "Mike Chen",
-        avatar: "/avatars/mike.jpg",
-        time: "1 day ago",
-        message: "The ECG interpretation section was particularly helpful. Are there any recommended resources for practicing ECG reading?",
-        replies: 1
-      }
-    ]
+        user: 'Mike Chen',
+        avatar: '/avatars/mike.jpg',
+        time: '1 day ago',
+        message:
+          'The ECG interpretation section was particularly helpful. Are there any recommended resources for practicing ECG reading?',
+        replies: 1,
+      },
+    ],
   });
 
   // Initialize progress from localStorage
@@ -161,11 +182,11 @@ export const EducationalCourseLayout = () => {
     const savedProgress = JSON.parse(localStorage.getItem('courseProgress') || '{}');
     const savedBookmarks = new Set(JSON.parse(localStorage.getItem('courseBookmarks') || '[]'));
     const savedNotes = JSON.parse(localStorage.getItem('courseNotes') || '{}');
-    
+
     setProgress(savedProgress);
     setBookmarks(savedBookmarks);
     setNotes(savedNotes);
-    
+
     // Check offline status
     setOfflineMode(!navigator.onLine);
   }, []);
@@ -187,10 +208,10 @@ export const EducationalCourseLayout = () => {
   useEffect(() => {
     const handleOnline = () => setOfflineMode(false);
     const handleOffline = () => setOfflineMode(true);
-    
+
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
-    
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -205,7 +226,7 @@ export const EducationalCourseLayout = () => {
   const markLessonComplete = (chapterId, lessonId) => {
     setProgress(prev => ({
       ...prev,
-      [`${chapterId}-${lessonId}`]: true
+      [`${chapterId}-${lessonId}`]: true,
     }));
   };
 
@@ -231,17 +252,20 @@ export const EducationalCourseLayout = () => {
       const noteId = `${currentChapter}-${currentLesson}`;
       setNotes(prev => ({
         ...prev,
-        [noteId]: [...(prev[noteId] || []), {
-          id: Date.now(),
-          text: currentNote,
-          timestamp: new Date().toISOString()
-        }]
+        [noteId]: [
+          ...(prev[noteId] || []),
+          {
+            id: Date.now(),
+            text: currentNote,
+            timestamp: new Date().toISOString(),
+          },
+        ],
       }));
       setCurrentNote('');
     }
   };
 
-  const navigateLesson = (direction) => {
+  const navigateLesson = direction => {
     const currentChapterData = courseData.chapters[currentChapter];
     if (direction === 'next') {
       if (currentLesson < currentChapterData.lessons.length - 1) {
@@ -261,7 +285,10 @@ export const EducationalCourseLayout = () => {
   };
 
   const calculateProgress = () => {
-    const totalLessons = courseData.chapters.reduce((total, chapter) => total + chapter.lessons.length, 0);
+    const totalLessons = courseData.chapters.reduce(
+      (total, chapter) => total + chapter.lessons.length,
+      0
+    );
     const completedLessons = Object.keys(progress).length;
     return Math.round((completedLessons / totalLessons) * 100);
   };
@@ -269,7 +296,7 @@ export const EducationalCourseLayout = () => {
   const Breadcrumb = () => {
     const lesson = getCurrentLesson();
     const chapter = courseData.chapters[currentChapter];
-    
+
     return (
       <div className="flex items-center space-x-2 text-sm text-gray-600 mb-4">
         <Home className="w-4 h-4" />
@@ -292,7 +319,7 @@ export const EducationalCourseLayout = () => {
           <span className="text-sm text-gray-500">{progressPercent}%</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
-          <div 
+          <div
             className="bg-blue-600 h-2 rounded-full transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           ></div>
@@ -319,13 +346,21 @@ export const EducationalCourseLayout = () => {
               onClick={() => setVideoPlaying(!videoPlaying)}
               className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors"
             >
-              {videoPlaying ? <Pause className="w-5 h-5 text-white" /> : <Play className="w-5 h-5 text-white" />}
+              {videoPlaying ? (
+                <Pause className="w-5 h-5 text-white" />
+              ) : (
+                <Play className="w-5 h-5 text-white" />
+              )}
             </button>
             <button
               onClick={() => setVideoMuted(!videoMuted)}
               className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors"
             >
-              {videoMuted ? <VolumeX className="w-5 h-5 text-white" /> : <Volume2 className="w-5 h-5 text-white" />}
+              {videoMuted ? (
+                <VolumeX className="w-5 h-5 text-white" />
+              ) : (
+                <Volume2 className="w-5 h-5 text-white" />
+              )}
             </button>
           </div>
           <button className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors">
@@ -429,7 +464,9 @@ export const EducationalCourseLayout = () => {
   };
 
   const Sidebar = () => (
-    <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 overflow-hidden bg-white border-r border-gray-200`}>
+    <div
+      className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 overflow-hidden bg-white border-r border-gray-200`}
+    >
       <div className="p-6">
         {/* Course Navigation */}
         <div className="mb-8">
@@ -454,7 +491,9 @@ export const EducationalCourseLayout = () => {
                         key={lesson.id}
                         onClick={() => setCurrentLesson(lessonIndex)}
                         className={`w-full flex items-center justify-between p-3 text-left hover:bg-gray-100 ${
-                          currentLesson === lessonIndex ? 'bg-blue-50 border-l-2 border-blue-500' : ''
+                          currentLesson === lessonIndex
+                            ? 'bg-blue-50 border-l-2 border-blue-500'
+                            : ''
                         }`}
                       >
                         <div className="flex items-center space-x-3">
@@ -481,15 +520,16 @@ export const EducationalCourseLayout = () => {
         <div className="mb-8">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Resources</h3>
           <div className="space-y-2">
-            {courseData.resources.map((resource) => (
-              <div key={resource.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            {courseData.resources.map(resource => (
+              <div
+                key={resource.id}
+                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+              >
                 <div className="flex items-center space-x-3">
                   <FileText className="w-4 h-4 text-gray-600" />
                   <div>
                     <p className="text-sm font-medium text-gray-900">{resource.title}</p>
-                    {resource.size && (
-                      <p className="text-xs text-gray-500">{resource.size}</p>
-                    )}
+                    {resource.size && <p className="text-xs text-gray-500">{resource.size}</p>}
                   </div>
                 </div>
                 <button className="p-1 text-gray-600 hover:text-gray-900">
@@ -535,12 +575,12 @@ export const EducationalCourseLayout = () => {
     return (
       <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mt-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Notes</h3>
-        
+
         <div className="mb-4">
           <textarea
             ref={notesRef}
             value={currentNote}
-            onChange={(e) => setCurrentNote(e.target.value)}
+            onChange={e => setCurrentNote(e.target.value)}
             placeholder="Add your notes here..."
             className="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
@@ -559,12 +599,10 @@ export const EducationalCourseLayout = () => {
         {lessonNotes.length > 0 && (
           <div className="space-y-3">
             <h4 className="font-medium text-gray-900">Previous Notes</h4>
-            {lessonNotes.map((note) => (
+            {lessonNotes.map(note => (
               <div key={note.id} className="p-3 bg-gray-50 rounded-lg">
                 <p className="text-gray-700 mb-2">{note.text}</p>
-                <p className="text-xs text-gray-500">
-                  {new Date(note.timestamp).toLocaleString()}
-                </p>
+                <p className="text-xs text-gray-500">{new Date(note.timestamp).toLocaleString()}</p>
               </div>
             ))}
           </div>
@@ -576,15 +614,13 @@ export const EducationalCourseLayout = () => {
   const DiscussionPanel = () => (
     <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mt-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Discussion</h3>
-      
+
       <div className="space-y-4">
-        {courseData.discussions.map((discussion) => (
+        {courseData.discussions.map(discussion => (
           <div key={discussion.id} className="p-4 bg-gray-50 rounded-lg">
             <div className="flex items-start space-x-3">
               <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-sm font-medium">
-                  {discussion.user.charAt(0)}
-                </span>
+                <span className="text-white text-sm font-medium">{discussion.user.charAt(0)}</span>
               </div>
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-1">
@@ -618,7 +654,7 @@ export const EducationalCourseLayout = () => {
   const QuizPanel = () => (
     <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mt-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Assessment</h3>
-      
+
       <div className="space-y-4">
         <div className="p-4 border border-gray-200 rounded-lg">
           <h4 className="font-medium text-gray-900 mb-3">
@@ -629,7 +665,7 @@ export const EducationalCourseLayout = () => {
               'Left atrium, right atrium, left ventricle, right ventricle',
               'Left atrium, right atrium, left ventricle, right auricle',
               'Superior atrium, inferior atrium, left ventricle, right ventricle',
-              'Left chamber, right chamber, upper ventricle, lower ventricle'
+              'Left chamber, right chamber, upper ventricle, lower ventricle',
             ].map((option, index) => (
               <label key={index} className="flex items-center space-x-3 cursor-pointer">
                 <input type="radio" name="quiz1" className="text-blue-600" />
@@ -638,7 +674,7 @@ export const EducationalCourseLayout = () => {
             ))}
           </div>
         </div>
-        
+
         <button className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
           Submit Answer
         </button>
@@ -667,7 +703,7 @@ export const EducationalCourseLayout = () => {
                 type="text"
                 placeholder="Search content..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -680,13 +716,13 @@ export const EducationalCourseLayout = () => {
 
       <div className="flex">
         <Sidebar />
-        
+
         {/* Main Content */}
         <main className="flex-1 p-6">
           <Breadcrumb />
           <ProgressBar />
           <ContentRenderer />
-          
+
           {showNotes && <NotesPanel />}
           {showDiscussion && <DiscussionPanel />}
           {showQuiz && <QuizPanel />}
@@ -694,4 +730,4 @@ export const EducationalCourseLayout = () => {
       </div>
     </div>
   );
-}; 
+};

@@ -16,13 +16,7 @@ const sizeClasses = {
   xl: 'max-w-xl',
 };
 
-export const Modal: React.FC<ModalProps> = ({
-  isOpen,
-  onClose,
-  title,
-  children,
-  size = 'md',
-}) => {
+export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, size = 'md' }) => {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -77,4 +71,4 @@ export const Modal: React.FC<ModalProps> = ({
     </div>,
     document.body
   );
-}; 
+};

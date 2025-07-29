@@ -20,7 +20,7 @@ export const RegisterForm: React.FC = () => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -134,9 +134,7 @@ export const RegisterForm: React.FC = () => {
         />
       </div>
 
-      {error && (
-        <div className="text-red-500 text-sm">{error}</div>
-      )}
+      {error && <div className="text-red-500 text-sm">{error}</div>}
 
       <RateLimitInfo endpoint="auth/register" className="mt-2" />
 
@@ -149,4 +147,4 @@ export const RegisterForm: React.FC = () => {
       </button>
     </form>
   );
-}; 
+};

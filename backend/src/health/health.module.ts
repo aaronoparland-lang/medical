@@ -5,10 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { RedisHealthIndicator } from './redis.health';
 
 @Module({
-  imports: [
-    TerminusModule,
-    TypeOrmModule,
-  ],
+  imports: [TerminusModule, TypeOrmModule],
   controllers: [HealthController],
   providers: [RedisHealthIndicator],
 })

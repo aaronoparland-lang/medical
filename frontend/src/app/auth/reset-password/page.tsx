@@ -16,7 +16,7 @@ export default function ResetPasswordPage() {
   const [success, setSuccess] = useState(false);
   const [formData, setFormData] = useState({
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
   });
 
   const token = searchParams.get('token');
@@ -43,11 +43,10 @@ export default function ResetPasswordPage() {
               />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Invalid Reset Link
-          </h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Invalid Reset Link</h2>
           <p className="text-gray-600 dark:text-gray-400">
-            This password reset link is invalid or has expired. Please request a new password reset link.
+            This password reset link is invalid or has expired. Please request a new password reset
+            link.
           </p>
           <div className="pt-4">
             <Link
@@ -77,14 +76,16 @@ export default function ResetPasswordPage() {
       await resetPassword({
         token,
         password: formData.password,
-        confirmPassword: formData.confirmPassword
+        confirmPassword: formData.confirmPassword,
       });
       setSuccess(true);
       setTimeout(() => {
         router.push('/auth/login');
       }, 3000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred while resetting your password');
+      setError(
+        err instanceof Error ? err.message : 'An error occurred while resetting your password'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +95,7 @@ export default function ResetPasswordPage() {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -124,13 +125,11 @@ export default function ResetPasswordPage() {
             Password Reset Successful
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
-            Your password has been reset successfully. You will be redirected to the login page shortly.
+            Your password has been reset successfully. You will be redirected to the login page
+            shortly.
           </p>
           <div className="pt-4">
-            <Link
-              href="/auth/login"
-              className="text-blue-600 hover:text-blue-700 font-medium"
-            >
+            <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium">
               Go to login
             </Link>
           </div>
@@ -140,17 +139,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthLayout
-      title="Reset Password"
-      description="Create a new password for your account"
-    >
-      {error && (
-        <Notification
-          type="error"
-          message={error}
-          onClose={() => setError(null)}
-        />
-      )}
+    <AuthLayout title="Reset Password" description="Create a new password for your account">
+      {error && <Notification type="error" message={error} onClose={() => setError(null)} />}
 
       <AuthForm
         title="Create New Password"
@@ -184,4 +174,4 @@ export default function ResetPasswordPage() {
       </AuthForm>
     </AuthLayout>
   );
-} 
+}

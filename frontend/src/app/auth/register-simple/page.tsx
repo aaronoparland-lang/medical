@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ export default function SimpleRegisterPage() {
     name: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
   });
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -34,7 +34,7 @@ export default function SimpleRegisterPage() {
           name: formData.name,
           email: formData.email,
           password: formData.password,
-          role: 'student'
+          role: 'student',
         }),
       });
 
@@ -56,7 +56,7 @@ export default function SimpleRegisterPage() {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -67,17 +67,17 @@ export default function SimpleRegisterPage() {
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Simple Registration Test
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Testing direct API communication
-          </p>
+          <p className="mt-2 text-center text-sm text-gray-600">Testing direct API communication</p>
         </div>
-        
+
         {message && (
-          <div className={`p-4 rounded-md ${
-            message.includes('✅') 
-              ? 'bg-green-50 text-green-700 border border-green-200' 
-              : 'bg-red-50 text-red-700 border border-red-200'
-          }`}>
+          <div
+            className={`p-4 rounded-md ${
+              message.includes('✅')
+                ? 'bg-green-50 text-green-700 border border-green-200'
+                : 'bg-red-50 text-red-700 border border-red-200'
+            }`}
+          >
             {message}
           </div>
         )}
@@ -160,19 +160,13 @@ export default function SimpleRegisterPage() {
           </div>
 
           <div className="text-center">
-            <Link
-              href="/auth/login"
-              className="text-blue-600 hover:text-blue-700 font-medium"
-            >
+            <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium">
               Already have an account? Sign in
             </Link>
           </div>
 
           <div className="text-center">
-            <Link
-              href="/test-simple"
-              className="text-gray-600 hover:text-gray-700 text-sm"
-            >
+            <Link href="/test-simple" className="text-gray-600 hover:text-gray-700 text-sm">
               ← Back to Simple Test
             </Link>
           </div>

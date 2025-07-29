@@ -3,7 +3,7 @@ import { ApiError } from '@/types/api';
 
 /**
  * Test API Service
- * 
+ *
  * This service provides methods to test the communication between the frontend and backend.
  * It can be used to verify that each module is working correctly.
  */
@@ -37,7 +37,7 @@ const testApiService = {
       throw new ApiError({
         code: 'MODULES_FETCH_ERROR',
         message: error instanceof Error ? error.message : 'Failed to fetch modules',
-        status: 500
+        status: 500,
       });
     }
   },

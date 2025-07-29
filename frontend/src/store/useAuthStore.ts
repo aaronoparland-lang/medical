@@ -33,78 +33,82 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       isLoading: false,
       error: null,
-      
+
       login: async (email: string, password: string) => {
         try {
           set({ isLoading: true, error: null });
           const { data } = await api.post('/auth/login', { email, password });
-          set({ 
+          set({
             user: data.user,
             token: data.accessToken,
             isAuthenticated: true,
-            isLoading: false
+            isLoading: false,
           });
           // Set token for future requests
           api.defaults.headers.common['Authorization'] = `Bearer ${data.accessToken}`;
         } catch (error: any) {
-          set({ 
+          set({
             error: error.response?.data?.message || 'Login failed',
-            isLoading: false 
+            isLoading: false,
           });
         }
       },
-      
-      register: async (userData) => {
+
+      register: async userData => {
         try {
           set({ isLoading: true, error: null });
           const { data } = await api.post('/auth/register', userData);
-          set({ 
+          set({
             user: data.user,
             token: data.accessToken,
             isAuthenticated: true,
-            isLoading: false
+            isLoading: false,
           });
           api.defaults.headers.common['Authorization'] = `Bearer ${data.accessToken}`;
         } catch (error: any) {
-          set({ 
+          set({
             error: error.response?.data?.message || 'Registration failed',
-            isLoading: false 
+            isLoading: false,
           });
         }
       },
-      
+
       logout: () => {
-        set({ 
+        set({
           user: null,
           token: null,
-          isAuthenticated: false 
+          isAuthenticated: false,
         });
         delete api.defaults.headers.common['Authorization'];
       },
-      
+
       clearError: () => {
         set({ error: null });
       },
-      
-      updateUser: async (userData) => {
+
+      updateUser: async userData => {
         try {
           set({ isLoading: true, error: null });
           const { data } = await api.patch(`/users/${get().user?.id}`, userData);
-          set({ 
+          set({
             user: { ...get().user, ...data },
-            isLoading: false 
+            isLoading: false,
           });
         } catch (error: any) {
-          set({ 
+          set({
             error: error.response?.data?.message || 'Update failed',
-            isLoading: false 
+            isLoading: false,
           });
         }
-      }
+      },
     }),
     {
       name: 'auth-storage',
-      partialize: (state) => ({ user: state.user, token: state.token, isAuthenticated: state.isAuthenticated }),
+      partialize: state => ({
+        user: state.user,
+        token: state.token,
+        isAuthenticated: state.isAuthenticated,
+      }),
     }
   )
 );

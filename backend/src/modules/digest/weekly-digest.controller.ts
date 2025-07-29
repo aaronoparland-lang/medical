@@ -6,5 +6,5 @@ import { RolesGuard } from '../../common/guards/roles.guards';
 @Controller('weekly-digest')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class WeeklyDigestController {
-    constructor(private readonly weeklyDigestService: WeeklyDigestService) {}
-} 
+  constructor(private readonly weeklyDigestService: WeeklyDigestService) {}
+}

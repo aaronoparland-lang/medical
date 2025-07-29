@@ -16,10 +16,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CoursesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function CoursesLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

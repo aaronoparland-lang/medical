@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Body, Param, Delete, UseGuards, UploadedFile, UseInterceptors } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  UseGuards,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
 import { MaterialsService } from './materials.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -33,13 +43,38 @@ export class MaterialsController {
   @UseInterceptors(FileInterceptor('воль'))
   uploadFile(
     @UploadedFile() file: Express.Multer.File,
-    @Body() body: { userId: string; unitId: string; title: string; description?: string; type?: string },
+    @Body()
+    body: {
+      userId: string;
+      unitId: string;
+      title: string;
+      description?: string;
+      type?: string;
+    },
   ) {
-    return this.materialsService.uploadFile(file, body.userId, body.unitId, body.title, body.description, body.type);
+    return this.materialsService.uploadFile(
+      file,
+      body.userId,
+      body.unitId,
+      body.title,
+      body.description,
+      body.type,
+    );
   }
 
   @Post('share')
-  shareMaterial(@Body() body: { materialId: string; sharedByUserId: string; sharedWithUserId: string }) {
-    return this.materialsService.shareMaterial(body.materialId, body.sharedByUserId, body.sharedWithUserId);
+  shareMaterial(
+    @Body()
+    body: {
+      materialId: string;
+      sharedByUserId: string;
+      sharedWithUserId: string;
+    },
+  ) {
+    return this.materialsService.shareMaterial(
+      body.materialId,
+      body.sharedByUserId,
+      body.sharedWithUserId,
+    );
   }
 }

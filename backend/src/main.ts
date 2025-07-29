@@ -17,34 +17,37 @@ async function bootstrap() {
   });
 
   // Global pipes with validation (production-optimized)
-  app.useGlobalPipes(new ValidationPipe({
-    whitelist: true,
-    transform: true,
-    forbidNonWhitelisted: true,
-    enableDebugMessages: process.env.NODE_ENV !== 'production',
-    validationError: {
-      target: false,
-      value: process.env.NODE_ENV !== 'production'
-    },
-    // Validation error factory
-    exceptionFactory: (errors) => {
-      const messages = errors.map(error => ({
-        field: error.property,
-        value: process.env.NODE_ENV !== 'production' ? error.value : undefined,
-        constraints: error.constraints
-      }));
-      return {
-        statusCode: 400,
-        message: 'Validation failed',
-        errors: messages
-      };
-    }
-  }));
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+      enableDebugMessages: process.env.NODE_ENV !== 'production',
+      validationError: {
+        target: false,
+        value: process.env.NODE_ENV !== 'production',
+      },
+      // Validation error factory
+      exceptionFactory: (errors) => {
+        const messages = errors.map((error) => ({
+          field: error.property,
+          value:
+            process.env.NODE_ENV !== 'production' ? error.value : undefined,
+          constraints: error.constraints,
+        }));
+        return {
+          statusCode: 400,
+          message: 'Validation failed',
+          errors: messages,
+        };
+      },
+    }),
+  );
 
   // Global interceptors
   app.useGlobalInterceptors(
     new LoggingInterceptor(),
-    new TransformInterceptor()
+    new TransformInterceptor(),
   );
 
   // Global filters
@@ -58,10 +61,22 @@ async function bootstrap() {
 
   // CORS configuration  // Enhanced CORS configuration
   app.enableCors({
-    origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : ['http://localhost:3000'],
+    origin: process.env.ALLOWED_ORIGINS
+      ? process.env.ALLOWED_ORIGINS.split(',')
+      : ['http://localhost:3000'],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With'],
-    exposedHeaders: ['X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'Accept',
+      'Origin',
+      'X-Requested-With',
+    ],
+    exposedHeaders: [
+      'X-RateLimit-Limit',
+      'X-RateLimit-Remaining',
+      'X-RateLimit-Reset',
+    ],
     credentials: true,
     maxAge: 3600, // 1 hour
   });
@@ -87,7 +102,7 @@ async function bootstrap() {
       },
       crossOriginEmbedderPolicy: true,
       crossOriginOpenerPolicy: true,
-      crossOriginResourcePolicy: { policy: "same-site" },
+      crossOriginResourcePolicy: { policy: 'same-site' },
       dnsPrefetchControl: true,
       frameguard: { action: 'deny' },
       hidePoweredBy: true,
@@ -100,7 +115,7 @@ async function bootstrap() {
       noSniff: true,
       referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
       xssFilter: true,
-    })
+    }),
   );
 
   // Enhanced rate limiting with different limits for different endpoints
@@ -115,7 +130,8 @@ async function bootstrap() {
   const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100, // limit each IP to 100 requests per windowMs
-    message: 'Too many requests from this IP, please try again after 15 minutes',
+    message:
+      'Too many requests from this IP, please try again after 15 minutes',
     standardHeaders: true,
     legacyHeaders: false,
   });

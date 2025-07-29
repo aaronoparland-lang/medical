@@ -6,4 +6,4 @@ export default function PerformancePage() {
       <PerformanceDashboard />
     </div>
   );
-} 
+}

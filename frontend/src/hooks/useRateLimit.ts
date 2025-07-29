@@ -34,4 +34,4 @@ export const useRateLimit = (): UseRateLimitResult => {
     checkLimit,
     getRemainingTime,
   };
-}; 
+};

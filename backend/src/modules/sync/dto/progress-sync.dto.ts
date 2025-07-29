@@ -1,4 +1,11 @@
-import { IsString, IsNumber, IsDate, IsBoolean, IsOptional, IsEnum } from 'class-validator';
+import {
+  IsString,
+  IsNumber,
+  IsDate,
+  IsBoolean,
+  IsOptional,
+  IsEnum,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -43,4 +50,4 @@ export class ProgressSyncDto {
   @ApiProperty({ type: Object })
   @IsOptional()
   metadata?: Record<string, any>;
-} 
+}

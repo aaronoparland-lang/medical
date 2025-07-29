@@ -39,7 +39,7 @@ export class ErrorService {
     if (message.includes('permission') || message.includes('forbidden')) {
       return 'Access denied';
     }
-    
+
     // Default generic message
     return 'An error occurred';
   }

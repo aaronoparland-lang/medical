@@ -48,7 +48,11 @@ export class LoggerService extends Logger {
     }
   }
 
-  private createLogEntry(level: string, message: any, context?: LogContext): LogEntry {
+  private createLogEntry(
+    level: string,
+    message: any,
+    context?: LogContext,
+  ): LogEntry {
     return {
       timestamp: new Date().toISOString(),
       level,
@@ -57,4 +61,4 @@ export class LoggerService extends Logger {
       environment: process.env.NODE_ENV,
     };
   }
-} 
+}

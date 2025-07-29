@@ -15,7 +15,7 @@ interface FileUploadProps {
 export default function FileUpload({
   onUploadComplete,
   allowedFileTypes = ['.pdf', '.doc', '.docx', '.txt', '.md', '.jpg', '.jpeg', '.png'],
-  maxFileSizeMB = 10
+  maxFileSizeMB = 10,
 }: FileUploadProps) {
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState('');
@@ -189,7 +189,6 @@ export default function FileUpload({
           fileInputRef.current.value = '';
         }
       }, 2000);
-
     } catch (error) {
       clearInterval(progressInterval);
       console.error('Error uploading file:', error);
@@ -256,9 +255,7 @@ export default function FileUpload({
                 <p className="text-xs text-gray-400">
                   Supported file types: {allowedFileTypes.join(', ')}
                 </p>
-                <p className="text-xs text-gray-400">
-                  Maximum file size: {maxFileSizeMB}MB
-                </p>
+                <p className="text-xs text-gray-400">Maximum file size: {maxFileSizeMB}MB</p>
               </div>
             ) : (
               <div className="space-y-2">
@@ -273,18 +270,12 @@ export default function FileUpload({
                   </button>
                 </div>
                 <p className="text-sm font-medium">{file.name}</p>
-                <p className="text-xs text-gray-500">
-                  {(file.size / (1024 * 1024)).toFixed(2)} MB
-                </p>
+                <p className="text-xs text-gray-500">{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
               </div>
             )}
           </div>
 
-          {error && (
-            <div className="text-red-500 text-sm p-2 bg-red-50 rounded-md">
-              {error}
-            </div>
-          )}
+          {error && <div className="text-red-500 text-sm p-2 bg-red-50 rounded-md">{error}</div>}
 
           {/* Form Fields */}
           <div className="space-y-4">
@@ -296,7 +287,7 @@ export default function FileUpload({
                 type="text"
                 id="title"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={e => setTitle(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter a title for your material"
                 disabled={isUploading}
@@ -310,7 +301,7 @@ export default function FileUpload({
               <textarea
                 id="description"
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={e => setDescription(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter a description for your material"
                 rows={3}

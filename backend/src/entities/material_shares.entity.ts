@@ -1,10 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, ManyToOne, Column } from "typeorm"; // Added Column
-import { User } from "./user.entity";
-import { Material } from "./materials.entity";
+import { Entity, PrimaryGeneratedColumn, ManyToOne, Column } from 'typeorm'; // Added Column
+import { User } from './user.entity';
+import { Material } from './materials.entity';
 
 @Entity()
 export class MaterialShare {
-  @PrimaryGeneratedColumn("uuid")
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @ManyToOne(() => Material, (material: Material) => material.shares)
@@ -16,6 +16,6 @@ export class MaterialShare {
   @ManyToOne(() => User)
   shared_by_user: User;
 
-  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   created_at: Date;
 }

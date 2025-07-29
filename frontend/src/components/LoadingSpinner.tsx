@@ -9,26 +9,23 @@ interface LoadingSpinnerProps {
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 'md',
   color = 'primary',
-  fullScreen = false
+  fullScreen = false,
 }) => {
   const sizeClasses = {
     sm: 'w-4 h-4',
     md: 'w-8 h-8',
-    lg: 'w-12 h-12'
+    lg: 'w-12 h-12',
   };
 
   const colorClasses = {
     primary: 'text-indigo-600',
     secondary: 'text-gray-600',
-    white: 'text-white'
+    white: 'text-white',
   };
 
   const spinner = (
     <div className="flex items-center justify-center">
-      <div
-        className={`${sizeClasses[size]} ${colorClasses[color]} animate-spin`}
-        role="status"
-      >
+      <div className={`${sizeClasses[size]} ${colorClasses[color]} animate-spin`} role="status">
         <svg
           className="w-full h-full"
           xmlns="http://www.w3.org/2000/svg"
@@ -63,4 +60,4 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   }
 
   return spinner;
-}; 
+};

@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  UpdateDateColumn,
+} from 'typeorm';
 import { User } from '../../entities/user.entity';
 
 @Entity('streaks')
@@ -14,4 +20,4 @@ export class Streak {
 
   @UpdateDateColumn()
   lastUpdated: Date;
-} 
+}

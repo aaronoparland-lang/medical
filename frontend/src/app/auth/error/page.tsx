@@ -26,31 +26,47 @@ export default function AuthErrorPage() {
       case 'OAuthCreateAccount':
       case 'EmailCreateAccount':
       case 'Callback':
-        setErrorMessage('We encountered an issue with your social login. Please try again or use a different sign-in method.');
+        setErrorMessage(
+          'We encountered an issue with your social login. Please try again or use a different sign-in method.'
+        );
         break;
       case 'OAuthAccountNotLinked':
-        setErrorMessage('This email is already associated with another account. Please sign in using your original sign-in method.');
+        setErrorMessage(
+          'This email is already associated with another account. Please sign in using your original sign-in method.'
+        );
         break;
       case 'EmailSignin':
-        setErrorMessage('We couldn\'t send the verification email. Please try again later or contact support if the issue persists.');
+        setErrorMessage(
+          "We couldn't send the verification email. Please try again later or contact support if the issue persists."
+        );
         break;
       case 'Configuration':
-        setErrorMessage('We\'re experiencing technical difficulties. Our team has been notified. Please try again later.');
+        setErrorMessage(
+          "We're experiencing technical difficulties. Our team has been notified. Please try again later."
+        );
         break;
       case 'AccessDenied':
-        setErrorMessage('You don\'t have permission to access this resource. Please contact your administrator if you believe this is an error.');
+        setErrorMessage(
+          "You don't have permission to access this resource. Please contact your administrator if you believe this is an error."
+        );
         break;
       case 'Verification':
-        setErrorMessage('Your verification link has expired or has already been used. Please request a new verification email.');
+        setErrorMessage(
+          'Your verification link has expired or has already been used. Please request a new verification email.'
+        );
         break;
       case 'SessionRequired':
         setErrorMessage('Please sign in to access this page.');
         break;
       case 'Default':
-        setErrorMessage('An unexpected error occurred. Please try again or contact support if the issue persists.');
+        setErrorMessage(
+          'An unexpected error occurred. Please try again or contact support if the issue persists.'
+        );
         break;
       default:
-        setErrorMessage('We encountered an unexpected error. Please try again or contact support if the issue persists.');
+        setErrorMessage(
+          'We encountered an unexpected error. Please try again or contact support if the issue persists.'
+        );
         break;
     }
   }, [searchParams]);

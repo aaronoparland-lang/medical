@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  Chart as ChartJS,
-  ArcElement,
-  Tooltip,
-  Legend,
-  ChartOptions,
-} from 'chart.js';
+import { Chart as ChartJS, ArcElement, Tooltip, Legend, ChartOptions } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -44,4 +38,4 @@ export const PieChart: React.FC<PieChartProps> = ({ data, title, height = 400 })
       <Pie options={options} data={data} />
     </div>
   );
-}; 
+};

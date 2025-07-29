@@ -6,9 +6,9 @@ import { Flashcard } from '../entities/flashcard.entity';
 import { QuizQuestion } from '../entities/quiz-question.entity';
 
 @Module({
-    imports: [TypeOrmModule.forFeature([Flashcard, QuizQuestion])],
-    controllers: [FlashcardsController],
-    providers: [FlashcardsService],
-    exports: [FlashcardsService],
+  imports: [TypeOrmModule.forFeature([Flashcard, QuizQuestion])],
+  controllers: [FlashcardsController],
+  providers: [FlashcardsService],
+  exports: [FlashcardsService],
 })
-export class FlashcardsModule {} 
+export class FlashcardsModule {}

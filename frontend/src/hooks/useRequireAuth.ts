@@ -30,7 +30,7 @@ export function useRequireAuth(options: UseRequireAuthOptions = {}) {
     // Check for required role
     if (requiredRole && session) {
       const userRole = session.user?.role;
-      
+
       if (Array.isArray(requiredRole)) {
         // Check if user has any of the required roles
         if (!userRole || !requiredRole.includes(userRole)) {

@@ -1,5 +1,10 @@
 // src/modules/auth/auth.service.ts
-import { Injectable, UnauthorizedException, BadRequestException, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+  Logger,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -9,7 +14,12 @@ import { SecurityService } from './security.service';
 import { RefreshTokenService } from './refresh-token.service';
 import { TokenBlacklistService } from './token-blacklist.service';
 import * as bcrypt from 'bcryptjs';
-import { LoginRequest, RegisterRequest, AuthResponse, JwtPayload } from './types/auth.types';
+import {
+  LoginRequest,
+  RegisterRequest,
+  AuthResponse,
+  JwtPayload,
+} from './types/auth.types';
 import { SECURITY_EVENT_TYPES } from './types/auth.types';
 
 @Injectable()
@@ -29,7 +39,11 @@ export class AuthService {
     private tokenBlacklistService: TokenBlacklistService,
   ) {}
 
-  async login(loginRequest: LoginRequest, ipAddress?: string, userAgent?: string): Promise<AuthResponse> {
+  async login(
+    loginRequest: LoginRequest,
+    ipAddress?: string,
+    userAgent?: string,
+  ): Promise<AuthResponse> {
     const { email, password, deviceId, twoFactorToken } = loginRequest;
     const identifier = email || 'unknown';
     const logContext = { identifier, ipAddress, userAgent };
@@ -43,7 +57,9 @@ export class AuthService {
 
       // If no user found by email and we have a potential username, try username lookup
       if (!user && email) {
-        user = await this.userRepository.findOne({ where: { username: email } });
+        user = await this.userRepository.findOne({
+          where: { username: email },
+        });
       }
 
       if (!user) {
@@ -53,50 +69,88 @@ export class AuthService {
       }
 
       // Check if account is locked
-      if (user.is_locked && user.locked_until && user.locked_until > new Date()) {
-        this.logger.warn('Login attempt failed: Account is locked', { ...logContext, userId: user.id });
-        throw new UnauthorizedException('Account is locked. Please try again later.');
+      if (
+        user.is_locked &&
+        user.locked_until &&
+        user.locked_until > new Date()
+      ) {
+        this.logger.warn('Login attempt failed: Account is locked', {
+          ...logContext,
+          userId: user.id,
+        });
+        throw new UnauthorizedException(
+          'Account is locked. Please try again later.',
+        );
       }
 
       // Check if account is inactive
       if (!user.is_active) {
-        this.logger.warn('Login attempt failed: Account is inactive', { ...logContext, userId: user.id });
-        throw new UnauthorizedException('Account is inactive. Please check your email for activation instructions.');
+        this.logger.warn('Login attempt failed: Account is inactive', {
+          ...logContext,
+          userId: user.id,
+        });
+        throw new UnauthorizedException(
+          'Account is inactive. Please check your email for activation instructions.',
+        );
       }
 
       // Verify password
-      const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+      const isPasswordValid = await bcrypt.compare(
+        password,
+        user.password_hash,
+      );
       if (!isPasswordValid) {
-        this.logger.warn('Login attempt failed: Invalid password', { ...logContext, userId: user.id });
+        this.logger.warn('Login attempt failed: Invalid password', {
+          ...logContext,
+          userId: user.id,
+        });
         await this.logFailedLogin(email, 'INVALID_PASSWORD', ipAddress);
-        
+
         // Increment failed attempts
         await this.userRepository.update(user.id, {
-          failed_login_attempts: user.failed_login_attempts + 1
+          failed_login_attempts: user.failed_login_attempts + 1,
         });
-        
+
         // Check if we should lock the account
         if (user.failed_login_attempts + 1 >= this.MAX_FAILED_ATTEMPTS) {
           await this.lockAccount(user.id);
-          throw new UnauthorizedException('Too many failed attempts. Account has been locked. Please try again later.');
+          throw new UnauthorizedException(
+            'Too many failed attempts. Account has been locked. Please try again later.',
+          );
         }
-        
+
         throw new UnauthorizedException('Invalid credentials');
       }
 
       // Check if 2FA is required
-      const securitySettings = await this.securityService.getSecuritySettings(user.id);
-      if (securitySettings?.twoFactorEnabled && securitySettings.twoFactorSecret) {
+      const securitySettings = await this.securityService.getSecuritySettings(
+        user.id,
+      );
+      if (
+        securitySettings?.twoFactorEnabled &&
+        securitySettings.twoFactorSecret
+      ) {
         if (!twoFactorToken) {
-          this.logger.warn('Login attempt failed: 2FA token missing', { ...logContext, userId: user.id });
+          this.logger.warn('Login attempt failed: 2FA token missing', {
+            ...logContext,
+            userId: user.id,
+          });
           throw new BadRequestException('Two-factor authentication required');
         }
 
-        const is2FAValid = await this.securityService.verifyTwoFactor(user.id, twoFactorToken);
+        const is2FAValid = await this.securityService.verifyTwoFactor(
+          user.id,
+          twoFactorToken,
+        );
         if (!is2FAValid) {
-          this.logger.warn('Login attempt failed: Invalid 2FA token', { ...logContext, userId: user.id });
+          this.logger.warn('Login attempt failed: Invalid 2FA token', {
+            ...logContext,
+            userId: user.id,
+          });
           await this.logFailedLogin(email, 'INVALID_2FA', ipAddress);
-          throw new UnauthorizedException('Invalid two-factor authentication token');
+          throw new UnauthorizedException(
+            'Invalid two-factor authentication token',
+          );
         }
       }
 
@@ -111,22 +165,36 @@ export class AuthService {
       };
 
       const accessToken = this.jwtService.sign(payload);
-      const refreshToken = await this.refreshTokenService.createRefreshToken(user.id);
+      const refreshToken = await this.refreshTokenService.createRefreshToken(
+        user.id,
+      );
 
       // Create session record
-      await this.createUserSession(user.id, accessToken, deviceId, ipAddress, userAgent);
+      await this.createUserSession(
+        user.id,
+        accessToken,
+        deviceId,
+        ipAddress,
+        userAgent,
+      );
 
       // Log successful login
       this.logger.log('Login successful', { ...logContext, userId: user.id });
-      await this.securityService.logSecurityEvent(user.id, SECURITY_EVENT_TYPES.LOGIN_SUCCESS, {
-        ipAddress,
-        deviceId,
-        userAgent,
-        timestamp: new Date(),
-      });
+      await this.securityService.logSecurityEvent(
+        user.id,
+        SECURITY_EVENT_TYPES.LOGIN_SUCCESS,
+        {
+          ipAddress,
+          deviceId,
+          userAgent,
+          timestamp: new Date(),
+        },
+      );
 
       // Check if email is verified
-      const isEmailVerified = await this.securityService.isEmailVerified(user.id);
+      const isEmailVerified = await this.securityService.isEmailVerified(
+        user.id,
+      );
 
       return {
         accessToken,
@@ -141,27 +209,39 @@ export class AuthService {
         },
       };
     } catch (error) {
-      if (error instanceof UnauthorizedException || error instanceof BadRequestException) {
+      if (
+        error instanceof UnauthorizedException ||
+        error instanceof BadRequestException
+      ) {
         throw error;
       }
 
-      this.logger.error('Login error:', { ...logContext, error: error.message, stack: error.stack });
+      this.logger.error('Login error:', {
+        ...logContext,
+        error: error.message,
+        stack: error.stack,
+      });
       throw new UnauthorizedException('Authentication failed');
     }
   }
 
   async register(registerRequest: RegisterRequest): Promise<AuthResponse> {
-    const { email, password, firstName, lastName, username, role } = registerRequest;
+    const { email, password, firstName, lastName, username, role } =
+      registerRequest;
 
     // Check if user already exists by email
-    const existingUserByEmail = await this.userRepository.findOne({ where: { email } });
+    const existingUserByEmail = await this.userRepository.findOne({
+      where: { email },
+    });
     if (existingUserByEmail) {
       throw new BadRequestException('User with this email already exists');
     }
 
     // Check if username already exists (if provided)
     if (username) {
-      const existingUserByUsername = await this.userRepository.findOne({ where: { username } });
+      const existingUserByUsername = await this.userRepository.findOne({
+        where: { username },
+      });
       if (existingUserByUsername) {
         throw new BadRequestException('User with this username already exists');
       }
@@ -178,9 +258,14 @@ export class AuthService {
       first_name: firstName,
       last_name: lastName,
       name: `${firstName} ${lastName}`.trim(),
-      role: role === 'admin' ? UserRole.ADMIN : (role === 'teacher' ? UserRole.TEACHER : UserRole.STUDENT),
+      role:
+        role === 'admin'
+          ? UserRole.ADMIN
+          : role === 'teacher'
+            ? UserRole.TEACHER
+            : UserRole.STUDENT,
       createdAt: new Date(),
-      updatedAt: new Date()
+      updatedAt: new Date(),
     });
 
     const savedUser = await this.userRepository.save(user);
@@ -194,7 +279,9 @@ export class AuthService {
     };
 
     const accessToken = this.jwtService.sign(payload);
-    const refreshToken = await this.refreshTokenService.createRefreshToken(savedUser.id);
+    const refreshToken = await this.refreshTokenService.createRefreshToken(
+      savedUser.id,
+    );
 
     return {
       accessToken,
@@ -210,9 +297,15 @@ export class AuthService {
     };
   }
 
-  async refreshToken(refreshToken: string, userId: string): Promise<{ accessToken: string; refreshToken: string }> {
+  async refreshToken(
+    refreshToken: string,
+    userId: string,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     // Validate refresh token
-    const isValid = await this.refreshTokenService.validateRefreshToken(refreshToken, userId);
+    const isValid = await this.refreshTokenService.validateRefreshToken(
+      refreshToken,
+      userId,
+    );
     if (!isValid) {
       throw new UnauthorizedException('Invalid refresh token');
     }
@@ -233,7 +326,8 @@ export class AuthService {
     const newAccessToken = this.jwtService.sign(payload);
     // Revoke old refresh token and create new one
     await this.refreshTokenService.revokeRefreshToken(refreshToken);
-    const newRefreshToken = await this.refreshTokenService.createRefreshToken(userId);
+    const newRefreshToken =
+      await this.refreshTokenService.createRefreshToken(userId);
 
     return {
       accessToken: newAccessToken,
@@ -254,9 +348,13 @@ export class AuthService {
     );
 
     // Log logout event
-    await this.securityService.logSecurityEvent(userId, SECURITY_EVENT_TYPES.SESSION_REVOKED, {
-      timestamp: new Date(),
-    });
+    await this.securityService.logSecurityEvent(
+      userId,
+      SECURITY_EVENT_TYPES.SESSION_REVOKED,
+      {
+        timestamp: new Date(),
+      },
+    );
   }
 
   async logoutAllDevices(userId: string): Promise<void> {
@@ -270,10 +368,14 @@ export class AuthService {
     );
 
     // Log the event
-    await this.securityService.logSecurityEvent(userId, SECURITY_EVENT_TYPES.SESSION_REVOKED, {
-      timestamp: new Date(),
-      allDevices: true,
-    });
+    await this.securityService.logSecurityEvent(
+      userId,
+      SECURITY_EVENT_TYPES.SESSION_REVOKED,
+      {
+        timestamp: new Date(),
+        allDevices: true,
+      },
+    );
   }
 
   private async createUserSession(
@@ -297,22 +399,32 @@ export class AuthService {
     await this.sessionRepository.save(session);
   }
 
-  private async logFailedLogin(email: string, reason: string, ipAddress?: string): Promise<void> {
+  private async logFailedLogin(
+    email: string,
+    reason: string,
+    ipAddress?: string,
+  ): Promise<void> {
     // Find user if exists to log the event
     const user = await this.userRepository.findOne({ where: { email } });
     if (user) {
-      await this.securityService.logSecurityEvent(user.id, SECURITY_EVENT_TYPES.LOGIN_FAILURE, {
-        reason,
-        ipAddress,
-        timestamp: new Date(),
-      });
+      await this.securityService.logSecurityEvent(
+        user.id,
+        SECURITY_EVENT_TYPES.LOGIN_FAILURE,
+        {
+          reason,
+          ipAddress,
+          timestamp: new Date(),
+        },
+      );
     }
   }
 
   async validateToken(token: string): Promise<any> {
     try {
       const payload = this.jwtService.verify(token);
-      const user = await this.userRepository.findOne({ where: { id: payload.sub } });
+      const user = await this.userRepository.findOne({
+        where: { id: payload.sub },
+      });
       if (!user) {
         throw new UnauthorizedException('User not found');
       }
@@ -326,7 +438,14 @@ export class AuthService {
     }
   }
 
-  async validateUser(email: string, password: string): Promise<Omit<User, 'password_hash'> | null> {
+  async findUserByEmail(email: string): Promise<User | null> {
+    return await this.userRepository.findOne({ where: { email } });
+  }
+
+  async validateUser(
+    email: string,
+    password: string,
+  ): Promise<Omit<User, 'password_hash'> | null> {
     const user = await this.userRepository.findOne({ where: { email } });
     if (!user) {
       return null;
@@ -351,11 +470,11 @@ export class AuthService {
   private async clearFailedLoginAttempts(email: string): Promise<void> {
     await this.userRepository.update(
       { email },
-      { 
+      {
         failed_login_attempts: 0,
         is_locked: false,
-        locked_until: new Date(0) // Set to epoch time (1970-01-01) to indicate no lock
-      }
+        locked_until: new Date(0), // Set to epoch time (1970-01-01) to indicate no lock
+      },
     );
   }
 }

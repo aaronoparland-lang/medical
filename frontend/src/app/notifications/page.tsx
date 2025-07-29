@@ -67,36 +67,30 @@ export default function NotificationsPage() {
       {
         id: '6',
         title: 'Progress update',
-        message: 'You\'ve completed 65% of the Anatomy course. Keep up the good work!',
+        message: "You've completed 65% of the Anatomy course. Keep up the good work!",
         date: new Date(Date.now() - 1000 * 60 * 60 * 96).toISOString(), // 4 days ago
         read: true,
         type: 'success',
       },
     ];
-    
+
     setNotifications(placeholderNotifications);
   }, []);
 
   const handleMarkAsRead = (id: string) => {
-    setNotifications(prev => 
-      prev.map(notification => 
-        notification.id === id 
-          ? { ...notification, read: true } 
-          : notification
+    setNotifications(prev =>
+      prev.map(notification =>
+        notification.id === id ? { ...notification, read: true } : notification
       )
     );
   };
 
   const handleMarkAllAsRead = () => {
-    setNotifications(prev => 
-      prev.map(notification => ({ ...notification, read: true }))
-    );
+    setNotifications(prev => prev.map(notification => ({ ...notification, read: true })));
   };
 
   const handleDeleteNotification = (id: string) => {
-    setNotifications(prev => 
-      prev.filter(notification => notification.id !== id)
-    );
+    setNotifications(prev => prev.filter(notification => notification.id !== id));
   };
 
   const handleClearAll = () => {
@@ -147,8 +141,8 @@ export default function NotificationsPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold">Notifications</h1>
         <div className="flex space-x-2">
-          <Button 
-            variant="secondary" 
+          <Button
+            variant="secondary"
             size="sm"
             onClick={handleMarkAllAsRead}
             disabled={!notifications.some(n => !n.read)}
@@ -156,8 +150,8 @@ export default function NotificationsPage() {
             <Check className="h-4 w-4 mr-1" />
             Mark All as Read
           </Button>
-          <Button 
-            variant="danger" 
+          <Button
+            variant="danger"
             size="sm"
             onClick={handleClearAll}
             disabled={notifications.length === 0}
@@ -171,8 +165,8 @@ export default function NotificationsPage() {
       <div className="flex space-x-2 mb-4">
         <button
           className={`px-4 py-2 rounded-md ${
-            filter === 'all' 
-              ? 'bg-blue-100 text-blue-700 border border-blue-300' 
+            filter === 'all'
+              ? 'bg-blue-100 text-blue-700 border border-blue-300'
               : 'bg-gray-100 text-gray-700 border border-gray-200'
           }`}
           onClick={() => setFilter('all')}
@@ -181,8 +175,8 @@ export default function NotificationsPage() {
         </button>
         <button
           className={`px-4 py-2 rounded-md ${
-            filter === 'unread' 
-              ? 'bg-blue-100 text-blue-700 border border-blue-300' 
+            filter === 'unread'
+              ? 'bg-blue-100 text-blue-700 border border-blue-300'
               : 'bg-gray-100 text-gray-700 border border-gray-200'
           }`}
           onClick={() => setFilter('unread')}
@@ -191,8 +185,8 @@ export default function NotificationsPage() {
         </button>
         <button
           className={`px-4 py-2 rounded-md ${
-            filter === 'read' 
-              ? 'bg-blue-100 text-blue-700 border border-blue-300' 
+            filter === 'read'
+              ? 'bg-blue-100 text-blue-700 border border-blue-300'
               : 'bg-gray-100 text-gray-700 border border-gray-200'
           }`}
           onClick={() => setFilter('read')}
@@ -207,44 +201,42 @@ export default function NotificationsPage() {
             <Bell className="h-12 w-12 mx-auto text-gray-400 mb-2" />
             <h3 className="text-lg font-medium text-gray-900">No notifications</h3>
             <p className="text-gray-500">
-              {filter === 'all' 
-                ? 'You don\'t have any notifications yet.' 
-                : filter === 'unread' 
-                  ? 'You don\'t have any unread notifications.' 
-                  : 'You don\'t have any read notifications.'}
+              {filter === 'all'
+                ? "You don't have any notifications yet."
+                : filter === 'unread'
+                  ? "You don't have any unread notifications."
+                  : "You don't have any read notifications."}
             </p>
           </CardContent>
         </Card>
       ) : (
         <div className="space-y-4">
           {filteredNotifications.map(notification => (
-            <Card 
-              key={notification.id} 
+            <Card
+              key={notification.id}
               className={`hover:shadow-md transition-shadow ${
                 !notification.read ? 'border-l-4 border-l-blue-500' : ''
               }`}
             >
               <CardContent className="p-4">
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 mt-1">
-                    {getNotificationIcon(notification.type)}
-                  </div>
+                  <div className="flex-shrink-0 mt-1">{getNotificationIcon(notification.type)}</div>
                   <div className="ml-3 flex-1">
                     <div className="flex items-center justify-between">
-                      <h3 className={`text-lg font-medium ${!notification.read ? 'text-gray-900' : 'text-gray-700'}`}>
+                      <h3
+                        className={`text-lg font-medium ${!notification.read ? 'text-gray-900' : 'text-gray-700'}`}
+                      >
                         {notification.title}
                       </h3>
-                      <span className="text-sm text-gray-500">
-                        {formatDate(notification.date)}
-                      </span>
+                      <span className="text-sm text-gray-500">{formatDate(notification.date)}</span>
                     </div>
                     <p className={`mt-1 ${!notification.read ? 'text-gray-700' : 'text-gray-500'}`}>
                       {notification.message}
                     </p>
                     <div className="mt-3 flex justify-end space-x-2">
                       {!notification.read && (
-                        <Button 
-                          variant="secondary" 
+                        <Button
+                          variant="secondary"
                           size="sm"
                           onClick={() => handleMarkAsRead(notification.id)}
                         >
@@ -252,8 +244,8 @@ export default function NotificationsPage() {
                           Mark as Read
                         </Button>
                       )}
-                      <Button 
-                        variant="danger" 
+                      <Button
+                        variant="danger"
                         size="sm"
                         onClick={() => handleDeleteNotification(notification.id)}
                       >

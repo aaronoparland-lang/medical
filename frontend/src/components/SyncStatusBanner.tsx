@@ -45,7 +45,9 @@ export function SyncStatusBanner() {
   };
 
   return (
-    <div className={`fixed bottom-0 left-0 right-0 p-2 ${getStatusColor()} transition-colors duration-300`}>
+    <div
+      className={`fixed bottom-0 left-0 right-0 p-2 ${getStatusColor()} transition-colors duration-300`}
+    >
       <div className="container mx-auto flex items-center justify-center gap-2">
         {getStatusIcon()}
         <span className="text-sm font-medium">{getStatusMessage()}</span>

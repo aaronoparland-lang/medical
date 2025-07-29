@@ -1,27 +1,27 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 export default function FeedbackForm({ userId }: { userId: string }) {
-  const [comments, setComments] = useState("");
+  const [comments, setComments] = useState('');
   const [rating, setRating] = useState<number | undefined>(undefined);
-  const [materialId, setMaterialId] = useState("");
-  const [unitId, setUnitId] = useState("");
+  const [materialId, setMaterialId] = useState('');
+  const [unitId, setUnitId] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/feedback", {
-      method: "POST",
+    const res = await fetch('/api/feedback', {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
       body: JSON.stringify({ userId, comments, rating, materialId, unitId }),
     });
     if (res.ok) {
-      alert("Feedback submitted!");
-      setComments("");
+      alert('Feedback submitted!');
+      setComments('');
       setRating(undefined);
-      setMaterialId("");
-      setUnitId("");
+      setMaterialId('');
+      setUnitId('');
     }
   };
 
@@ -30,15 +30,15 @@ export default function FeedbackForm({ userId }: { userId: string }) {
       <h2 className="text-xl font-semibold mb-4">Submit Feedback</h2>
       <textarea
         value={comments}
-        onChange={(e) => setComments(e.target.value)}
+        onChange={e => setComments(e.target.value)}
         placeholder="Your comments"
         className="w-full p-2 border rounded mb-4"
         required
       />
       <input
         type="number"
-        value={rating || ""}
-        onChange={(e) => setRating(parseInt(e.target.value))}
+        value={rating || ''}
+        onChange={e => setRating(parseInt(e.target.value))}
         placeholder="Rating (1-5)"
         min="1"
         max="5"
@@ -46,13 +46,13 @@ export default function FeedbackForm({ userId }: { userId: string }) {
       />
       <input
         value={materialId}
-        onChange={(e) => setMaterialId(e.target.value)}
+        onChange={e => setMaterialId(e.target.value)}
         placeholder="Material ID (optional)"
         className="w-full p-2 border rounded mb-4"
       />
       <input
         value={unitId}
-        onChange={(e) => setUnitId(e.target.value)}
+        onChange={e => setUnitId(e.target.value)}
         placeholder="Unit ID (optional)"
         className="w-full p-2 border rounded mb-4"
       />

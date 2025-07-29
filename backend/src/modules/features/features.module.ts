@@ -8,4 +8,4 @@ import { RedisModule } from '../redis/redis.module';
   providers: [UserFeaturesService, AIFeaturesService],
   exports: [UserFeaturesService, AIFeaturesService],
 })
-export class FeaturesModule {} 
+export class FeaturesModule {}

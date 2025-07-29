@@ -13,21 +13,11 @@ export default function MockLoginPage() {
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="username">Username</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            required
-          />
+          <input id="username" name="username" type="text" required />
         </div>
         <div>
           <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-          />
+          <input id="password" name="password" type="password" required />
         </div>
         <button type="submit">Sign in</button>
       </form>

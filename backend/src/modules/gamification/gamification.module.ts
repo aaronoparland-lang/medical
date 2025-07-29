@@ -14,4 +14,4 @@ import { Streak } from './streak.entity';
   providers: [GamificationService],
   exports: [GamificationService],
 })
-export class GamificationModule {} 
+export class GamificationModule {}

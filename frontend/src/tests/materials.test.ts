@@ -1,6 +1,6 @@
 /**
  * Materials Module Tests
- * 
+ *
  * This file contains tests for the materials module.
  */
 
@@ -29,12 +29,12 @@ describe('Materials Module', () => {
         { id: '1', title: 'Test Material 1' },
         { id: '2', title: 'Test Material 2' },
       ];
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockMaterials });
-      
+
       const materials = await materialService.getMaterials();
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials');
       expect(materials).toEqual(mockMaterials);
     });
@@ -42,16 +42,16 @@ describe('Materials Module', () => {
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockGetMaterials = vi.spyOn(mockApiService, 'getMaterials');
       mockGetMaterials.mockResolvedValueOnce([
         { id: '1', title: 'Mock Material 1' },
         { id: '2', title: 'Mock Material 2' },
       ]);
-      
+
       const materials = await materialService.getMaterials();
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials');
       expect(mockGetMaterials).toHaveBeenCalled();
       expect(materials.length).toBeGreaterThan(0);
@@ -61,12 +61,12 @@ describe('Materials Module', () => {
   describe('Get Material by ID', () => {
     it('should fetch a specific material from API when available', async () => {
       const mockMaterial = { id: '1', title: 'Test Material 1' };
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockMaterial });
-      
+
       const material = await materialService.getMaterialById('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials/1');
       expect(material).toEqual(mockMaterial);
     });
@@ -74,13 +74,13 @@ describe('Materials Module', () => {
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockGetMaterialById = vi.spyOn(mockApiService, 'getMaterialById');
       mockGetMaterialById.mockResolvedValueOnce({ id: '1', title: 'Mock Material 1' });
-      
+
       const material = await materialService.getMaterialById('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials/1');
       expect(mockGetMaterialById).toHaveBeenCalledWith('1');
       expect(material.id).toBe('1');
@@ -94,12 +94,12 @@ describe('Materials Module', () => {
       formData.append('title', 'New Material');
       formData.append('description', 'Test description');
       formData.append('file', new File(['test'], 'test.pdf', { type: 'application/pdf' }));
-      
+
       // Mock successful API response
       (api.post as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await materialService.uploadMaterial(formData);
-      
+
       expect(api.post).toHaveBeenCalledWith('/materials/upload', formData, expect.any(Object));
       expect(result).toEqual(mockResponse);
     });
@@ -109,16 +109,16 @@ describe('Materials Module', () => {
       formData.append('title', 'New Material');
       formData.append('description', 'Test description');
       formData.append('file', new File(['test'], 'test.pdf', { type: 'application/pdf' }));
-      
+
       // Mock API failure
       (api.post as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockCreateMaterial = vi.spyOn(mockApiService, 'createMaterial');
       mockCreateMaterial.mockResolvedValueOnce({ id: '3', title: 'New Material' });
-      
+
       const result = await materialService.uploadMaterial(formData);
-      
+
       expect(api.post).toHaveBeenCalled();
       expect(mockCreateMaterial).toHaveBeenCalled();
       expect(result.title).toBe('New Material');
@@ -129,22 +129,22 @@ describe('Materials Module', () => {
     it('should delete material from API when available', async () => {
       // Mock successful API response
       (api.delete as any).mockResolvedValueOnce({});
-      
+
       await materialService.deleteMaterial('1');
-      
+
       expect(api.delete).toHaveBeenCalledWith('/materials/1');
     });
 
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.delete as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockDeleteMaterial = vi.spyOn(mockApiService, 'deleteMaterial');
       mockDeleteMaterial.mockResolvedValueOnce({ success: true });
-      
+
       await materialService.deleteMaterial('1');
-      
+
       expect(api.delete).toHaveBeenCalledWith('/materials/1');
       expect(mockDeleteMaterial).toHaveBeenCalledWith('1');
     });

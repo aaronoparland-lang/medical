@@ -14,29 +14,29 @@ const AnalyticsPage = () => {
       value: '2,543',
       change: '+12%',
       icon: Users,
-      color: 'blue'
+      color: 'blue',
     },
     {
       title: 'Active Courses',
       value: '156',
       change: '+5%',
       icon: BookOpen,
-      color: 'green'
+      color: 'green',
     },
     {
       title: 'Study Hours',
       value: '12,456',
       change: '+23%',
       icon: Activity,
-      color: 'purple'
+      color: 'purple',
     },
     {
       title: 'Completion Rate',
       value: '78%',
       change: '+8%',
       icon: TrendingUp,
-      color: 'yellow'
-    }
+      color: 'yellow',
+    },
   ];
 
   const roleDistribution = [
@@ -44,7 +44,7 @@ const AnalyticsPage = () => {
     { role: 'Instructors', count: 150 },
     { role: 'Residents', count: 300 },
     { role: 'Attending', count: 200 },
-    { role: 'Admin', count: 93 }
+    { role: 'Admin', count: 93 },
   ];
 
   return (
@@ -54,7 +54,7 @@ const AnalyticsPage = () => {
         <select
           aria-label="Select time range"
           value={timeRange}
-          onChange={(e) => setTimeRange(e.target.value)}
+          onChange={e => setTimeRange(e.target.value)}
           className="rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
         >
           <option value="7d">Last 7 days</option>
@@ -72,7 +72,9 @@ const AnalyticsPage = () => {
               <div>
                 <p className="text-sm text-gray-600">{metric.title}</p>
                 <p className="text-2xl font-bold mt-1">{metric.value}</p>
-                <p className={`text-sm ${metric.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                <p
+                  className={`text-sm ${metric.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}
+                >
                   {metric.change} from last period
                 </p>
               </div>
@@ -110,7 +112,7 @@ const AnalyticsPage = () => {
             { time: '2 hours ago', event: 'New course "Advanced Cardiology" published' },
             { time: '4 hours ago', event: '50 new students enrolled' },
             { time: '1 day ago', event: 'System maintenance completed' },
-            { time: '2 days ago', event: 'New instructor joined the platform' }
+            { time: '2 days ago', event: 'New instructor joined the platform' },
           ].map((activity, index) => (
             <div key={index} className="flex items-start space-x-4">
               <div className="w-24 text-sm text-gray-500">{activity.time}</div>
@@ -125,4 +127,4 @@ const AnalyticsPage = () => {
   );
 };
 
-export default AnalyticsPage; 
+export default AnalyticsPage;

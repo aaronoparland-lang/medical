@@ -1,5 +1,3 @@
-# Python Analytics specific .dockerignore
-
 # Python
 __pycache__/
 *.py[cod]
@@ -31,36 +29,53 @@ env.bak/
 venv.bak/
 
 # Testing
-htmlcov/
-.tox/
 .coverage
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
 .coverage.*
-.cache
-nosetests.xml
 coverage.xml
 *.cover
 .hypothesis/
-.pytest_cache/
+test_*.py
 
-# Development files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Environment variables
+.env*
 
-# Logs
-*.log
-
-# IDE
-.vscode/
-.idea/
+# IDE and editor files
+.vscode
+.idea
 *.swp
 *.swo
+*~
 
-# OS
+# OS generated files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Git
+.git
+.gitignore
+README.md
+CHANGELOG.md
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Scripts
+scripts
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -68,7 +83,6 @@ Thumbs.db
 # pyenv
 .python-version
 
-# Docker
-Dockerfile*
-docker-compose*.yml
-.dockerignore
+# Temporary files
+tmp
+temp

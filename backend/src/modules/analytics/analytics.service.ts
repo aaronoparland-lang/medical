@@ -26,13 +26,15 @@ export class AnalyticsService {
   async getLearningPatterns(userId: string) {
     try {
       const { data } = await firstValueFrom(
-        this.httpService.get(`${this.analyticsUrl}/api/analytics/learning-patterns/${userId}`)
+        this.httpService.get(
+          `${this.analyticsUrl}/api/analytics/learning-patterns/${userId}`,
+        ),
       );
       return data;
     } catch (error) {
       throw new HttpException(
         'Failed to fetch learning patterns',
-        HttpStatus.INTERNAL_SERVER_ERROR
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
   }
@@ -40,13 +42,15 @@ export class AnalyticsService {
   async getRecommendations(userId: string) {
     try {
       const { data } = await firstValueFrom(
-        this.httpService.get(`${this.analyticsUrl}/api/analytics/recommendations/${userId}`)
+        this.httpService.get(
+          `${this.analyticsUrl}/api/analytics/recommendations/${userId}`,
+        ),
       );
       return data;
     } catch (error) {
       throw new HttpException(
         'Failed to fetch recommendations',
-        HttpStatus.INTERNAL_SERVER_ERROR
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
   }
@@ -54,13 +58,15 @@ export class AnalyticsService {
   async getPerformanceMetrics(userId: string) {
     try {
       const { data } = await firstValueFrom(
-        this.httpService.get(`${this.analyticsUrl}/api/analytics/performance/${userId}`)
+        this.httpService.get(
+          `${this.analyticsUrl}/api/analytics/performance/${userId}`,
+        ),
       );
       return data;
     } catch (error) {
       throw new HttpException(
         'Failed to fetch performance metrics',
-        HttpStatus.INTERNAL_SERVER_ERROR
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
   }
@@ -68,36 +74,46 @@ export class AnalyticsService {
   async getPeerBenchmarks(userId: string) {
     try {
       const { data } = await firstValueFrom(
-        this.httpService.get(`${this.analyticsUrl}/api/analytics/benchmarks/${userId}`)
+        this.httpService.get(
+          `${this.analyticsUrl}/api/analytics/benchmarks/${userId}`,
+        ),
       );
       return data;
     } catch (error) {
       throw new HttpException(
         'Failed to fetch peer benchmarks',
-        HttpStatus.INTERNAL_SERVER_ERROR
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
   }
 
-  async trackEvent(userId: string, eventType: string, data: any): Promise<void> {
+  async trackEvent(
+    userId: string,
+    eventType: string,
+    data: any,
+  ): Promise<void> {
     await firstValueFrom(
       this.httpService.post(`${this.analyticsUrl}/events`, {
         userId,
         eventType,
         data,
-        timestamp: new Date()
-      })
+        timestamp: new Date(),
+      }),
     );
   }
 
-  async trackPageView(userId: string, page: string, metadata: any): Promise<void> {
+  async trackPageView(
+    userId: string,
+    page: string,
+    metadata: any,
+  ): Promise<void> {
     await firstValueFrom(
       this.httpService.post(`${this.analyticsUrl}/pageviews`, {
         userId,
         page,
         metadata,
-        timestamp: new Date()
-      })
+        timestamp: new Date(),
+      }),
     );
   }
 
@@ -107,11 +123,11 @@ export class AnalyticsService {
         userId,
         error: {
           message: error.message,
-          stack: error.stack
+          stack: error.stack,
         },
         context,
-        timestamp: new Date()
-      })
+        timestamp: new Date(),
+      }),
     );
   }
 
@@ -120,8 +136,8 @@ export class AnalyticsService {
       this.httpService.post(`${this.analyticsUrl}/performance`, {
         userId,
         metrics,
-        timestamp: new Date()
-      })
+        timestamp: new Date(),
+      }),
     );
   }
 
@@ -141,4 +157,4 @@ export class AnalyticsService {
     // TODO: Analyze which topics/questions in the unit are most often missed by this user
     // Example: Aggregate incorrect answers by topic for this user's attempts
   }
-} 
+}

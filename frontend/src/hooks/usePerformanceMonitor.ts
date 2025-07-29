@@ -16,10 +16,10 @@ export function usePerformanceMonitor(options: PerformanceOptions) {
     if (options.trackRender) {
       const currentTime = performance.now();
       const renderTime = currentTime - lastRenderTime.current;
-      
+
       performanceMonitor.addMetric(`render_${options.componentName}`, renderTime, {
         renderCount: renderCount.current.toString(),
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       });
 
       lastRenderTime.current = currentTime;
@@ -35,7 +35,7 @@ export function usePerformanceMonitor(options: PerformanceOptions) {
       const duration = performance.now() - startTime;
       performanceMonitor.addMetric(`async_${options.componentName}_${name}`, duration, {
         component: options.componentName,
-        operation: name
+        operation: name,
       });
     }
   };
@@ -48,7 +48,7 @@ export function usePerformanceMonitor(options: PerformanceOptions) {
       const duration = performance.now() - startTime;
       performanceMonitor.addMetric(`sync_${options.componentName}_${name}`, duration, {
         component: options.componentName,
-        operation: name
+        operation: name,
       });
     }
   };
@@ -56,6 +56,6 @@ export function usePerformanceMonitor(options: PerformanceOptions) {
   return {
     measureAsync,
     measureSync,
-    renderCount: renderCount.current
+    renderCount: renderCount.current,
   };
-} 
+}

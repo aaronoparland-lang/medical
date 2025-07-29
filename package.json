@@ -41,7 +41,14 @@
     "clean": "npm run clean:frontend && npm run clean:backend && npm run clean:analytics",
     "clean:frontend": "cd frontend && rm -rf .next node_modules",
     "clean:backend": "cd backend && rm -rf dist node_modules",
-    "clean:analytics": "cd backend/python_analytics && rm -rf __pycache__ .pytest_cache"
+    "clean:analytics": "cd backend/python_analytics && rm -rf __pycache__ .pytest_cache",
+    "version:patch": "npm version patch && npm run version:sync",
+    "version:minor": "npm version minor && npm run version:sync",
+    "version:major": "npm version major && npm run version:sync",
+    "version:sync": "node scripts/sync-versions.js",
+    "version:check": "node scripts/check-versions.js",
+    "test:auth": "node test-frontend-auth.js",
+    "test:e2e:auth": "cd backend && node test-e2e-auth.js"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Clock, 
-  Search, 
-  Filter, 
+import {
+  Clock,
+  Search,
+  Filter,
   Download,
   User,
   LogIn,
@@ -12,7 +12,7 @@ import {
   Mail,
   Shield,
   BookOpen,
-  FileText
+  FileText,
 } from 'lucide-react';
 
 interface ActivityLog {
@@ -39,7 +39,7 @@ const UserActivityLog: React.FC = () => {
       action: 'Logged in',
       details: 'Successfully logged in from Chrome browser',
       timestamp: '2024-03-15 10:30 AM',
-      category: 'auth'
+      category: 'auth',
     },
     {
       id: '2',
@@ -48,7 +48,7 @@ const UserActivityLog: React.FC = () => {
       action: 'Updated Profile',
       details: 'Changed email address',
       timestamp: '2024-03-15 11:15 AM',
-      category: 'profile'
+      category: 'profile',
     },
     {
       id: '3',
@@ -57,8 +57,8 @@ const UserActivityLog: React.FC = () => {
       action: 'Accessed Course',
       details: 'Viewed Cardiology Module 3',
       timestamp: '2024-03-15 09:45 AM',
-      category: 'content'
-    }
+      category: 'content',
+    },
   ];
 
   const getActionIcon = (category: string) => {
@@ -92,13 +92,13 @@ const UserActivityLog: React.FC = () => {
   };
 
   const filteredActivities = activities.filter(activity => {
-    const matchesSearch = 
+    const matchesSearch =
       activity.userName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       activity.action.toLowerCase().includes(searchQuery.toLowerCase()) ||
       activity.details.toLowerCase().includes(searchQuery.toLowerCase());
-    
+
     const matchesCategory = selectedCategory ? activity.category === selectedCategory : true;
-    
+
     return matchesSearch && matchesCategory;
   });
 
@@ -107,7 +107,9 @@ const UserActivityLog: React.FC = () => {
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-semibold">User Activity Log</h2>
         <button
-          onClick={() => {/* Export functionality */}}
+          onClick={() => {
+            /* Export functionality */
+          }}
           className="flex items-center px-4 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
         >
           <Download className="w-4 h-4 mr-2" />
@@ -123,14 +125,14 @@ const UserActivityLog: React.FC = () => {
             type="text"
             placeholder="Search activities..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             className="pl-10 pr-4 py-2 w-full rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
         </div>
         <div>
           <select
             value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
+            onChange={e => setSelectedCategory(e.target.value)}
             className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="">All Categories</option>
@@ -143,7 +145,7 @@ const UserActivityLog: React.FC = () => {
         <div>
           <select
             value={timeRange}
-            onChange={(e) => setTimeRange(e.target.value)}
+            onChange={e => setTimeRange(e.target.value)}
             className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Time</option>
@@ -156,31 +158,23 @@ const UserActivityLog: React.FC = () => {
 
       {/* Activity Timeline */}
       <div className="space-y-6">
-        {filteredActivities.map((activity) => (
+        {filteredActivities.map(activity => (
           <div key={activity.id} className="flex items-start space-x-4">
             <div className="flex-shrink-0">
-              <div className="p-2 rounded-full bg-gray-50">
-                {getActionIcon(activity.category)}
-              </div>
+              <div className="p-2 rounded-full bg-gray-50">{getActionIcon(activity.category)}</div>
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-gray-900">
-                  {activity.userName}
-                </p>
-                <span className={`px-2 py-1 text-xs rounded-full ${getCategoryColor(activity.category)}`}>
+                <p className="text-sm font-medium text-gray-900">{activity.userName}</p>
+                <span
+                  className={`px-2 py-1 text-xs rounded-full ${getCategoryColor(activity.category)}`}
+                >
                   {activity.category}
                 </span>
               </div>
-              <p className="text-sm text-gray-900 mt-1">
-                {activity.action}
-              </p>
-              <p className="text-sm text-gray-500 mt-1">
-                {activity.details}
-              </p>
-              <p className="text-xs text-gray-400 mt-2">
-                {activity.timestamp}
-              </p>
+              <p className="text-sm text-gray-900 mt-1">{activity.action}</p>
+              <p className="text-sm text-gray-500 mt-1">{activity.details}</p>
+              <p className="text-xs text-gray-400 mt-2">{activity.timestamp}</p>
             </div>
           </div>
         ))}
@@ -192,14 +186,10 @@ const UserActivityLog: React.FC = () => {
           Showing {filteredActivities.length} of {activities.length} activities
         </div>
         <div className="flex space-x-2">
-          <button
-            className="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50"
-          >
+          <button className="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">
             Previous
           </button>
-          <button
-            className="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50"
-          >
+          <button className="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">
             Next
           </button>
         </div>
@@ -208,4 +198,4 @@ const UserActivityLog: React.FC = () => {
   );
 };
 
-export default UserActivityLog; 
+export default UserActivityLog;

@@ -65,12 +65,15 @@ export class AuditLogService {
       // 1. Store in database
       // 2. Send to external logging service
       // 3. Emit events for real-time monitoring
-      
+
       if (this.isSecurityCriticalEvent(eventType)) {
         this.handleSecurityCriticalEvent(entry);
       }
     } catch (error) {
-      this.logger.error(`Failed to log audit event: ${error.message}`, error.stack);
+      this.logger.error(
+        `Failed to log audit event: ${error.message}`,
+        error.stack,
+      );
     }
   }
 
@@ -92,7 +95,10 @@ export class AuditLogService {
     this.logger.warn(`Security critical event: ${JSON.stringify(entry)}`);
   }
 
-  async getRecentFailedLogins(userId: string, minutes: number = 15): Promise<number> {
+  async getRecentFailedLogins(
+    userId: string,
+    minutes: number = 15,
+  ): Promise<number> {
     // In a real implementation, this would query the database
     // For now, we'll just return 0
     return 0;

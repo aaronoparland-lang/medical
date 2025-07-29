@@ -1,13 +1,13 @@
 import { jwtDecode } from 'jwt-decode';
 import Cookies from 'js-cookie';
 import axios from 'axios';
-import { 
-  LoginRequest, 
-  LoginResponse, 
-  RegisterRequest, 
+import {
+  LoginRequest,
+  LoginResponse,
+  RegisterRequest,
   RegisterResponse,
   ApiResponse,
-  ApiError
+  ApiError,
 } from '@/types/api';
 import { User } from '@/types/auth';
 
@@ -71,7 +71,7 @@ class AuthService {
       expires,
       secure: true,
       sameSite: 'strict',
-      path: '/'
+      path: '/',
     });
   }
 
@@ -107,7 +107,8 @@ class AuthService {
         }
 
         const csrfToken = this.generateCSRFToken();
-        const response = await this.axiosInstance.post<ApiResponse<AuthTokens>>('/auth/refresh',
+        const response = await this.axiosInstance.post<ApiResponse<AuthTokens>>(
+          '/auth/refresh',
           { refreshToken },
           { headers: { 'X-CSRF-Token': csrfToken } }
         );
@@ -146,7 +147,8 @@ class AuthService {
 
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     const csrfToken = this.generateCSRFToken();
-    const response = await this.axiosInstance.post<ApiResponse<LoginResponse>>('/auth/login',
+    const response = await this.axiosInstance.post<ApiResponse<LoginResponse>>(
+      '/auth/login',
       credentials,
       { headers: { 'X-CSRF-Token': csrfToken } }
     );
@@ -164,7 +166,8 @@ class AuthService {
       const refreshToken = this.getSecureCookie(this.REFRESH_TOKEN_KEY);
       if (refreshToken) {
         const csrfToken = this.generateCSRFToken();
-        await this.axiosInstance.post<ApiResponse<void>>('/auth/logout',
+        await this.axiosInstance.post<ApiResponse<void>>(
+          '/auth/logout',
           { refreshToken },
           { headers: { 'X-CSRF-Token': csrfToken } }
         );
@@ -178,7 +181,8 @@ class AuthService {
 
   async register(userData: RegisterRequest): Promise<RegisterResponse> {
     const csrfToken = this.generateCSRFToken();
-    const response = await this.axiosInstance.post<ApiResponse<RegisterResponse>>('/auth/register',
+    const response = await this.axiosInstance.post<ApiResponse<RegisterResponse>>(
+      '/auth/register',
       userData,
       { headers: { 'X-CSRF-Token': csrfToken } }
     );
@@ -193,7 +197,8 @@ class AuthService {
 
   async forgotPassword(email: string): Promise<void> {
     const csrfToken = this.generateCSRFToken();
-    await this.axiosInstance.post<ApiResponse<void>>('/auth/forgot-password',
+    await this.axiosInstance.post<ApiResponse<void>>(
+      '/auth/forgot-password',
       { email },
       { headers: { 'X-CSRF-Token': csrfToken } }
     );
@@ -201,7 +206,8 @@ class AuthService {
 
   async resetPassword(token: string, newPassword: string): Promise<void> {
     const csrfToken = this.generateCSRFToken();
-    await this.axiosInstance.post<ApiResponse<void>>(`/auth/reset-password/${token}`,
+    await this.axiosInstance.post<ApiResponse<void>>(
+      `/auth/reset-password/${token}`,
       { password: newPassword },
       { headers: { 'X-CSRF-Token': csrfToken } }
     );
@@ -210,14 +216,14 @@ class AuthService {
   async verifyEmail(token: string): Promise<void> {
     const csrfToken = this.generateCSRFToken();
     await this.axiosInstance.get<ApiResponse<void>>(`/auth/verify-email/${token}`, {
-      headers: { 'X-CSRF-Token': csrfToken }
+      headers: { 'X-CSRF-Token': csrfToken },
     });
   }
 
   async getCurrentUser(): Promise<User> {
     const csrfToken = this.generateCSRFToken();
     const response = await this.axiosInstance.get<ApiResponse<User>>('/auth/me', {
-      headers: { 'X-CSRF-Token': csrfToken }
+      headers: { 'X-CSRF-Token': csrfToken },
     });
     return response.data.data;
   }

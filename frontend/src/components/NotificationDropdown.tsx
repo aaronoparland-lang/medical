@@ -47,7 +47,7 @@ export default function NotificationDropdown() {
         type: 'warning',
       },
     ];
-    
+
     setNotifications(placeholderNotifications);
   }, []);
 
@@ -66,11 +66,9 @@ export default function NotificationDropdown() {
 
   const handleNotificationClick = (id: string) => {
     // Mark notification as read
-    setNotifications(prev => 
-      prev.map(notification => 
-        notification.id === id 
-          ? { ...notification, read: true } 
-          : notification
+    setNotifications(prev =>
+      prev.map(notification =>
+        notification.id === id ? { ...notification, read: true } : notification
       )
     );
   };
@@ -81,21 +79,21 @@ export default function NotificationDropdown() {
     const date = new Date(dateString);
     const now = new Date();
     const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-    
+
     if (seconds < 60) return `${seconds} seconds ago`;
-    
+
     const minutes = Math.floor(seconds / 60);
     if (minutes < 60) return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`;
-    
+
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
-    
+
     const days = Math.floor(hours / 24);
     if (days < 30) return `${days} day${days !== 1 ? 's' : ''} ago`;
-    
+
     const months = Math.floor(days / 30);
     if (months < 12) return `${months} month${months !== 1 ? 's' : ''} ago`;
-    
+
     const years = Math.floor(months / 12);
     return `${years} year${years !== 1 ? 's' : ''} ago`;
   };
@@ -118,7 +116,7 @@ export default function NotificationDropdown() {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        className="relative p-2 text-gray-600 hover:text-gray-900 focus:outline-none"
+        className="relative p-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white focus:outline-none transition-colors"
         onClick={() => setIsOpen(!isOpen)}
       >
         <Bell className="h-6 w-6" />
@@ -128,27 +126,30 @@ export default function NotificationDropdown() {
           </span>
         )}
       </button>
-      
+
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg z-10 overflow-hidden">
-          <div className="p-3 border-b border-gray-200 flex justify-between items-center">
-            <h3 className="font-medium">Notifications</h3>
-            <Link href="/notifications" className="text-sm text-blue-600 hover:text-blue-800">
+        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 z-10 overflow-hidden">
+          <div className="p-3 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            <h3 className="font-medium text-gray-900 dark:text-white">Notifications</h3>
+            <Link
+              href="/notifications"
+              className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+            >
               View All
             </Link>
           </div>
-          
+
           <div className="max-h-96 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="p-4 text-center text-gray-500">
+              <div className="p-4 text-center text-gray-500 dark:text-gray-400">
                 No notifications
               </div>
             ) : (
               notifications.slice(0, 5).map(notification => (
-                <div 
+                <div
                   key={notification.id}
-                  className={`p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer ${
-                    !notification.read ? 'bg-blue-50' : ''
+                  className={`p-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors ${
+                    !notification.read ? 'bg-blue-50 dark:bg-blue-900/20' : ''
                   }`}
                   onClick={() => handleNotificationClick(notification.id)}
                 >
@@ -157,16 +158,22 @@ export default function NotificationDropdown() {
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="ml-3 flex-1">
-                      <div className="text-sm font-medium">{notification.title}</div>
-                      <div className="text-xs text-gray-500 mt-1">{notification.message}</div>
-                      <div className="text-xs text-gray-400 mt-1">{getTimeAgo(notification.date)}</div>
+                      <div className="text-sm font-medium text-gray-900 dark:text-white">
+                        {notification.title}
+                      </div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        {notification.message}
+                      </div>
+                      <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                        {getTimeAgo(notification.date)}
+                      </div>
                     </div>
                   </div>
                 </div>
               ))
             )}
           </div>
-          
+
           <div className="p-2 border-t border-gray-200 bg-gray-50 text-center">
             <Link href="/notifications" className="text-sm text-blue-600 hover:text-blue-800">
               See all notifications

@@ -37,7 +37,7 @@ export default function CourseQuizPage() {
         setError(null);
         const [courseResponse, quizzesResponse] = await Promise.all([
           apiService.get(`/courses/${courseId}`),
-          apiService.get(`/courses/${courseId}/quizzes`)
+          apiService.get(`/courses/${courseId}/quizzes`),
         ]);
         setCourseTitle(courseResponse.data.title);
         setQuizzes(quizzesResponse.data);
@@ -73,9 +73,7 @@ export default function CourseQuizPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
           <div className="text-center">
-            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-              Error Loading Quizzes
-            </h2>
+            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Error Loading Quizzes</h2>
             <p className="mt-2 text-sm text-gray-600">{error}</p>
             <div className="mt-5">
               <button
@@ -93,10 +91,7 @@ export default function CourseQuizPage() {
 
   return (
     <ErrorBoundary>
-      <SEO
-        title={`${courseTitle} - Quizzes`}
-        description={`Course quizzes for ${courseTitle}`}
-      />
+      <SEO title={`${courseTitle} - Quizzes`} description={`Course quizzes for ${courseTitle}`} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -108,7 +103,7 @@ export default function CourseQuizPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {quizzes.map((quiz) => (
+          {quizzes.map(quiz => (
             <div
               key={quiz.id}
               className="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden"
@@ -130,9 +125,7 @@ export default function CourseQuizPage() {
                   </span>
                 </div>
 
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  {quiz.description}
-                </p>
+                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{quiz.description}</p>
 
                 <div className="mt-4 space-y-2">
                   <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
@@ -178,4 +171,4 @@ export default function CourseQuizPage() {
       </div>
     </ErrorBoundary>
   );
-} 
+}

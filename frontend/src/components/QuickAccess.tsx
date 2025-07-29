@@ -12,10 +12,11 @@ interface QuickLinkProps {
 }
 
 const QuickLink: React.FC<QuickLinkProps> = ({ href, icon, title, subtitle }) => (
-  <Link href={href} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-    <div className="flex-shrink-0">
-      {icon}
-    </div>
+  <Link
+    href={href}
+    className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
+  >
+    <div className="flex-shrink-0">{icon}</div>
     <div>
       <h3 className="font-medium text-gray-900">{title}</h3>
       <p className="text-sm text-gray-500">{subtitle}</p>
@@ -26,29 +27,29 @@ const QuickLink: React.FC<QuickLinkProps> = ({ href, icon, title, subtitle }) =>
 export default function QuickAccess() {
   const quickLinks = [
     {
-      href: "/subjects/anatomy",
+      href: '/subjects/anatomy',
       icon: <FaHeartbeat className="h-5 w-5 text-red-500" />,
-      title: "Anatomy",
-      subtitle: "Resume cardiovascular system"
+      title: 'Anatomy',
+      subtitle: 'Resume cardiovascular system',
     },
     {
-      href: "/subjects/physiology",
+      href: '/subjects/physiology',
       icon: <FaBrain className="h-5 w-5 text-blue-500" />,
-      title: "Physiology",
-      subtitle: "Neural mechanisms"
+      title: 'Physiology',
+      subtitle: 'Neural mechanisms',
     },
     {
-      href: "/subjects/pathology",
+      href: '/subjects/pathology',
       icon: <FaVials className="h-5 w-5 text-purple-500" />,
-      title: "Pathology",
-      subtitle: "Disease processes"
+      title: 'Pathology',
+      subtitle: 'Disease processes',
     },
     {
-      href: "/materials/recent",
+      href: '/materials/recent',
       icon: <FaBookMedical className="h-5 w-5 text-green-500" />,
-      title: "Recent Materials",
-      subtitle: "Latest study resources"
-    }
+      title: 'Recent Materials',
+      subtitle: 'Latest study resources',
+    },
   ];
 
   return (

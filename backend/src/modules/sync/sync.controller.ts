@@ -5,12 +5,12 @@ import { RequestWithUser } from '../../common/interfaces/request-with-user.inter
 
 @Controller('sync')
 export class SyncController {
-    constructor(private readonly syncService: SyncService) {}
+  constructor(private readonly syncService: SyncService) {}
 
-    @UseGuards(JwtAuthGuard)
-    @Post('progress')
-    async syncProgress(@Request() req: RequestWithUser) {
-        await this.syncService.syncUserProgress(req.user.id);
-        return { message: 'Progress synced successfully' };
-    }
-} 
+  @UseGuards(JwtAuthGuard)
+  @Post('progress')
+  async syncProgress(@Request() req: RequestWithUser) {
+    await this.syncService.syncUserProgress(req.user.id);
+    return { message: 'Progress synced successfully' };
+  }
+}

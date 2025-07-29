@@ -12,9 +12,9 @@ const PORT = process.env.SERVER_PORT || 3002;
 const dbConfig = {
   host: process.env.POSTGRES_HOST || 'localhost',
   port: process.env.POSTGRES_PORT || 5432,
-  user: process.env.POSTGRES_USER || 'medical',
+  user: process.env.POSTGRES_USER,
   password: process.env.POSTGRES_PASSWORD,
-  database: process.env.POSTGRES_DB || 'medical_tracker',
+  database: process.env.POSTGRES_DB,
 };
 
 // JWT configuration

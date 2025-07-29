@@ -1,8 +1,8 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class AddAnalyticsTables1712261992 implements MigrationInterface {
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             CREATE TABLE study_events (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 user_id VARCHAR NOT NULL,
@@ -31,12 +31,12 @@ export class AddAnalyticsTables1712261992 implements MigrationInterface {
             CREATE INDEX idx_quiz_attempts_quiz_id ON quiz_attempts(quiz_id);
             CREATE INDEX idx_quiz_attempts_created_at ON quiz_attempts(created_at);
         `);
-    }
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             DROP TABLE IF EXISTS study_events;
             DROP TABLE IF EXISTS quiz_attempts;
         `);
-    }
-} 
+  }
+}

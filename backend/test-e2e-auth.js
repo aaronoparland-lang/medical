@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const BASE_URL = 'http://localhost:3002/api/v1';
+const BASE_URL = 'http://localhost:3002';
 
 async function testEndToEnd() {
   console.log('🚀 Starting End-to-End Authentication Tests...\n');

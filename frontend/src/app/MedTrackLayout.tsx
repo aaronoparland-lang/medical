@@ -12,8 +12,6 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { AppHeader } from '@/components/layout/AppHeader';
-import MobileNav from '@/components/layout/MobileNav';
-import MainNav from '@/components/layout/MainNav';
 
 // Types
 interface User {
@@ -91,10 +89,8 @@ const MedTrackLayout: React.FC<LayoutProps> = ({ children }) => {
 
   // Sidebar section toggle
   const toggleSection = (sectionId: string): void => {
-    setExpandedSections((prev) =>
-      prev.includes(sectionId)
-        ? prev.filter((id) => id !== sectionId)
-        : [...prev, sectionId]
+    setExpandedSections(prev =>
+      prev.includes(sectionId) ? prev.filter(id => id !== sectionId) : [...prev, sectionId]
     );
   };
 
@@ -131,9 +127,6 @@ const MedTrackLayout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <ErrorBoundary>
       <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
-        {/* Responsive Navigation */}
-        <MobileNav />
-        <MainNav />
         {/* Sidebar */}
         <AppSidebar
           sidebarOpen={sidebarOpen}
@@ -166,9 +159,7 @@ const MedTrackLayout: React.FC<LayoutProps> = ({ children }) => {
           {/* Main Content */}
           <main className="flex-1 overflow-auto">
             <div className="p-4 sm:p-6 lg:p-8">
-              <Suspense fallback={<LoadingSpinner />}>
-                {children}
-              </Suspense>
+              <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
             </div>
           </main>
 
@@ -183,13 +174,22 @@ const MedTrackLayout: React.FC<LayoutProps> = ({ children }) => {
                 </span>
               </div>
               <div className="flex items-center space-x-4 mt-2 sm:mt-0">
-                <a href="#" className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
+                <a
+                  href="#"
+                  className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+                >
                   Privacy Policy
                 </a>
-                <a href="#" className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
+                <a
+                  href="#"
+                  className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+                >
                   Terms of Service
                 </a>
-                <a href="#" className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
+                <a
+                  href="#"
+                  className="text-sm hover:underline text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+                >
                   Support
                 </a>
               </div>

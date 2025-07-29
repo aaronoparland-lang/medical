@@ -62,7 +62,11 @@ export class TestController {
         {
           name: 'quiz',
           status: 'active',
-          endpoints: ['/quiz/unit/:unitId', '/quiz/submit', '/quiz/results/:userId/:unitId'],
+          endpoints: [
+            '/quiz/unit/:unitId',
+            '/quiz/submit',
+            '/quiz/results/:userId/:unitId',
+          ],
         },
         {
           name: 'notifications',
@@ -80,8 +84,16 @@ export class TestController {
         name: 'auth',
         description: 'Handles user authentication and authorization',
         endpoints: [
-          { path: '/auth/login', method: 'POST', description: 'Authenticate user' },
-          { path: '/auth/profile', method: 'GET', description: 'Get user profile' },
+          {
+            path: '/auth/login',
+            method: 'POST',
+            description: 'Authenticate user',
+          },
+          {
+            path: '/auth/profile',
+            method: 'GET',
+            description: 'Get user profile',
+          },
         ],
         dependencies: ['users'],
       },
@@ -89,11 +101,31 @@ export class TestController {
         name: 'materials',
         description: 'Manages study materials',
         endpoints: [
-          { path: '/materials', method: 'GET', description: 'Get all materials' },
-          { path: '/materials/:id', method: 'GET', description: 'Get material by ID' },
-          { path: '/materials', method: 'POST', description: 'Create new material' },
-          { path: '/materials/:id', method: 'DELETE', description: 'Delete material' },
-          { path: '/materials/upload', method: 'POST', description: 'Upload material file' },
+          {
+            path: '/materials',
+            method: 'GET',
+            description: 'Get all materials',
+          },
+          {
+            path: '/materials/:id',
+            method: 'GET',
+            description: 'Get material by ID',
+          },
+          {
+            path: '/materials',
+            method: 'POST',
+            description: 'Create new material',
+          },
+          {
+            path: '/materials/:id',
+            method: 'DELETE',
+            description: 'Delete material',
+          },
+          {
+            path: '/materials/upload',
+            method: 'POST',
+            description: 'Upload material file',
+          },
         ],
         dependencies: ['units'],
       },
@@ -120,8 +152,16 @@ export class TestController {
         name: 'progress',
         description: 'Tracks user progress through units',
         endpoints: [
-          { path: '/progress/:unitId', method: 'POST', description: 'Update unit progress' },
-          { path: '/progress/user/:userId', method: 'GET', description: 'Get user progress' },
+          {
+            path: '/progress/:unitId',
+            method: 'POST',
+            description: 'Update unit progress',
+          },
+          {
+            path: '/progress/user/:userId',
+            method: 'GET',
+            description: 'Get user progress',
+          },
         ],
         dependencies: ['users', 'units'],
       },
@@ -129,9 +169,21 @@ export class TestController {
         name: 'quiz',
         description: 'Manages quizzes for units',
         endpoints: [
-          { path: '/quiz/unit/:unitId', method: 'GET', description: 'Get quiz for unit' },
-          { path: '/quiz/submit', method: 'POST', description: 'Submit quiz answers' },
-          { path: '/quiz/results/:userId/:unitId', method: 'GET', description: 'Get quiz results' },
+          {
+            path: '/quiz/unit/:unitId',
+            method: 'GET',
+            description: 'Get quiz for unit',
+          },
+          {
+            path: '/quiz/submit',
+            method: 'POST',
+            description: 'Submit quiz answers',
+          },
+          {
+            path: '/quiz/results/:userId/:unitId',
+            method: 'GET',
+            description: 'Get quiz results',
+          },
         ],
         dependencies: ['units', 'progress'],
       },
@@ -139,8 +191,16 @@ export class TestController {
         name: 'notifications',
         description: 'Manages user notifications',
         endpoints: [
-          { path: '/notifications', method: 'GET', description: 'Get all notifications' },
-          { path: '/notifications', method: 'POST', description: 'Create new notification' },
+          {
+            path: '/notifications',
+            method: 'GET',
+            description: 'Get all notifications',
+          },
+          {
+            path: '/notifications',
+            method: 'POST',
+            description: 'Create new notification',
+          },
         ],
         dependencies: ['users'],
       },

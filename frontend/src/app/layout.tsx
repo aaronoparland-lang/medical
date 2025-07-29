@@ -8,7 +8,14 @@ export const metadata = {
   metadataBase: new URL('http://localhost:3000'),
   title: 'MedTrack Hub | Medical Learning Platform',
   description: 'Track your medical study progress, assess your readiness, and stay ahead.',
-  keywords: ['MedTrack Hub', 'MedTrack', 'medical education', 'quiz app', 'study tracking', 'medical students'],
+  keywords: [
+    'MedTrack Hub',
+    'MedTrack',
+    'medical education',
+    'quiz app',
+    'study tracking',
+    'medical students',
+  ],
   openGraph: {
     title: 'MedTrack Hub | Medical Learning Platform',
     description: 'Track your medical study progress, assess your readiness, and stay ahead.',
@@ -54,9 +61,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="en">
       <body>
         <Providers>
-          <ClientLayout>
-            {children}
-          </ClientLayout>
+          <ClientLayout>{children}</ClientLayout>
         </Providers>
       </body>
     </html>

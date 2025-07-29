@@ -10,17 +10,12 @@ import { AIService } from './ai.service';
 import { RedisModule } from '../redis/redis.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([
-            User,
-            Material,
-            CPDActivity,
-            LearningSuggestion,
-        ]),
-        RedisModule
-    ],
-    providers: [AIRecommendationService, AIService],
-    controllers: [AIRecommendationController],
-    exports: [AIRecommendationService],
+  imports: [
+    TypeOrmModule.forFeature([User, Material, CPDActivity, LearningSuggestion]),
+    RedisModule,
+  ],
+  providers: [AIRecommendationService, AIService],
+  controllers: [AIRecommendationController],
+  exports: [AIRecommendationService],
 })
-export class AIModule {} 
+export class AIModule {}

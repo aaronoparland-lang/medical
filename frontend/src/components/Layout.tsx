@@ -17,7 +17,7 @@ import {
   X,
   Sun,
   Moon,
-  Bell
+  Bell,
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -46,12 +46,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Mobile sidebar */}
-      <div
-        className={`fixed inset-0 z-40 lg:hidden ${
-          isSidebarOpen ? 'block' : 'hidden'
-        }`}
-      >
-        <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setIsSidebarOpen(false)} />
+      <div className={`fixed inset-0 z-40 lg:hidden ${isSidebarOpen ? 'block' : 'hidden'}`}>
+        <div
+          className="fixed inset-0 bg-gray-600 bg-opacity-75"
+          onClick={() => setIsSidebarOpen(false)}
+        />
         <div className="fixed inset-y-0 left-0 flex w-64 flex-col bg-white dark:bg-gray-800">
           <div className="flex h-16 items-center justify-between px-4">
             <Link href="/" className="text-xl font-bold text-gray-900 dark:text-white">
@@ -65,7 +64,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </button>
           </div>
           <nav className="flex-1 space-y-1 px-2 py-4">
-            {navigation.map((item) => {
+            {navigation.map(item => {
               const isActive = router.pathname === item.href;
               return (
                 <Link
@@ -101,7 +100,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </Link>
           </div>
           <nav className="flex-1 space-y-1 px-2 py-4">
-            {navigation.map((item) => {
+            {navigation.map(item => {
               const isActive = router.pathname === item.href;
               return (
                 <Link
@@ -133,7 +132,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         <div className="sticky top-0 z-10 flex h-16 flex-shrink-0 bg-white dark:bg-gray-800 shadow">
           <button
             type="button"
-            className="px-4 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 lg:hidden"
+            className="px-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 lg:hidden transition-colors"
             onClick={() => setIsSidebarOpen(true)}
           >
             <Menu className="h-6 w-6" />
@@ -143,19 +142,19 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="ml-4 flex items-center md:ml-6">
               <button
                 type="button"
-                className="rounded-full bg-white dark:bg-gray-800 p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className="rounded-full bg-white dark:bg-gray-800 p-1 text-gray-400 hover:text-gray-500 dark:text-gray-300 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors"
                 onClick={toggleTheme}
               >
                 {theme === 'dark' ? (
-                  <Sun className="h-6 w-6" />
+                  <Sun className="h-6 w-6 text-yellow-500" />
                 ) : (
-                  <Moon className="h-6 w-6" />
+                  <Moon className="h-6 w-6 text-gray-600" />
                 )}
               </button>
 
               <button
                 type="button"
-                className="ml-3 rounded-full bg-white dark:bg-gray-800 p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className="ml-3 rounded-full bg-white dark:bg-gray-800 p-1 text-gray-400 hover:text-gray-500 dark:text-gray-300 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors"
               >
                 <Bell className="h-6 w-6" />
               </button>
@@ -187,4 +186,4 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </div>
     </div>
   );
-}; 
+};

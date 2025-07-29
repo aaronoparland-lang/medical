@@ -1,17 +1,108 @@
-version: '3.8'
-
 services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: medtrack-postgres-dev
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medtrack_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-dev-data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: medtrack-redis-dev
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis123}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-dev-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Backend API (Development)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: medtrack-backend-dev
+    ports:
+      - "${API_PORT:-3002}:3002"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-medtrack_dev}
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis123}@redis:6379
+      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret-key}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-dev-jwt-refresh-secret-key}
+      - PORT=3002
+      - TYPEORM_SYNC=${TYPEORM_SYNC:-true}
+      - TYPEORM_LOGGING=${TYPEORM_LOGGING:-true}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Python Analytics Service (Development)
+  analytics:
+    build:
+      context: ./backend/python_analytics
+      dockerfile: Dockerfile.dev
+    container_name: medtrack-analytics-dev
+    ports:
+      - "${ANALYTICS_PORT:-5000}:5000"
+      - "5678:5678"  # Debug port
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-medtrack_dev}
+      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret-key}
+      - PORT=5000
+    volumes:
+      - ./backend/python_analytics:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Frontend (Development)
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
+    container_name: medtrack-frontend-dev
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:${BACKEND_PORT:-3002}
-      - NEXT_PUBLIC_ANALYTICS_API_URL=http://localhost:${ANALYTICS_PORT:-5000}
       - NODE_ENV=development
-      - WATCHPACK_POLLING=true
+      - NEXT_PUBLIC_API_URL=http://localhost:3002
+      - NEXT_PUBLIC_ANALYTICS_URL=http://localhost:5000
     volumes:
       - ./frontend:/app
       - /app/node_modules
@@ -21,141 +112,44 @@ services:
       - analytics
     restart: unless-stopped
     networks:
-      - medtrack-dev-network
-    stdin_open: true
-    tty: true
+      - app-network
 
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile.dev
-    ports:
-      - "${BACKEND_PORT:-3002}:3002"
-      - "9229:9229" # Debug port
-    environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-medtrack}
-      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret}
-      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-dev-jwt-refresh-secret}
-      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis-password}@redis:6379
-      - NODE_ENV=development
-      - PORT=3002
-      - TYPEORM_SYNC=true
-      - TYPEORM_LOGGING=true
-    volumes:
-      - ./backend:/app
-      - /app/node_modules
-      - /app/dist
-    depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    restart: unless-stopped
-    networks:
-      - medtrack-dev-network
-    stdin_open: true
-    tty: true
-
-  analytics:
-    build:
-      context: ./backend/python_analytics
-      dockerfile: Dockerfile.dev
-    ports:
-      - "${ANALYTICS_PORT:-5000}:5000"
-      - "5678:5678" # Debug port for Python
-    environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-medtrack}
-      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret}
-      - PYTHONUNBUFFERED=1
-      - PYTHONDONTWRITEBYTECODE=1
-      - PORT=5000
-      - FLASK_ENV=development
-      - PYTHONPATH=/app
-    volumes:
-      - ./backend/python_analytics:/app
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: unless-stopped
-    networks:
-      - medtrack-dev-network
-    stdin_open: true
-    tty: true
-
-  db:
-    image: postgres:16-alpine
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    environment:
-      - POSTGRES_USER=${POSTGRES_USER:-postgres}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
-      - POSTGRES_DB=${POSTGRES_DB:-medtrack}
-      - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
-    volumes:
-      - postgres_dev_data:/var/lib/postgresql/data
-      - ./backend/migrations:/docker-entrypoint-initdb.d
-    restart: unless-stopped
-    networks:
-      - medtrack-dev-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-medtrack}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "${REDIS_PORT:-6379}:6379"
-    command: redis-server --requirepass ${REDIS_PASSWORD:-redis-password} --appendonly yes
-    volumes:
-      - redis_dev_data:/data
-    restart: unless-stopped
-    networks:
-      - medtrack-dev-network
-    healthcheck:
-      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-      start_period: 30s
-
-  # Development tools
+  # Adminer for database management
   adminer:
-    image: adminer:4.8.1
+    image: adminer:latest
+    container_name: medtrack-adminer
     ports:
-      - "8080:8080"
+      - "8081:8080"
     environment:
-      - ADMINER_DEFAULT_SERVER=db
+      ADMINER_DEFAULT_SERVER: postgres
     depends_on:
-      - db
+      - postgres
     restart: unless-stopped
     networks:
-      - medtrack-dev-network
+      - app-network
 
+  # Redis Commander for Redis management
   redis-commander:
     image: rediscommander/redis-commander:latest
+    container_name: medtrack-redis-commander
     ports:
-      - "8081:8081"
+      - "8082:8081"
     environment:
-      - REDIS_HOSTS=local:redis:6379:0:${REDIS_PASSWORD:-redis-password}
+      REDIS_HOSTS: local:redis:6379:0:${REDIS_PASSWORD:-redis123}
     depends_on:
       - redis
     restart: unless-stopped
     networks:
-      - medtrack-dev-network
+      - app-network
+
+volumes:
+  postgres-dev-data:
+  redis-dev-data:
 
 networks:
-  medtrack-dev-network:
+  app-network:
     driver: bridge
     ipam:
       driver: default
       config:
-        - subnet: 172.21.0.0/16
-
-volumes:
-  postgres_dev_data:
-    driver: local
-  redis_dev_data:
-    driver: local
+        - subnet: 172.16.239.0/24

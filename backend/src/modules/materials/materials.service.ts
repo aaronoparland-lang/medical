@@ -12,7 +12,6 @@ import { Progress } from '../../entities/progress.entity';
 export class MaterialsService {
   private s3: S3Client;
 
-
   constructor(
     @InjectRepository(Material)
     private materialsRepository: Repository<Material>,
@@ -23,7 +22,9 @@ export class MaterialsService {
     this.s3 = new S3Client({
       credentials: {
         accessKeyId: this.configService.get<string>('AWS_ACCESS_KEY_ID')!,
-        secretAccessKey: this.configService.get<string>('AWS_SECRET_ACCESS_KEY')!,
+        secretAccessKey: this.configService.get<string>(
+          'AWS_SECRET_ACCESS_KEY',
+        )!,
       },
       region: this.configService.get<string>('AWS_REGION'),
     });
@@ -80,12 +81,14 @@ export class MaterialsService {
       'application/vnd.openxmlformats-officedocument.presentationml.presentation',
       'text/plain',
       'application/zip',
-      'application/x-rar-compressed'
+      'application/x-rar-compressed',
     ];
 
     if (!allowedMimeTypes.includes(file.mimetype)) {
       console.error(`[MATERIALS-SERVICE] Invalid file type: ${file.mimetype}`);
-      throw new Error(`Invalid file type. Allowed types: PDF, images, Office documents, text, zip, and rar files.`);
+      throw new Error(
+        `Invalid file type. Allowed types: PDF, images, Office documents, text, zip, and rar files.`,
+      );
     }
 
     // Validate file size (10MB max)
@@ -102,7 +105,9 @@ export class MaterialsService {
     const sanitizedFilename = file.originalname.replace(/[^\w\s.-]/g, '');
     const fileKey = `materials/${uuidv4()}-${sanitizedFilename}`;
 
-    console.log(`[MATERIALS-SERVICE] Uploading file: ${sanitizedFilename}, size: ${file.size} bytes, type: ${file.mimetype}`);
+    console.log(
+      `[MATERIALS-SERVICE] Uploading file: ${sanitizedFilename}, size: ${file.size} bytes, type: ${file.mimetype}`,
+    );
 
     const command = new PutObjectCommand({
       Bucket: bucket,
@@ -113,8 +118,8 @@ export class MaterialsService {
       Metadata: {
         'x-amz-meta-original-filename': sanitizedFilename,
         'x-amz-meta-upload-date': new Date().toISOString(),
-        'x-amz-meta-user-id': userId
-      }
+        'x-amz-meta-user-id': userId,
+      },
     });
 
     const uploadResult = await this.s3.send(command);
@@ -134,7 +139,11 @@ export class MaterialsService {
     return this.materialsRepository.save(material);
   }
 
-  async shareMaterial(materialId: string, sharedByUserId: string, sharedWithUserId: string): Promise<MaterialShare> {
+  async shareMaterial(
+    materialId: string,
+    sharedByUserId: string,
+    sharedWithUserId: string,
+  ): Promise<MaterialShare> {
     const share = this.materialShareRepository.create({
       material: { id: materialId },
       shared_by_user: { id: sharedByUserId },
@@ -151,16 +160,20 @@ export class MaterialsService {
   }
 
   async findProgressByMaterialId(materialId: string): Promise<Progress[]> {
-    return this.materialsRepository.findOne({
-      where: { id: materialId },
-      relations: ['progress'],
-    }).then((material: Material | null) => material?.progress || []);
+    return this.materialsRepository
+      .findOne({
+        where: { id: materialId },
+        relations: ['progress'],
+      })
+      .then((material: Material | null) => material?.progress || []);
   }
 
   async findProgressByUserId(userId: string): Promise<Progress[]> {
-    return this.materialsRepository.findOne({
-      where: { user: { id: userId } },
-      relations: ['progress'],
-    }).then((material: Material | null) => material?.progress || []);
+    return this.materialsRepository
+      .findOne({
+        where: { user: { id: userId } },
+        relations: ['progress'],
+      })
+      .then((material: Material | null) => material?.progress || []);
   }
 }

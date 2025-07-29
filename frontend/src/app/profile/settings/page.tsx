@@ -98,7 +98,7 @@ export default function ProfileSettingsPage() {
                 <Input
                   type="email"
                   value={settings.email}
-                  onChange={(e) => setSettings({ ...settings, email: e.target.value })}
+                  onChange={e => setSettings({ ...settings, email: e.target.value })}
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function ProfileSettingsPage() {
                 </div>
                 <Switch
                   checked={settings.notifications.email}
-                  onCheckedChange={(checked) =>
+                  onCheckedChange={checked =>
                     setSettings({
                       ...settings,
                       notifications: { ...settings.notifications, email: checked },
@@ -130,7 +130,7 @@ export default function ProfileSettingsPage() {
                 </div>
                 <Switch
                   checked={settings.notifications.push}
-                  onCheckedChange={(checked) =>
+                  onCheckedChange={checked =>
                     setSettings({
                       ...settings,
                       notifications: { ...settings.notifications, push: checked },
@@ -145,7 +145,7 @@ export default function ProfileSettingsPage() {
                 </div>
                 <Switch
                   checked={settings.notifications.weeklyDigest}
-                  onCheckedChange={(checked) =>
+                  onCheckedChange={checked =>
                     setSettings({
                       ...settings,
                       notifications: { ...settings.notifications, weeklyDigest: checked },
@@ -163,11 +163,13 @@ export default function ProfileSettingsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-medium">Two-Factor Authentication</h3>
-                  <p className="text-sm text-gray-500">Add an extra layer of security to your account</p>
+                  <p className="text-sm text-gray-500">
+                    Add an extra layer of security to your account
+                  </p>
                 </div>
                 <Switch
                   checked={settings.security.twoFactorEnabled}
-                  onCheckedChange={(checked) =>
+                  onCheckedChange={checked =>
                     setSettings({
                       ...settings,
                       security: { ...settings.security, twoFactorEnabled: checked },
@@ -182,7 +184,7 @@ export default function ProfileSettingsPage() {
                 </div>
                 <Switch
                   checked={settings.security.loginNotifications}
-                  onCheckedChange={(checked) =>
+                  onCheckedChange={checked =>
                     setSettings({
                       ...settings,
                       security: { ...settings.security, loginNotifications: checked },
@@ -202,7 +204,7 @@ export default function ProfileSettingsPage() {
                 <select
                   className="w-full p-2 border rounded"
                   value={settings.preferences.language}
-                  onChange={(e) =>
+                  onChange={e =>
                     setSettings({
                       ...settings,
                       preferences: { ...settings.preferences, language: e.target.value },
@@ -218,7 +220,7 @@ export default function ProfileSettingsPage() {
                 <select
                   className="w-full p-2 border rounded"
                   value={settings.preferences.timezone}
-                  onChange={(e) =>
+                  onChange={e =>
                     setSettings({
                       ...settings,
                       preferences: { ...settings.preferences, timezone: e.target.value },
@@ -242,4 +244,4 @@ export default function ProfileSettingsPage() {
       </div>
     </ErrorBoundary>
   );
-} 
+}

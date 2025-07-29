@@ -13,7 +13,12 @@ import {
   HttpStatus,
   Query,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { SecurityService } from './security.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import {
@@ -36,7 +41,10 @@ export class SecurityController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Setup two-factor authentication' })
-  @ApiResponse({ status: 200, description: 'Returns QR code and secret for 2FA setup' })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns QR code and secret for 2FA setup',
+  })
   async setupTwoFactor(@Request() req: AuthenticatedRequest) {
     return this.securityService.setupTwoFactor(req.user.id);
   }
@@ -46,8 +54,14 @@ export class SecurityController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Verify two-factor authentication token' })
   @ApiResponse({ status: 200, description: '2FA token verified successfully' })
-  async verifyTwoFactor(@Request() req: AuthenticatedRequest, @Body() dto: VerifyTwoFactorDto) {
-    const isValid = await this.securityService.verifyTwoFactor(req.user.id, dto.token);
+  async verifyTwoFactor(
+    @Request() req: AuthenticatedRequest,
+    @Body() dto: VerifyTwoFactorDto,
+  ) {
+    const isValid = await this.securityService.verifyTwoFactor(
+      req.user.id,
+      dto.token,
+    );
     return { valid: isValid };
   }
 
@@ -57,7 +71,10 @@ export class SecurityController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Change user password' })
   @ApiResponse({ status: 204, description: 'Password changed successfully' })
-  async changePassword(@Request() req: AuthenticatedRequest, @Body() dto: ChangePasswordDto) {
+  async changePassword(
+    @Request() req: AuthenticatedRequest,
+    @Body() dto: ChangePasswordDto,
+  ) {
     await this.securityService.changePassword(req.user.id, dto);
   }
 
@@ -65,8 +82,14 @@ export class SecurityController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update security settings' })
-  @ApiResponse({ status: 200, description: 'Security settings updated successfully' })
-  async updateSecuritySettings(@Request() req: AuthenticatedRequest, @Body() dto: SecuritySettingsDto) {
+  @ApiResponse({
+    status: 200,
+    description: 'Security settings updated successfully',
+  })
+  async updateSecuritySettings(
+    @Request() req: AuthenticatedRequest,
+    @Body() dto: SecuritySettingsDto,
+  ) {
     await this.securityService.updateSecuritySettings(req.user.id, dto);
     return { message: 'Security settings updated successfully' };
   }
@@ -95,7 +118,10 @@ export class SecurityController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Revoke a specific session' })
   @ApiResponse({ status: 204, description: 'Session revoked successfully' })
-  async revokeSession(@Request() req: AuthenticatedRequest, @Param('sessionId') sessionId: string) {
+  async revokeSession(
+    @Request() req: AuthenticatedRequest,
+    @Param('sessionId') sessionId: string,
+  ) {
     await this.securityService.revokeSession(req.user.id, sessionId);
   }
 
@@ -104,7 +130,10 @@ export class SecurityController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get security events for user' })
   @ApiResponse({ status: 200, description: 'Returns list of security events' })
-  async getSecurityEvents(@Request() req: AuthenticatedRequest, @Query('limit') limit?: number) {
+  async getSecurityEvents(
+    @Request() req: AuthenticatedRequest,
+    @Query('limit') limit?: number,
+  ) {
     return this.securityService.getSecurityEvents(req.user.id, limit);
   }
 
@@ -114,7 +143,9 @@ export class SecurityController {
   @ApiOperation({ summary: 'Generate new backup codes' })
   @ApiResponse({ status: 200, description: 'Returns new backup codes' })
   async generateBackupCodes(@Request() req: AuthenticatedRequest) {
-    const codes = await this.securityService.generateNewBackupCodes(req.user.id);
+    const codes = await this.securityService.generateNewBackupCodes(
+      req.user.id,
+    );
     return { backupCodes: codes };
   }
 
@@ -148,7 +179,10 @@ export class SecurityController {
   @ApiOperation({ summary: 'Verify account recovery request' })
   @ApiResponse({ status: 200, description: 'Recovery request verified' })
   async verifyRecoveryRequest(@Body() dto: VerifyRecoveryDto) {
-    const verified = await this.securityService.verifyRecoveryRequest(dto.token, dto.answers);
+    const verified = await this.securityService.verifyRecoveryRequest(
+      dto.token,
+      dto.answers,
+    );
     return { verified };
   }
 }

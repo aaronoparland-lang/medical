@@ -22,15 +22,23 @@ export default function SearchBar() {
   const categories = [
     { id: 'year1', name: 'Year 1', subjects: ['Anatomy', 'Biochemistry', 'Physiology'] },
     { id: 'year2', name: 'Year 2', subjects: ['Pathology', 'Pharmacology', 'Microbiology'] },
-    { id: 'year3', name: 'Year 3', subjects: ['Clinical Medicine', 'Therapeutics', 'Pharmacy Practice'] },
-    { id: 'year4', name: 'Year 4', subjects: ['Advanced Pharmacy', 'Clinical Rotations', 'Research'] }
+    {
+      id: 'year3',
+      name: 'Year 3',
+      subjects: ['Clinical Medicine', 'Therapeutics', 'Pharmacy Practice'],
+    },
+    {
+      id: 'year4',
+      name: 'Year 4',
+      subjects: ['Advanced Pharmacy', 'Clinical Rotations', 'Research'],
+    },
   ];
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const searchQuery = e.target.value;
     setQuery(searchQuery);
     setIsOpen(true);
-    
+
     if (searchQuery.length > 0) {
       // TODO: Replace with actual API call
       const mockResults: SearchResult[] = [
@@ -39,27 +47,30 @@ export default function SearchBar() {
           type: 'course',
           category: 'Anatomy',
           year: 1,
-          href: '/courses/anatomy-101'
+          href: '/courses/anatomy-101',
         },
         {
           title: 'Physiology Lab',
           type: 'lab',
           category: 'Physiology',
           year: 1,
-          href: '/labs/physiology-lab-1'
+          href: '/labs/physiology-lab-1',
         },
         {
           title: 'Clinical Case Studies',
           type: 'clinical',
           category: 'Clinical Medicine',
           year: 3,
-          href: '/materials/clinical-cases'
-        }
+          href: '/materials/clinical-cases',
+        },
       ];
-      setResults(mockResults.filter(result => 
-        result.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        result.category?.toLowerCase().includes(searchQuery.toLowerCase())
-      ));
+      setResults(
+        mockResults.filter(
+          result =>
+            result.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            result.category?.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      );
     } else {
       setResults([]);
     }
@@ -77,7 +88,7 @@ export default function SearchBar() {
         />
         <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
       </div>
-      
+
       {isOpen && results.length > 0 && (
         <div className="absolute mt-2 w-full bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
           {results.map((result, index) => (

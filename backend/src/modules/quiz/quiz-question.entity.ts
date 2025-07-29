@@ -10,9 +10,9 @@ export class QuizQuestion {
   @Column('text')
   text: string;
 
-  @ManyToOne(() => UnitQuiz, quiz => quiz.questions, { nullable: true })
+  @ManyToOne(() => UnitQuiz, (quiz) => quiz.questions, { nullable: true })
   unitQuiz: UnitQuiz;
 
   @Column('text')
   correct_answer: string;
-} 
+}

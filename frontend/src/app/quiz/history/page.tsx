@@ -129,7 +129,7 @@ export default function QuizHistoryPage() {
 
         {/* Quiz Attempts List */}
         <div className="space-y-4">
-          {attempts.map((attempt) => (
+          {attempts.map(attempt => (
             <Card key={attempt.id} className="p-6">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div className="space-y-2">
@@ -168,10 +168,7 @@ export default function QuizHistoryPage() {
           {attempts.length === 0 && (
             <Card className="p-6 text-center">
               <p className="text-gray-500">No quiz attempts found</p>
-              <Button
-                className="mt-4"
-                onClick={() => router.push('/courses')}
-              >
+              <Button className="mt-4" onClick={() => router.push('/courses')}>
                 Start Learning
               </Button>
             </Card>
@@ -180,4 +177,4 @@ export default function QuizHistoryPage() {
       </div>
     </ErrorBoundary>
   );
-} 
+}

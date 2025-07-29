@@ -12,7 +12,7 @@ import { TokenBlacklistService } from './token-blacklist.service';
 jest.mock('bcryptjs', () => ({
   compare: jest.fn(),
   hash: jest.fn(),
-  genSalt: jest.fn()
+  genSalt: jest.fn(),
 }));
 
 describe('AuthService', () => {
@@ -92,42 +92,60 @@ describe('AuthService', () => {
         email: 'test@example.com',
         username: 'testuser',
         password_hash: 'hashedpassword',
-        role: 'student'
+        role: 'student',
       };
 
       userRepo.findOne.mockResolvedValue(mockUser);
       (bcryptjs.compare as jest.Mock).mockResolvedValue(true);
 
       const result = await service.validateUser('test@example.com', 'password');
-      
+
       const { password_hash, ...expectedResult } = mockUser;
       expect(result).toEqual(expectedResult);
-      expect(userRepo.findOne).toHaveBeenCalledWith({ where: { email: 'test@example.com' } });
-      expect(bcryptjs.compare).toHaveBeenCalledWith('password', 'hashedpassword');
+      expect(userRepo.findOne).toHaveBeenCalledWith({
+        where: { email: 'test@example.com' },
+      });
+      expect(bcryptjs.compare).toHaveBeenCalledWith(
+        'password',
+        'hashedpassword',
+      );
     });
 
     it('should return null if credentials are invalid', async () => {
       const mockUser = {
         id: '1',
         email: 'test@example.com',
-        password_hash: 'hashedpassword'
+        password_hash: 'hashedpassword',
       };
 
       userRepo.findOne.mockResolvedValue(mockUser);
       (bcryptjs.compare as jest.Mock).mockResolvedValue(false);
 
-      const result = await service.validateUser('test@example.com', 'wrongpassword');
+      const result = await service.validateUser(
+        'test@example.com',
+        'wrongpassword',
+      );
       expect(result).toBeNull();
-      expect(userRepo.findOne).toHaveBeenCalledWith({ where: { email: 'test@example.com' } });
-      expect(bcryptjs.compare).toHaveBeenCalledWith('wrongpassword', 'hashedpassword');
+      expect(userRepo.findOne).toHaveBeenCalledWith({
+        where: { email: 'test@example.com' },
+      });
+      expect(bcryptjs.compare).toHaveBeenCalledWith(
+        'wrongpassword',
+        'hashedpassword',
+      );
     });
 
     it('should return null if user not found', async () => {
       userRepo.findOne.mockResolvedValue(null);
 
-      const result = await service.validateUser('nonexistent@example.com', 'password');
+      const result = await service.validateUser(
+        'nonexistent@example.com',
+        'password',
+      );
       expect(result).toBeNull();
-      expect(userRepo.findOne).toHaveBeenCalledWith({ where: { email: 'nonexistent@example.com' } });
+      expect(userRepo.findOne).toHaveBeenCalledWith({
+        where: { email: 'nonexistent@example.com' },
+      });
     });
   });
 });

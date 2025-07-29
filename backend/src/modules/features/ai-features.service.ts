@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return */
+/* eslint-disable prettier/prettier */
 import { Injectable, Logger } from '@nestjs/common';
 import { RedisService } from '../redis/redis.service';
-import { UserFeaturesService, UserFeatureProfile } from './user-features.service';
+import { UserFeaturesService } from './user-features.service';
 
 export interface ContentFeatures {
   contentId: string;
@@ -53,22 +55,35 @@ export class AIFeaturesService {
   /**
    * Extract content features for AI model
    */
-  async extractContentFeatures(contentId: string, contentData: any): Promise<ContentFeatures> {
+  async extractContentFeatures(
+    contentId: string,
+    contentData: any,
+  ): Promise<ContentFeatures> {
     try {
       const cacheKey = `${this.CONTENT_FEATURES_PREFIX}${contentId}`;
       const cached = await this.redisService.get(cacheKey);
-      
+
       if (cached) {
         return JSON.parse(cached);
       }
 
-      const features = await this.generateContentFeatures(contentId, contentData);
-      
-      await this.redisService.set(cacheKey, JSON.stringify(features), this.CACHE_TTL * 4); // 2 hours
-      
+      const features = await this.generateContentFeatures(
+        contentId,
+        contentData,
+      );
+
+      await this.redisService.set(
+        cacheKey,
+        JSON.stringify(features),
+        this.CACHE_TTL * 4,
+      ); // 2 hours
+
       return features;
     } catch (error) {
-      this.logger.error(`Failed to extract content features for ${contentId}:`, error);
+      this.logger.error(
+        `Failed to extract content features for ${contentId}:`,
+        error,
+      );
       throw error;
     }
   }
@@ -79,11 +94,12 @@ export class AIFeaturesService {
   async generateAIInput(
     userId: string,
     candidateContentIds: string[],
-    context?: Record<string, any>
+    context?: Record<string, any>,
   ): Promise<AIRecommendationInput> {
     try {
       // Get user features
-      const userFeatures = await this.userFeaturesService.getUserFeatureVector(userId);
+      const userFeatures =
+        await this.userFeaturesService.getUserFeatureVector(userId);
       if (!userFeatures) {
         throw new Error(`Unable to generate user features for ${userId}`);
       }
@@ -94,7 +110,7 @@ export class AIFeaturesService {
           // In a real app, you'd fetch content data from your database
           const contentData = await this.getContentData(contentId);
           return this.extractContentFeatures(contentId, contentData);
-        })
+        }),
       );
 
       // Generate context features
@@ -108,7 +124,10 @@ export class AIFeaturesService {
         timestamp: new Date(),
       };
     } catch (error) {
-      this.logger.error(`Failed to generate AI input for user ${userId}:`, error);
+      this.logger.error(
+        `Failed to generate AI input for user ${userId}:`,
+        error,
+      );
       throw error;
     }
   }
@@ -119,7 +138,7 @@ export class AIFeaturesService {
   async createFeatureMatrix(
     userIds: string[],
     contentIds: string[],
-    context?: Record<string, any>
+    context?: Record<string, any>,
   ): Promise<{
     userFeatureMatrix: number[][];
     contentFeatureMatrix: number[][];
@@ -131,23 +150,27 @@ export class AIFeaturesService {
       // Get user feature vectors
       const userFeatureMatrix = await Promise.all(
         userIds.map(async (userId) => {
-          const features = await this.userFeaturesService.getUserFeatureVector(userId);
+          const features =
+            await this.userFeaturesService.getUserFeatureVector(userId);
           return features || new Array(17).fill(0); // Default to zeros if no features
-        })
+        }),
       );
 
       // Get content feature vectors
       const contentFeatureMatrix = await Promise.all(
         contentIds.map(async (contentId) => {
           const contentData = await this.getContentData(contentId);
-          const features = await this.extractContentFeatures(contentId, contentData);
+          const features = await this.extractContentFeatures(
+            contentId,
+            contentData,
+          );
           return this.contentFeaturesToVector(features);
-        })
+        }),
       );
 
       // Generate context features for each user
-      const contextFeatureMatrix = userIds.map(userId => 
-        this.generateContextFeatures(userId, context)
+      const contextFeatureMatrix = userIds.map((userId) =>
+        this.generateContextFeatures(userId, context),
       );
 
       return {
@@ -166,20 +189,26 @@ export class AIFeaturesService {
   /**
    * Simulate AI model prediction (replace with actual ML model)
    */
-  async predictRecommendations(input: AIRecommendationInput): Promise<AIModelPrediction[]> {
+  async predictRecommendations(
+    input: AIRecommendationInput,
+  ): Promise<AIModelPrediction[]> {
     try {
-      const cacheKey = `${this.MODEL_CACHE_PREFIX}${input.userId}:${input.contentFeatures.map(c => c.contentId).join(',')}`;
+      const cacheKey = `${this.MODEL_CACHE_PREFIX}${input.userId}:${input.contentFeatures.map((c) => c.contentId).join(',')}`;
       const cached = await this.redisService.get(cacheKey);
-      
+
       if (cached) {
         return JSON.parse(cached);
       }
 
       // Simulate ML model predictions
       const predictions = await this.simulateMLPredictions(input);
-      
-      await this.redisService.set(cacheKey, JSON.stringify(predictions), this.CACHE_TTL);
-      
+
+      await this.redisService.set(
+        cacheKey,
+        JSON.stringify(predictions),
+        this.CACHE_TTL,
+      );
+
       return predictions;
     } catch (error) {
       this.logger.error('Failed to generate predictions:', error);
@@ -192,11 +221,11 @@ export class AIFeaturesService {
    */
   async analyzeFeatureImportance(
     userId: string,
-    contentIds: string[]
+    contentIds: string[],
   ): Promise<FeatureImportance[]> {
     try {
       const input = await this.generateAIInput(userId, contentIds);
-      
+
       // Simulate feature importance analysis
       // In a real app, this would use SHAP values or similar
       const userFeatures = input.userFeatures.map((value, index) => ({
@@ -205,12 +234,12 @@ export class AIFeaturesService {
         category: 'user' as const,
       }));
 
-      const contentFeatures = input.contentFeatures.flatMap(content => 
+      const contentFeatures = input.contentFeatures.flatMap((content) =>
         this.contentFeaturesToVector(content).map((value, index) => ({
           featureName: this.getContentFeatureName(index),
           importance: Math.abs(value),
           category: 'content' as const,
-        }))
+        })),
       );
 
       const contextFeatures = input.contextFeatures.map((value, index) => ({
@@ -219,8 +248,9 @@ export class AIFeaturesService {
         category: 'context' as const,
       }));
 
-      return [...userFeatures, ...contentFeatures, ...contextFeatures]
-        .sort((a, b) => b.importance - a.importance);
+      return [...userFeatures, ...contentFeatures, ...contextFeatures].sort(
+        (a, b) => b.importance - a.importance,
+      );
     } catch (error) {
       this.logger.error('Failed to analyze feature importance:', error);
       throw error;
@@ -243,7 +273,10 @@ export class AIFeaturesService {
     };
   }
 
-  private async generateContentFeatures(contentId: string, contentData: any): Promise<ContentFeatures> {
+  private async generateContentFeatures(
+    contentId: string,
+    contentData: any,
+  ): Promise<ContentFeatures> {
     // In a real app, this would extract features from your content data
     return {
       contentId,
@@ -260,7 +293,10 @@ export class AIFeaturesService {
     };
   }
 
-  private generateContextFeatures(userId: string, context?: Record<string, any>): number[] {
+  private generateContextFeatures(
+    userId: string,
+    context?: Record<string, any>,
+  ): number[] {
     // In a real app, this would generate context features based on user state and environment
     return [
       context?.timeOfDay || 0.5,
@@ -283,10 +319,12 @@ export class AIFeaturesService {
     ];
   }
 
-  private async simulateMLPredictions(input: AIRecommendationInput): Promise<AIModelPrediction[]> {
+  private async simulateMLPredictions(
+    input: AIRecommendationInput,
+  ): Promise<AIModelPrediction[]> {
     // Simulate ML model predictions
     // In a real app, this would use your trained model
-    return input.contentFeatures.map(content => ({
+    return input.contentFeatures.map((content) => ({
       contentId: content.contentId,
       score: Math.random(), // Simulated prediction score
       confidence: 0.8 + Math.random() * 0.2, // Simulated confidence
@@ -337,12 +375,7 @@ export class AIFeaturesService {
   }
 
   private getContextFeatureName(index: number): string {
-    const names = [
-      'Time of Day',
-      'Day of Week',
-      'Device Type',
-      'Location',
-    ];
+    const names = ['Time of Day', 'Day of Week', 'Device Type', 'Location'];
     return names[index] || `Context Feature ${index}`;
   }
-} 
+}

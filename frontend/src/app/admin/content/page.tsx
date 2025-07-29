@@ -35,7 +35,7 @@ export default function ContentPage() {
 
       {/* Content Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {contentItems.map((item) => (
+        {contentItems.map(item => (
           <div key={item.id} className="bg-white rounded-lg shadow overflow-hidden">
             <div className="aspect-video bg-gray-100 relative">
               {item.type === 'video' && (
@@ -61,12 +61,17 @@ export default function ContentPage() {
             </div>
             <div className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                  item.type === 'course' ? 'bg-blue-100 text-blue-800' :
-                  item.type === 'video' ? 'bg-purple-100 text-purple-800' :
-                  item.type === 'document' ? 'bg-green-100 text-green-800' :
-                  'bg-yellow-100 text-yellow-800'
-                }`}>
+                <span
+                  className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                    item.type === 'course'
+                      ? 'bg-blue-100 text-blue-800'
+                      : item.type === 'video'
+                        ? 'bg-purple-100 text-purple-800'
+                        : item.type === 'document'
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-yellow-100 text-yellow-800'
+                  }`}
+                >
                   {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
                 </span>
                 <span className="text-sm text-gray-500">{item.date}</span>
@@ -103,8 +108,8 @@ const contentItems = [
     date: 'Updated 2 days ago',
     author: {
       name: 'Dr. Sarah Johnson',
-      avatar: 'https://ui-avatars.com/api/?name=Sarah+Johnson'
-    }
+      avatar: 'https://ui-avatars.com/api/?name=Sarah+Johnson',
+    },
   },
   {
     id: 2,
@@ -114,8 +119,8 @@ const contentItems = [
     date: 'Added 1 week ago',
     author: {
       name: 'Dr. Michael Chen',
-      avatar: 'https://ui-avatars.com/api/?name=Michael+Chen'
-    }
+      avatar: 'https://ui-avatars.com/api/?name=Michael+Chen',
+    },
   },
   {
     id: 3,
@@ -125,8 +130,8 @@ const contentItems = [
     date: 'Updated 3 days ago',
     author: {
       name: 'Dr. Emily Rodriguez',
-      avatar: 'https://ui-avatars.com/api/?name=Emily+Rodriguez'
-    }
+      avatar: 'https://ui-avatars.com/api/?name=Emily+Rodriguez',
+    },
   },
   {
     id: 4,
@@ -136,7 +141,7 @@ const contentItems = [
     date: 'Added 2 weeks ago',
     author: {
       name: 'Dr. James Wilson',
-      avatar: 'https://ui-avatars.com/api/?name=James+Wilson'
-    }
-  }
-]; 
+      avatar: 'https://ui-avatars.com/api/?name=James+Wilson',
+    },
+  },
+];

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { ReactNode } from 'react';
 import Link from 'next/link';
@@ -12,11 +12,11 @@ interface AuthLayoutProps {
   showThemeToggle?: boolean;
 }
 
-export default function AuthLayout({ 
-  children, 
-  title, 
-  description = "Secure authentication for your medical education platform",
-  showThemeToggle = true 
+export default function AuthLayout({
+  children,
+  title,
+  description = 'Secure authentication for your medical education platform',
+  showThemeToggle = true,
 }: AuthLayoutProps) {
   const { theme, setTheme } = useTheme();
 
@@ -26,14 +26,14 @@ export default function AuthLayout({
         {/* Header */}
         <header className="w-full p-4 sm:p-6">
           <div className="max-w-md mx-auto flex items-center justify-between">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="flex items-center space-x-2 text-gray-900 dark:text-white hover:opacity-80 transition-opacity"
             >
               <Stethoscope className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-              <span className="text-xl font-bold">MedTrack</span>
+              <span className="text-xl font-bold">MedTrack Hub</span>
             </Link>
-            
+
             {showThemeToggle && (
               <button
                 type="button"
@@ -64,10 +64,10 @@ export default function AuthLayout({
         {/* Footer */}
         <footer className="w-full p-4 text-center">
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            © 2024 MedTrack. All rights reserved.
+            © 2025 MedTrack Hub. All rights reserved.
           </p>
         </footer>
       </div>
     </>
   );
-} 
+}

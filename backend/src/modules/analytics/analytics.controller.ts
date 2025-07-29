@@ -11,29 +11,41 @@ export class AnalyticsController {
 
   @Get('learning-patterns/:userId')
   @ApiOperation({ summary: 'Get learning patterns for a user' })
-  @ApiResponse({ status: 200, description: 'Learning patterns retrieved successfully' })
+  @ApiResponse({
+    status: 200,
+    description: 'Learning patterns retrieved successfully',
+  })
   async getLearningPatterns(@Param('userId') userId: string) {
     return this.analyticsService.getLearningPatterns(userId);
   }
 
   @Get('recommendations/:userId')
   @ApiOperation({ summary: 'Get personalized recommendations for a user' })
-  @ApiResponse({ status: 200, description: 'Recommendations retrieved successfully' })
+  @ApiResponse({
+    status: 200,
+    description: 'Recommendations retrieved successfully',
+  })
   async getRecommendations(@Param('userId') userId: string) {
     return this.analyticsService.getRecommendations(userId);
   }
 
   @Get('performance/:userId')
   @ApiOperation({ summary: 'Get performance metrics for a user' })
-  @ApiResponse({ status: 200, description: 'Performance metrics retrieved successfully' })
+  @ApiResponse({
+    status: 200,
+    description: 'Performance metrics retrieved successfully',
+  })
   async getPerformanceMetrics(@Param('userId') userId: string) {
     return this.analyticsService.getPerformanceMetrics(userId);
   }
 
   @Get('benchmarks/:userId')
   @ApiOperation({ summary: 'Get peer benchmarks for a user' })
-  @ApiResponse({ status: 200, description: 'Peer benchmarks retrieved successfully' })
+  @ApiResponse({
+    status: 200,
+    description: 'Peer benchmarks retrieved successfully',
+  })
   async getPeerBenchmarks(@Param('userId') userId: string) {
     return this.analyticsService.getPeerBenchmarks(userId);
   }
-} 
+}

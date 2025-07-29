@@ -9,12 +9,12 @@ interface NotificationProps {
   duration?: number;
 }
 
-export function Notification({ 
-  type, 
-  message, 
-  onClose, 
-  autoClose = true, 
-  duration = 5000 
+export function Notification({
+  type,
+  message,
+  onClose,
+  autoClose = true,
+  duration = 5000,
 }: NotificationProps) {
   useEffect(() => {
     if (autoClose) {
@@ -26,19 +26,19 @@ export function Notification({
   const icons = {
     success: <CheckCircle className="h-5 w-5 text-green-500" />,
     error: <XCircle className="h-5 w-5 text-red-500" />,
-    warning: <AlertCircle className="h-5 w-5 text-yellow-500" />
+    warning: <AlertCircle className="h-5 w-5 text-yellow-500" />,
   };
 
   const bgColors = {
     success: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800',
     error: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
-    warning: 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'
+    warning: 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800',
   };
 
   const textColors = {
     success: 'text-green-800 dark:text-green-200',
     error: 'text-red-800 dark:text-red-200',
-    warning: 'text-yellow-800 dark:text-yellow-200'
+    warning: 'text-yellow-800 dark:text-yellow-200',
   };
 
   return (
@@ -57,4 +57,4 @@ export function Notification({
       </div>
     </div>
   );
-} 
+}

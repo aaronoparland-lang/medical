@@ -24,12 +24,12 @@ export class SecurityUtils {
   /**
    * Validate password strength
    */
-  static validatePasswordStrength(password: string): { 
-    isValid: boolean; 
+  static validatePasswordStrength(password: string): {
+    isValid: boolean;
     errors: string[];
   } {
     const errors: string[] = [];
-    
+
     if (password.length < 8) {
       errors.push('Password must be at least 8 characters long');
     }
@@ -43,12 +43,14 @@ export class SecurityUtils {
       errors.push('Password must contain at least one number');
     }
     if (!/[!@#$%^&*]/.test(password)) {
-      errors.push('Password must contain at least one special character (!@#$%^&*)');
+      errors.push(
+        'Password must contain at least one special character (!@#$%^&*)',
+      );
     }
 
     return {
       isValid: errors.length === 0,
-      errors
+      errors,
     };
   }
 
@@ -77,10 +79,10 @@ export class SecurityUtils {
 
       // Get existing requests for this IP
       const userRequests = requests.get(ip) || [];
-      
+
       // Filter out old requests
-      const recentRequests = userRequests.filter(time => time > windowStart);
-      
+      const recentRequests = userRequests.filter((time) => time > windowStart);
+
       // Check if user has exceeded limit
       if (recentRequests.length >= maxRequests) {
         return false;
@@ -89,7 +91,7 @@ export class SecurityUtils {
       // Add current request
       recentRequests.push(now);
       requests.set(ip, recentRequests);
-      
+
       return true;
     };
   }

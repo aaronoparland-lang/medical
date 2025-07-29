@@ -122,4 +122,4 @@ class OfflineStorage {
   }
 }
 
-export const offlineStorage = new OfflineStorage(); 
+export const offlineStorage = new OfflineStorage();

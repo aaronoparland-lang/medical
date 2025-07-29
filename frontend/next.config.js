@@ -1,7 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Enable standalone output for Docker optimization
-  output: 'standalone',
+  // Temporarily disable standalone output for testing
+  // output: 'standalone',
+
+  // Disable experimental features that cause HMR issues
+  experimental: {
+    turbo: undefined, // Disable Turbopack
+  },
   // Webpack configuration to handle problematic packages
   webpack: (config, { isServer }) => {
     // Exclude Node.js specific packages from client bundle
@@ -26,7 +31,7 @@ const nextConfig = {
       config.externals = config.externals || [];
       config.externals.push({
         '@tensorflow/tfjs-node': 'commonjs @tensorflow/tfjs-node',
-        'ioredis': 'commonjs ioredis',
+        ioredis: 'commonjs ioredis',
       });
     }
 
@@ -63,11 +68,12 @@ const nextConfig = {
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=(), magnetometer=(), gyroscope=()',
+            value:
+              'camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=(), magnetometer=(), gyroscope=()',
           },
           {
             key: 'Content-Security-Policy',
-            value: isProd 
+            value: isProd
               ? "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.amazonaws.com; frame-ancestors 'none'; upgrade-insecure-requests; block-all-mixed-content"
               : "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' http://localhost:* https://*.amazonaws.com",
           },
@@ -105,4 +111,4 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig; 
+module.exports = nextConfig;

@@ -34,7 +34,9 @@ const colors = {
   cyan: '\x1b[36m',
 };
 
-console.log(`${colors.bright}${colors.blue}=== Running Tests for MedTrack Hub Application ===${colors.reset}\n`);
+console.log(
+  `${colors.bright}${colors.blue}=== Running Tests for MedTrack Hub Application ===${colors.reset}\n`
+);
 
 // Check if Vitest is installed
 try {
@@ -47,7 +49,9 @@ try {
     execSync('npm install -D vitest', { stdio: 'inherit' });
     console.log(`${colors.green}✓ Vitest installed successfully${colors.reset}\n`);
   } catch (installError) {
-    console.error(`${colors.red}✗ Failed to install Vitest. Please install it manually with: npm install -D vitest${colors.reset}`);
+    console.error(
+      `${colors.red}✗ Failed to install Vitest. Please install it manually with: npm install -D vitest${colors.reset}`
+    );
     process.exit(1);
   }
 }
@@ -115,7 +119,9 @@ global.URL.createObjectURL = jest.fn(() => 'mock-url');
 let passedTests = 0;
 let failedTests = 0;
 
-console.log(`${colors.bright}${colors.blue}=== Running Individual Module Tests ===${colors.reset}\n`);
+console.log(
+  `${colors.bright}${colors.blue}=== Running Individual Module Tests ===${colors.reset}\n`
+);
 
 testFiles.forEach((file, index) => {
   const testPath = path.join(__dirname, file);
@@ -126,7 +132,9 @@ testFiles.forEach((file, index) => {
     return;
   }
 
-  console.log(`${colors.bright}${colors.magenta}Running test (${index + 1}/${testFiles.length}): ${file}${colors.reset}`);
+  console.log(
+    `${colors.bright}${colors.magenta}Running test (${index + 1}/${testFiles.length}): ${file}${colors.reset}`
+  );
 
   try {
     // We're not actually running the tests here since we don't have Vitest set up in this environment

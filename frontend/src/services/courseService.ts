@@ -4,9 +4,9 @@ export interface Course {
   id: string;
   title: string;
   description?: string;
-  year: number;  // Academic year (1-4)
-  semester?: number;  // Semester within the year
-  category: string;  // Main subject category (e.g., Anatomy, Biochemistry)
+  year: number; // Academic year (1-4)
+  semester?: number; // Semester within the year
+  category: string; // Main subject category (e.g., Anatomy, Biochemistry)
   type: 'lecture' | 'lab' | 'clinical' | 'seminar';
   level?: 'beginner' | 'intermediate' | 'advanced';
   duration?: number;
@@ -45,7 +45,7 @@ const courseService = {
           instructor: material.author || 'Unknown',
           lastAccessed: material.lastAccessed || new Date().toISOString(),
           prerequisites: [],
-          resources: material.resources || []
+          resources: material.resources || [],
         }));
       } catch (fallbackError) {
         console.error('Error fetching courses from fallback endpoint:', fallbackError);
@@ -75,7 +75,7 @@ const courseService = {
           instructor: materialResponse.data.author || 'Unknown',
           lastAccessed: materialResponse.data.lastAccessed || new Date().toISOString(),
           prerequisites: [],
-          resources: materialResponse.data.resources || []
+          resources: materialResponse.data.resources || [],
         };
       } catch (fallbackError) {
         console.error('Error fetching course by ID from fallback endpoint:', fallbackError);
@@ -91,7 +91,10 @@ const courseService = {
     } catch (error) {
       const courses = await this.getCourses();
       return courses
-        .sort((a, b) => new Date(b.lastAccessed || '').getTime() - new Date(a.lastAccessed || '').getTime())
+        .sort(
+          (a, b) =>
+            new Date(b.lastAccessed || '').getTime() - new Date(a.lastAccessed || '').getTime()
+        )
         .slice(0, 3);
     }
   },
@@ -110,8 +113,10 @@ const courseService = {
     const yearMatch = title.toLowerCase().match(/year (\d)/);
     if (yearMatch) return parseInt(yearMatch[1]);
     // Basic logic - can be enhanced based on actual curriculum
-    if (title.toLowerCase().includes('introduction') || title.toLowerCase().includes('basic')) return 1;
-    if (title.toLowerCase().includes('advanced') || title.toLowerCase().includes('clinical')) return 3;
+    if (title.toLowerCase().includes('introduction') || title.toLowerCase().includes('basic'))
+      return 1;
+    if (title.toLowerCase().includes('advanced') || title.toLowerCase().includes('clinical'))
+      return 3;
     return 1;
   },
 
@@ -122,7 +127,7 @@ const courseService = {
       physiology: ['physiology', 'function'],
       pathology: ['pathology', 'disease', 'disorder'],
       pharmacology: ['pharmacology', 'drug', 'medicine', 'therapeutic'],
-      clinical: ['clinical', 'diagnosis', 'treatment', 'patient']
+      clinical: ['clinical', 'diagnosis', 'treatment', 'patient'],
     };
 
     const lowercaseTitle = title.toLowerCase();
@@ -141,10 +146,10 @@ const courseService = {
       lab: 'lab',
       clinical: 'clinical',
       seminar: 'seminar',
-      workshop: 'seminar'
+      workshop: 'seminar',
     };
     return typeMap[type.toLowerCase()] || 'lecture';
-  }
+  },
 };
 
 export default courseService;

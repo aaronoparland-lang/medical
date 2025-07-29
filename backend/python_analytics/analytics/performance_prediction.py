@@ -8,6 +8,14 @@ from sklearn.model_selection import train_test_split
 from datetime import datetime, timedelta
 import logging
 
+# Try to import TensorFlow models
+try:
+    from .tensorflow_models import performance_model
+    TENSORFLOW_AVAILABLE = True
+except ImportError:
+    TENSORFLOW_AVAILABLE = False
+    performance_model = None
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -17,32 +25,45 @@ logger = logging.getLogger(__name__)
 
 def predict_performance(user_data: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Predict user's future performance using multiple models
+    Predict user's future performance using multiple models including TensorFlow
     """
     try:
-        # Prepare features
+        # Try TensorFlow model first if available
+        tensorflow_prediction = None
+        if TENSORFLOW_AVAILABLE and performance_model:
+            try:
+                tensorflow_prediction = performance_model.predict(user_data)
+                logger.info("Using TensorFlow model for prediction")
+            except Exception as e:
+                logger.warning(f"TensorFlow model failed, falling back to sklearn: {str(e)}")
+
+        # Prepare features for sklearn models
         features = _prepare_features(user_data)
-        
-        # Train multiple models
+
+        # Train multiple sklearn models
         models = {
             "random_forest": _train_random_forest(features),
             "gradient_boosting": _train_gradient_boosting(features),
             "linear": _train_linear_regression(features)
         }
-        
+
         # Make predictions
         predictions = _make_predictions(models, features)
-        
+
+        # Add TensorFlow prediction if available
+        if tensorflow_prediction:
+            predictions["tensorflow"] = tensorflow_prediction["predicted_success_rate"]
+
         # Calculate confidence intervals
         confidence_intervals = _calculate_confidence_intervals(predictions)
-        
+
         # Detect anomalies
         anomalies = _detect_anomalies(user_data, predictions)
-        
+
         # Analyze seasonal patterns
         seasonal_patterns = _analyze_seasonal_patterns(user_data)
-        
-        return {
+
+        result = {
             "predictions": predictions,
             "confidence_intervals": confidence_intervals,
             "anomalies": anomalies,
@@ -55,6 +76,16 @@ def predict_performance(user_data: Dict[str, Any]) -> Dict[str, Any]:
                 seasonal_patterns
             )
         }
+
+        # Add TensorFlow model info if used
+        if tensorflow_prediction:
+            result["tensorflow_model"] = {
+                "confidence": tensorflow_prediction["confidence"],
+                "model_used": tensorflow_prediction["model_used"]
+            }
+
+        return result
+
     except Exception as e:
         logger.error(f"Error predicting performance: {str(e)}")
         raise
@@ -62,35 +93,95 @@ def predict_performance(user_data: Dict[str, Any]) -> Dict[str, Any]:
 def _prepare_features(user_data: Dict[str, Any]) -> pd.DataFrame:
     """Prepare features for prediction"""
     try:
-        # Convert study time data to DataFrame
-        study_df = pd.DataFrame(user_data["study_time"])
-        study_df["study_date"] = pd.to_datetime(study_df["study_date"])
-        
-        # Calculate features
-        features = pd.DataFrame()
-        
+        # Initialize features with default values
+        features_dict = {
+            "avg_daily_study_time": 0.0,
+            "study_consistency": 0.0,
+            "max_streak": 0,
+            "quiz_accuracy": 0.5,
+            "total_questions": 0,
+            "completion_rate": 0.0,
+            "day_of_week": datetime.now().weekday(),
+            "is_weekend": 1 if datetime.now().weekday() >= 5 else 0,
+            "target": 0.5  # Default target for training
+        }
+
         # Study time features
-        features["avg_daily_study_time"] = study_df["total_duration"].mean()
-        features["study_consistency"] = len(study_df) / 30  # Last 30 days
-        features["max_streak"] = _calculate_max_streak(study_df)
-        
+        study_time_data = user_data.get("study_time", [])
+        if study_time_data:
+            study_df = pd.DataFrame(study_time_data)
+            if "total_duration" in study_df.columns:
+                features_dict["avg_daily_study_time"] = study_df["total_duration"].mean()
+                features_dict["study_consistency"] = len(study_df) / 30  # Last 30 days
+                features_dict["max_streak"] = _calculate_max_streak(study_df)
+
         # Quiz performance features
-        quiz_data = user_data["quiz_performance"]
-        features["quiz_accuracy"] = quiz_data["accuracy"]
-        features["total_questions"] = quiz_data["total_questions"]
-        
+        quiz_data = user_data.get("quiz_performance", {})
+        if quiz_data:
+            features_dict["quiz_accuracy"] = quiz_data.get("accuracy", 0.5)
+            features_dict["total_questions"] = quiz_data.get("total_questions", 0)
+
         # Progress features
-        progress_data = user_data["progress"]
-        features["completion_rate"] = _calculate_completion_rate(progress_data)
-        
-        # Add time-based features
-        features["day_of_week"] = datetime.now().weekday()
-        features["is_weekend"] = features["day_of_week"].isin([5, 6]).astype(int)
-        
+        progress_data = user_data.get("progress", {})
+        if progress_data:
+            features_dict["completion_rate"] = _calculate_completion_rate(progress_data)
+
+        # Create DataFrame with single row
+        features = pd.DataFrame([features_dict])
+
         return features
     except Exception as e:
         logger.error(f"Error preparing features: {str(e)}")
-        raise
+        # Return default features DataFrame
+        default_features = pd.DataFrame([{
+            "avg_daily_study_time": 0.0,
+            "study_consistency": 0.0,
+            "max_streak": 0,
+            "quiz_accuracy": 0.5,
+            "total_questions": 0,
+            "completion_rate": 0.0,
+            "day_of_week": datetime.now().weekday(),
+            "is_weekend": 1 if datetime.now().weekday() >= 5 else 0,
+            "target": 0.5
+        }])
+        return default_features
+
+def _calculate_max_streak(study_df: pd.DataFrame) -> int:
+    """Calculate maximum study streak"""
+    try:
+        if study_df.empty or "study_date" not in study_df.columns:
+            return 0
+
+        # Sort by date
+        study_df = study_df.sort_values("study_date")
+        dates = pd.to_datetime(study_df["study_date"]).dt.date
+
+        max_streak = 0
+        current_streak = 1
+
+        for i in range(1, len(dates)):
+            if (dates.iloc[i] - dates.iloc[i-1]).days == 1:
+                current_streak += 1
+            else:
+                max_streak = max(max_streak, current_streak)
+                current_streak = 1
+
+        return max(max_streak, current_streak)
+    except Exception:
+        return 0
+
+def _calculate_completion_rate(progress_data: Dict[str, Any]) -> float:
+    """Calculate completion rate from progress data"""
+    try:
+        total_items = progress_data.get("total_items", 0)
+        completed_items = progress_data.get("completed_items", 0)
+
+        if total_items == 0:
+            return 0.0
+
+        return completed_items / total_items
+    except Exception:
+        return 0.0
 
 def _train_random_forest(features: pd.DataFrame) -> Dict[str, Any]:
     """Train Random Forest model"""

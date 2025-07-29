@@ -4,11 +4,11 @@ module.exports = {
   testPathIgnorePatterns: [
     '<rootDir>/node_modules/',
     '<rootDir>/.next/',
-    '<rootDir>/__tests__/mocks/'
+    '<rootDir>/__tests__/mocks/',
   ],
   testMatch: [
     '<rootDir>/__tests__/simple.test.tsx',
-    '<rootDir>/__tests__/integration/app.test.tsx'
+    '<rootDir>/__tests__/integration/app.test.tsx',
   ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
@@ -20,7 +20,5 @@ module.exports = {
   transform: {
     '^.+\\.(js|jsx|ts|tsx)$': ['babel-jest', { configFile: './babel.jest.config.js' }],
   },
-  transformIgnorePatterns: [
-    '/node_modules/(?!next-auth|jose|openid-client)/',
-  ],
+  transformIgnorePatterns: ['/node_modules/(?!next-auth|jose|openid-client)/'],
 };

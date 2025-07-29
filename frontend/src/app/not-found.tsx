@@ -14,12 +14,10 @@ export default function NotFound() {
         </div>
         <div className="mt-6 flex justify-center">
           <Link href="/">
-            <Button className="bg-blue-600 hover:bg-blue-700">
-              Return Home
-            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700">Return Home</Button>
           </Link>
         </div>
       </div>
     </div>
   );
-} 
+}

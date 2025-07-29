@@ -1,16 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { 
-  BookOpen, 
-  Users, 
-  Award, 
-  Clock, 
+import {
+  BookOpen,
+  Users,
+  Award,
+  Clock,
   ArrowRight,
   Stethoscope,
   Brain,
   Heart,
-  Activity
+  Activity,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -31,7 +31,7 @@ export default function HomePage() {
       <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="text-center">
           <Stethoscope className="h-12 w-12 text-blue-600 mx-auto mb-4 animate-pulse" />
-          <h1 className="text-2xl font-bold text-gray-900">Loading MedTrack...</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Loading MedTrack Hub...</h1>
         </div>
       </div>
     );
@@ -46,20 +46,35 @@ export default function HomePage() {
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
                 <Stethoscope className="h-8 w-8 text-blue-600" />
-                <span className="ml-2 text-2xl font-bold text-gray-900">MedTrack</span>
+                <span className="ml-2 text-2xl font-bold text-gray-900">MedTrack Hub</span>
               </div>
             </div>
-            
+
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <a href="#features" className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Features</a>
-                <a href="#testimonials" className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Testimonials</a>
-                <a href="#pricing" className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Pricing</a>
+                <a
+                  href="#features"
+                  className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >
+                  Features
+                </a>
+                <a
+                  href="#testimonials"
+                  className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >
+                  Testimonials
+                </a>
+                <a
+                  href="#pricing"
+                  className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >
+                  Pricing
+                </a>
               </div>
             </div>
 
             <div className="flex items-center space-x-4">
-              <Link 
+              <Link
                 href="/auth/login"
                 className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
               >
@@ -78,15 +93,16 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 Transform Your Medical Education with
                 <span className="block text-blue-200">Intelligent Learning</span>
               </h1>
-              <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-                Join thousands of medical students and professionals who are advancing their careers with our comprehensive learning platform.
+              <p className="text-lg sm:text-xl text-blue-100 mb-8 leading-relaxed">
+                Join thousands of medical students and professionals who are advancing their careers
+                with our comprehensive learning platform.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
@@ -104,18 +120,18 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="relative">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="bg-white/10 p-4 rounded-lg">
-                    <Users className="h-8 w-8 text-blue-200 mb-2" />
-                    <h3 className="text-lg font-semibold mb-1">10,000+</h3>
-                    <p className="text-blue-100">Active Students</p>
+            <div className="relative mt-8 lg:mt-0">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-white/20">
+                <div className="grid grid-cols-2 gap-4 sm:gap-6">
+                  <div className="bg-white/10 p-3 sm:p-4 rounded-lg">
+                    <Users className="h-6 w-6 sm:h-8 sm:w-8 text-blue-200 mb-2" />
+                    <h3 className="text-base sm:text-lg font-semibold mb-1">10,000+</h3>
+                    <p className="text-sm sm:text-base text-blue-100">Active Students</p>
                   </div>
-                  <div className="bg-white/10 p-4 rounded-lg">
-                    <BookOpen className="h-8 w-8 text-blue-200 mb-2" />
-                    <h3 className="text-lg font-semibold mb-1">500+</h3>
-                    <p className="text-blue-100">Courses</p>
+                  <div className="bg-white/10 p-3 sm:p-4 rounded-lg">
+                    <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-blue-200 mb-2" />
+                    <h3 className="text-base sm:text-lg font-semibold mb-1">500+</h3>
+                    <p className="text-sm sm:text-base text-blue-100">Courses</p>
                   </div>
                   <div className="bg-white/10 p-4 rounded-lg">
                     <Award className="h-8 w-8 text-blue-200 mb-2" />
@@ -138,11 +154,10 @@ export default function HomePage() {
       <section id="features" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Why Choose MedTrack?
-            </h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose MedTrack Hub?</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Our platform combines cutting-edge technology with proven educational methods to help you excel in your medical career.
+              Our platform combines cutting-edge technology with proven educational methods to help
+              you excel in your medical career.
             </p>
           </div>
 
@@ -177,11 +192,10 @@ export default function HomePage() {
       {/* CTA Section */}
       <section className="bg-blue-600 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">
-            Ready to Transform Your Medical Education?
-          </h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Medical Education?</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-            Join thousands of medical students and professionals who are already advancing their careers with MedTrack.
+            Join thousands of medical students and professionals who are already advancing their
+            careers with MedTrack Hub.
           </p>
           <Link
             href="/auth/register"
@@ -200,40 +214,77 @@ export default function HomePage() {
             <div>
               <div className="flex items-center mb-4">
                 <Stethoscope className="h-8 w-8 text-blue-500" />
-                <span className="ml-2 text-2xl font-bold text-white">MedTrack</span>
+                <span className="ml-2 text-2xl font-bold text-white">MedTrack Hub</span>
               </div>
               <p className="text-sm">
-                Empowering the next generation of medical professionals through innovative education.
+                Empowering the next generation of medical professionals through innovative
+                education.
               </p>
             </div>
             <div>
               <h3 className="text-white font-semibold mb-4">Platform</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Testimonials</a></li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Pricing
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Testimonials
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
               <h3 className="text-white font-semibold mb-4">Resources</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Support</a></li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Blog
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Documentation
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Support
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
               <h3 className="text-white font-semibold mb-4">Legal</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Cookie Policy</a></li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Cookie Policy
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
           <div className="border-t border-gray-800 mt-12 pt-8 text-center">
             <p className="text-sm">
-              © {new Date().getFullYear()} MedTrack. All rights reserved.
+              © {new Date().getFullYear()} MedTrack Hub. All rights reserved.
             </p>
           </div>
         </div>

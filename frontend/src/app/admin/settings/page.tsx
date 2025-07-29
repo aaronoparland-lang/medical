@@ -13,7 +13,7 @@ const SettingsPage = () => {
     { id: 'email', label: 'Email', icon: Mail },
     { id: 'privacy', label: 'Privacy', icon: Lock },
     { id: 'regional', label: 'Regional', icon: Globe },
-    { id: 'backup', label: 'Backup', icon: Database }
+    { id: 'backup', label: 'Backup', icon: Database },
   ];
 
   return (
@@ -46,19 +46,21 @@ const SettingsPage = () => {
           {activeTab === 'general' && (
             <div className="space-y-6">
               <h2 className="text-lg font-semibold">General Settings</h2>
-              
+
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700">Platform Name</label>
                   <input
                     type="text"
-                    defaultValue="MedTrack"
+                    defaultValue="MedTrack Hub"
                     className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Platform Description</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Platform Description
+                  </label>
                   <textarea
                     defaultValue="Medical education platform for students and professionals"
                     rows={3}
@@ -67,10 +69,15 @@ const SettingsPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Maintenance Mode</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Maintenance Mode
+                  </label>
                   <div className="mt-1">
                     <label className="inline-flex items-center">
-                      <input type="checkbox" className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">Enable maintenance mode</span>
                     </label>
                   </div>
@@ -82,35 +89,54 @@ const SettingsPage = () => {
           {activeTab === 'security' && (
             <div className="space-y-6">
               <h2 className="text-lg font-semibold">Security Settings</h2>
-              
+
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700">Password Policy</label>
                   <div className="mt-2 space-y-2">
                     <label className="inline-flex items-center">
-                      <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        defaultChecked
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">Require strong passwords</span>
                     </label>
                     <div className="ml-6">
                       <label className="inline-flex items-center">
-                        <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        <input
+                          type="checkbox"
+                          defaultChecked
+                          className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        />
                         <span className="ml-2 text-sm text-gray-600">Minimum 8 characters</span>
                       </label>
                     </div>
                     <div className="ml-6">
                       <label className="inline-flex items-center">
-                        <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
-                        <span className="ml-2 text-sm text-gray-600">Require special characters</span>
+                        <input
+                          type="checkbox"
+                          defaultChecked
+                          className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        />
+                        <span className="ml-2 text-sm text-gray-600">
+                          Require special characters
+                        </span>
                       </label>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Two-Factor Authentication</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Two-Factor Authentication
+                  </label>
                   <div className="mt-2">
                     <label className="inline-flex items-center">
-                      <input type="checkbox" className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">Enable 2FA for all users</span>
                     </label>
                   </div>
@@ -132,21 +158,35 @@ const SettingsPage = () => {
           {activeTab === 'notifications' && (
             <div className="space-y-6">
               <h2 className="text-lg font-semibold">Notification Settings</h2>
-              
+
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">System Notifications</label>
+                  <label className="block text-sm font-medium text-gray-700">
+                    System Notifications
+                  </label>
                   <div className="mt-2 space-y-2">
                     <label className="inline-flex items-center">
-                      <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        defaultChecked
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">New user registrations</span>
                     </label>
                     <label className="inline-flex items-center">
-                      <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        defaultChecked
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">Course updates</span>
                     </label>
                     <label className="inline-flex items-center">
-                      <input type="checkbox" defaultChecked className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                      <input
+                        type="checkbox"
+                        defaultChecked
+                        className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                       <span className="ml-2 text-sm text-gray-600">System maintenance</span>
                     </label>
                   </div>
@@ -162,4 +202,4 @@ const SettingsPage = () => {
   );
 };
 
-export default SettingsPage; 
+export default SettingsPage;

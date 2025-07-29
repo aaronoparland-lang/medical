@@ -1,6 +1,6 @@
 /**
  * Cross-Module Integration Tests
- * 
+ *
  * This file contains tests for how different modules communicate with each other.
  */
 
@@ -42,7 +42,7 @@ describe('Cross-Module Integration', () => {
   describe('Materials and Units Integration', () => {
     it('should fetch materials and their units', async () => {
       // Mock API responses
-      (api.get as any).mockImplementation((url) => {
+      (api.get as any).mockImplementation(url => {
         if (url === '/materials') {
           return Promise.resolve({
             data: [
@@ -61,21 +61,21 @@ describe('Cross-Module Integration', () => {
         }
         return Promise.reject(new Error('Unexpected URL'));
       });
-      
+
       // Fetch materials
       const materialsResponse = await api.get('/materials');
       const materials = materialsResponse.data;
-      
+
       // Fetch units
       const unitsResponse = await api.get('/units');
       const units = unitsResponse.data;
-      
+
       // Group units by material
       const materialUnits = materials.map(material => ({
         ...material,
         units: units.filter(unit => unit.materialId === material.id),
       }));
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials');
       expect(api.get).toHaveBeenCalledWith('/units');
       expect(materialUnits.length).toBe(2);
@@ -87,7 +87,7 @@ describe('Cross-Module Integration', () => {
   describe('Auth and Progress Integration', () => {
     it('should fetch user progress for authenticated user', async () => {
       // Mock API responses
-      (api.get as any).mockImplementation((url) => {
+      (api.get as any).mockImplementation(url => {
         if (url === '/auth/profile') {
           return Promise.resolve({
             data: {
@@ -106,15 +106,15 @@ describe('Cross-Module Integration', () => {
         }
         return Promise.reject(new Error('Unexpected URL'));
       });
-      
+
       // Get user profile
       const profileResponse = await api.get('/auth/profile');
       const user = profileResponse.data;
-      
+
       // Get user progress
       const progressResponse = await api.get(`/progress/user/${user.id}`);
       const progress = progressResponse.data;
-      
+
       expect(api.get).toHaveBeenCalledWith('/auth/profile');
       expect(api.get).toHaveBeenCalledWith('/progress/user/test-user-id');
       expect(user.id).toBe('test-user-id');
@@ -126,7 +126,7 @@ describe('Cross-Module Integration', () => {
   describe('Materials and Quiz Integration', () => {
     it('should fetch material, its units, and quizzes', async () => {
       // Mock API responses
-      (api.get as any).mockImplementation((url) => {
+      (api.get as any).mockImplementation(url => {
         if (url === '/materials/1') {
           return Promise.resolve({
             data: { id: '1', title: 'Material 1' },
@@ -149,19 +149,19 @@ describe('Cross-Module Integration', () => {
         }
         return Promise.reject(new Error('Unexpected URL'));
       });
-      
+
       // Fetch material
       const materialResponse = await api.get('/materials/1');
       const material = materialResponse.data;
-      
+
       // Fetch units for material
       const unitsResponse = await api.get('/units');
       const units = unitsResponse.data.filter(unit => unit.materialId === material.id);
-      
+
       // Fetch quiz for first unit
       const quizResponse = await api.get(`/quiz/unit/${units[0].id}`);
       const quiz = quizResponse.data;
-      
+
       expect(api.get).toHaveBeenCalledWith('/materials/1');
       expect(api.get).toHaveBeenCalledWith('/units');
       expect(api.get).toHaveBeenCalledWith('/quiz/unit/1');
@@ -199,7 +199,7 @@ describe('Cross-Module Integration', () => {
         }
         return Promise.reject(new Error('Unexpected URL'));
       });
-      
+
       // Submit quiz
       const quizSubmission = {
         unitId: '1',
@@ -209,20 +209,20 @@ describe('Cross-Module Integration', () => {
           { questionId: '2', selectedOptionId: '3' },
         ],
       };
-      
+
       const quizResponse = await api.post('/quiz/submit', quizSubmission);
       const quizResult = quizResponse.data;
-      
+
       // Update progress based on quiz result
       const progressData = {
         userId: quizSubmission.userId,
         unitId: quizSubmission.unitId,
         completed: quizResult.score >= 70, // Pass if score is 70% or higher
       };
-      
+
       const progressResponse = await api.post(`/progress/${progressData.unitId}`, progressData);
       const progress = progressResponse.data;
-      
+
       expect(api.post).toHaveBeenCalledWith('/quiz/submit', quizSubmission);
       expect(api.post).toHaveBeenCalledWith(`/progress/${progressData.unitId}`, progressData);
       expect(quizResult.score).toBe(80);
@@ -257,26 +257,26 @@ describe('Cross-Module Integration', () => {
         }
         return Promise.reject(new Error('Unexpected URL'));
       });
-      
+
       // Create new material
       const materialData = {
         title: 'New Material',
         description: 'This is a new material',
       };
-      
+
       const materialResponse = await api.post('/materials', materialData);
       const material = materialResponse.data;
-      
+
       // Create notification for new material
       const notificationData = {
         title: 'New Material Available',
         message: `A new material "${material.title}" has been added.`,
         type: 'info',
       };
-      
+
       const notificationResponse = await api.post('/notifications', notificationData);
       const notification = notificationResponse.data;
-      
+
       expect(api.post).toHaveBeenCalledWith('/materials', materialData);
       expect(api.post).toHaveBeenCalledWith('/notifications', notificationData);
       expect(material.title).toBe(materialData.title);

@@ -10,21 +10,24 @@ const TIMEOUT = 5000;
 
 const healthCheck = () => {
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: 'localhost',
-      port: PORT,
-      path: '/api/health',
-      method: 'GET',
-      timeout: TIMEOUT
-    }, (res) => {
-      if (res.statusCode === 200) {
-        resolve('Frontend is healthy');
-      } else {
-        reject(new Error(`Frontend health check failed with status: ${res.statusCode}`));
+    const req = http.request(
+      {
+        hostname: 'localhost',
+        port: PORT,
+        path: '/api/health',
+        method: 'GET',
+        timeout: TIMEOUT,
+      },
+      res => {
+        if (res.statusCode === 200) {
+          resolve('Frontend is healthy');
+        } else {
+          reject(new Error(`Frontend health check failed with status: ${res.statusCode}`));
+        }
       }
-    });
+    );
 
-    req.on('error', (err) => {
+    req.on('error', err => {
       reject(new Error(`Frontend health check failed: ${err.message}`));
     });
 
@@ -39,11 +42,11 @@ const healthCheck = () => {
 
 // Run health check
 healthCheck()
-  .then((message) => {
+  .then(message => {
     console.log(message);
     process.exit(0);
   })
-  .catch((error) => {
+  .catch(error => {
     console.error(error.message);
     process.exit(1);
   });

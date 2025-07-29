@@ -1,9 +1,18 @@
 // src/dto/auth/security.dto.ts
-import { IsString, IsOptional, IsBoolean, MinLength, IsEmail } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  IsBoolean,
+  MinLength,
+  IsEmail,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class SecuritySettingsDto {
-  @ApiProperty({ description: 'Enable two-factor authentication', required: false })
+  @ApiProperty({
+    description: 'Enable two-factor authentication',
+    required: false,
+  })
   @IsOptional()
   @IsBoolean()
   twoFactorEnabled?: boolean;
@@ -13,7 +22,10 @@ export class SecuritySettingsDto {
   @IsBoolean()
   loginNotifications?: boolean;
 
-  @ApiProperty({ description: 'Account activity notifications', required: false })
+  @ApiProperty({
+    description: 'Account activity notifications',
+    required: false,
+  })
   @IsOptional()
   @IsBoolean()
   activityNotifications?: boolean;

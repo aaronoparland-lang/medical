@@ -29,7 +29,7 @@ const materialService = {
         throw new ApiError({
           code: 'MATERIALS_FETCH_ERROR',
           message: mockError instanceof Error ? mockError.message : 'Failed to fetch materials',
-          status: 500
+          status: 500,
         });
       }
     }
@@ -80,7 +80,7 @@ const materialService = {
         throw new ApiError({
           code: 'MATERIAL_UPLOAD_ERROR',
           message: mockError instanceof Error ? mockError.message : 'Failed to upload material',
-          status: 500
+          status: 500,
         });
       }
     }
@@ -110,7 +110,7 @@ const materialService = {
       await new Promise(resolve => setTimeout(resolve, 500));
       console.log('Mock share material:', { id, userIds });
     }
-  }
+  },
 };
 
 export default materialService;

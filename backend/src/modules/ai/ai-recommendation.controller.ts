@@ -6,5 +6,7 @@ import { RolesGuard } from '../../common/guards/roles.guards';
 @Controller('ai-recommendations')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class AIRecommendationController {
-    constructor(private readonly aiRecommendationService: AIRecommendationService) {}
-} 
+  constructor(
+    private readonly aiRecommendationService: AIRecommendationService,
+  ) {}
+}

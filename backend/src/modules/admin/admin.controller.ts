@@ -1,4 +1,17 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Injectable, CanActivate, ExecutionContext, SetMetadata } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  SetMetadata,
+} from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { User } from '../../entities/user.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -44,4 +57,4 @@ export class AdminController {
   async updateUser(@Param('id') id: string, @Body() userData: Partial<User>) {
     return this.adminService.updateUser(id, userData);
   }
-} 
+}

@@ -125,4 +125,4 @@ class QuizStorage {
   }
 }
 
-export const quizStorage = new QuizStorage(); 
+export const quizStorage = new QuizStorage();

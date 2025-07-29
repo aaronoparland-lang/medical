@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  CreateDateColumn,
+} from 'typeorm';
 import { User } from '../../entities/user.entity';
 
 @Entity('badges')
@@ -14,4 +20,4 @@ export class Badge {
 
   @CreateDateColumn()
   awardedAt: Date;
-} 
+}

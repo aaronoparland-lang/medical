@@ -8,16 +8,11 @@ import { CPDActivity } from '../../entities/cpd-tracking.entity';
 import { WeeklyDigest } from '../../entities/weekly-digest.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([
-            User,
-            Material,
-            CPDActivity,
-            WeeklyDigest,
-        ]),
-    ],
-    providers: [WeeklyDigestService],
-    controllers: [WeeklyDigestController],
-    exports: [WeeklyDigestService],
+  imports: [
+    TypeOrmModule.forFeature([User, Material, CPDActivity, WeeklyDigest]),
+  ],
+  providers: [WeeklyDigestService],
+  controllers: [WeeklyDigestController],
+  exports: [WeeklyDigestService],
 })
-export class WeeklyDigestModule {} 
+export class WeeklyDigestModule {}

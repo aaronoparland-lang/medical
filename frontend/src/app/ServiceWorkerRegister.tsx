@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 export function ServiceWorkerRegister() {
   useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").then(
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(
         () => {
-          console.log("ServiceWorker registered");
+          console.log('ServiceWorker registered');
         },
-        (err) => {
-          console.error("ServiceWorker registration failed:", err);
+        err => {
+          console.error('ServiceWorker registration failed:', err);
         }
       );
     }

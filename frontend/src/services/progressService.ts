@@ -44,7 +44,7 @@ const progressService = {
       return response.data;
     } catch (error) {
       console.error('Error fetching progress stats:', error);
-      
+
       // Return placeholder data if API fails
       return {
         overallProgress: 48,
@@ -62,7 +62,7 @@ const progressService = {
       return response.data;
     } catch (error) {
       console.error('Error fetching course progress:', error);
-      
+
       // Try to get courses and generate progress data
       try {
         const coursesResponse = await api.get('/courses');
@@ -85,20 +85,20 @@ const progressService = {
       return response.data;
     } catch (error) {
       console.error('Error fetching recent activities:', error);
-      
+
       // Return placeholder data if API fails
       return [
-        { 
-          id: '1', 
-          type: 'course', 
-          title: 'Completed quiz in Physiology Fundamentals', 
-          date: new Date().toISOString() 
+        {
+          id: '1',
+          type: 'course',
+          title: 'Completed quiz in Physiology Fundamentals',
+          date: new Date().toISOString(),
         },
-        { 
-          id: '2', 
-          type: 'material', 
-          title: 'Downloaded Anatomy Lecture Notes', 
-          date: new Date(Date.now() - 3600000).toISOString() 
+        {
+          id: '2',
+          type: 'material',
+          title: 'Downloaded Anatomy Lecture Notes',
+          date: new Date(Date.now() - 3600000).toISOString(),
         },
       ];
     }
@@ -110,22 +110,22 @@ const progressService = {
       return response.data;
     } catch (error) {
       console.error('Error fetching achievements:', error);
-      
+
       // Return placeholder data if API fails
       return [
-        { 
-          id: '1', 
-          title: 'Fast Learner', 
-          description: 'Completed 5 courses', 
-          icon: 'trophy', 
-          date: new Date(Date.now() - 86400000 * 7).toISOString() 
+        {
+          id: '1',
+          title: 'Fast Learner',
+          description: 'Completed 5 courses',
+          icon: 'trophy',
+          date: new Date(Date.now() - 86400000 * 7).toISOString(),
         },
-        { 
-          id: '2', 
-          title: 'Consistent Student', 
-          description: 'Maintained a 10-day streak', 
-          icon: 'calendar', 
-          date: new Date().toISOString() 
+        {
+          id: '2',
+          title: 'Consistent Student',
+          description: 'Maintained a 10-day streak',
+          icon: 'calendar',
+          date: new Date().toISOString(),
         },
       ];
     }
@@ -137,12 +137,12 @@ const progressService = {
       const courseProgress = await this.getCourseProgress();
       const recentActivities = await this.getRecentActivities();
       const achievements = await this.getAchievements();
-      
+
       return {
         stats,
         courseProgress,
         recentActivities,
-        achievements
+        achievements,
       };
     } catch (error) {
       console.error('Error fetching all progress data:', error);
@@ -157,7 +157,7 @@ const progressService = {
       console.error('Error updating unit progress:', error);
       throw error;
     }
-  }
+  },
 };
 
 export default progressService;

@@ -65,8 +65,8 @@ class PerformanceMonitor {
 
       // Observe resource timing
       if ('PerformanceObserver' in window) {
-        const resourceObserver = new PerformanceObserver((list) => {
-          list.getEntries().forEach((entry) => {
+        const resourceObserver = new PerformanceObserver(list => {
+          list.getEntries().forEach(entry => {
             this.captureResourceMetric(entry as PerformanceResourceTiming);
           });
         });
@@ -74,7 +74,7 @@ class PerformanceMonitor {
         resourceObserver.observe({ entryTypes: ['resource'] });
 
         // Observe largest contentful paint
-        const lcpObserver = new PerformanceObserver((list) => {
+        const lcpObserver = new PerformanceObserver(list => {
           const entries = list.getEntries();
           const lastEntry = entries[entries.length - 1];
           this.addMetric('largestContentfulPaint', lastEntry.startTime);
@@ -117,7 +117,7 @@ class PerformanceMonitor {
       firstContentfulPaint: fcp ? fcp.startTime : 0,
       largestContentfulPaint: lcp ? lcp.startTime : 0,
       timeToInteractive: this.calculateTimeToInteractive(),
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -134,7 +134,7 @@ class PerformanceMonitor {
       type: this.getResourceType(entry),
       size: entry.transferSize || 0,
       loadTime: entry.duration,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -147,13 +147,18 @@ class PerformanceMonitor {
     return 'other';
   }
 
-  private captureApiMetric(endpoint: string, method: string, duration: number, status: number): void {
+  private captureApiMetric(
+    endpoint: string,
+    method: string,
+    duration: number,
+    status: number
+  ): void {
     this.apiMetrics.push({
       endpoint,
       method,
       duration,
       status,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -164,10 +169,12 @@ class PerformanceMonitor {
   }
 
   private async flushMetrics(): Promise<void> {
-    if (this.metrics.length === 0 && 
-        this.pageLoadMetrics.length === 0 && 
-        this.apiMetrics.length === 0 && 
-        this.resourceMetrics.length === 0) {
+    if (
+      this.metrics.length === 0 &&
+      this.pageLoadMetrics.length === 0 &&
+      this.apiMetrics.length === 0 &&
+      this.resourceMetrics.length === 0
+    ) {
       return;
     }
 
@@ -176,7 +183,7 @@ class PerformanceMonitor {
         metrics: this.metrics,
         pageLoadMetrics: this.pageLoadMetrics,
         apiMetrics: this.apiMetrics,
-        resourceMetrics: this.resourceMetrics
+        resourceMetrics: this.resourceMetrics,
       });
 
       // Clear metrics after successful flush
@@ -194,7 +201,7 @@ class PerformanceMonitor {
       name,
       value,
       timestamp: Date.now(),
-      tags
+      tags,
     });
 
     if (this.metrics.length >= this.MAX_METRICS) {
@@ -219,4 +226,4 @@ class PerformanceMonitor {
   }
 }
 
-export const performanceMonitor = PerformanceMonitor.getInstance(); 
+export const performanceMonitor = PerformanceMonitor.getInstance();

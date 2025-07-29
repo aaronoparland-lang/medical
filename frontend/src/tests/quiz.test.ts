@@ -1,6 +1,6 @@
 /**
  * Quiz Module Tests
- * 
+ *
  * This file contains tests for the quiz module.
  */
 
@@ -56,7 +56,7 @@ const quizService = {
       };
     }
   },
-  
+
   async submitQuiz(answers: any) {
     try {
       const response = await api.post('/quiz/submit', answers);
@@ -72,7 +72,7 @@ const quizService = {
       };
     }
   },
-  
+
   async getQuizResults(userId: string, unitId: string) {
     try {
       const response = await api.get(`/quiz/results/${userId}/${unitId}`);
@@ -88,7 +88,7 @@ const quizService = {
         lastAttemptDate: new Date().toISOString(),
       };
     }
-  }
+  },
 };
 
 describe('Quiz Module', () => {
@@ -113,12 +113,12 @@ describe('Quiz Module', () => {
           },
         ],
       };
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockQuiz });
-      
+
       const quiz = await quizService.getQuizByUnitId('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/quiz/unit/1');
       expect(quiz).toEqual(mockQuiz);
     });
@@ -126,9 +126,9 @@ describe('Quiz Module', () => {
     it('should return mock quiz when API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const quiz = await quizService.getQuizByUnitId('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/quiz/unit/1');
       expect(quiz).toBeDefined();
       expect(quiz.questions).toBeDefined();
@@ -146,19 +146,19 @@ describe('Quiz Module', () => {
           { questionId: '2', selectedOptionId: '3' },
         ],
       };
-      
+
       const mockResponse = {
         score: 100,
         totalQuestions: 2,
         correctAnswers: 2,
         feedback: 'Perfect!',
       };
-      
+
       // Mock successful API response
       (api.post as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await quizService.submitQuiz(answers);
-      
+
       expect(api.post).toHaveBeenCalledWith('/quiz/submit', answers);
       expect(result).toEqual(mockResponse);
     });
@@ -167,16 +167,14 @@ describe('Quiz Module', () => {
       const answers = {
         unitId: '1',
         userId: '1',
-        answers: [
-          { questionId: '1', selectedOptionId: '2' },
-        ],
+        answers: [{ questionId: '1', selectedOptionId: '2' }],
       };
-      
+
       // Mock API failure
       (api.post as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const result = await quizService.submitQuiz(answers);
-      
+
       expect(api.post).toHaveBeenCalledWith('/quiz/submit', answers);
       expect(result).toBeDefined();
       expect(result.score).toBeDefined();
@@ -194,12 +192,12 @@ describe('Quiz Module', () => {
         bestScore: 95,
         lastAttemptDate: '2025-04-28T12:00:00Z',
       };
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockResults });
-      
+
       const results = await quizService.getQuizResults('1', '1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/quiz/results/1/1');
       expect(results).toEqual(mockResults);
     });
@@ -207,9 +205,9 @@ describe('Quiz Module', () => {
     it('should return mock results when API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const results = await quizService.getQuizResults('1', '1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/quiz/results/1/1');
       expect(results).toBeDefined();
       expect(results.userId).toBe('1');

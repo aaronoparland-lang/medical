@@ -10,18 +10,18 @@ import { UserResponse } from '../entities/user-response.entity';
 import { RedisModule } from '../redis/redis.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([
-            StudyEvent,
-            QuizAttempt,
-            Flashcard,
-            Progress,
-            UserResponse
-        ]),
-        RedisModule,
-    ],
-    controllers: [AnalyticsController],
-    providers: [AnalyticsService],
-    exports: [AnalyticsService],
+  imports: [
+    TypeOrmModule.forFeature([
+      StudyEvent,
+      QuizAttempt,
+      Flashcard,
+      Progress,
+      UserResponse,
+    ]),
+    RedisModule,
+  ],
+  controllers: [AnalyticsController],
+  providers: [AnalyticsService],
+  exports: [AnalyticsService],
 })
 export class AnalyticsModule {}

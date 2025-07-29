@@ -7,6 +7,6 @@ export class Unit {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @OneToMany(() => UnitQuiz, quiz => quiz.unit)
+  @OneToMany(() => UnitQuiz, (quiz) => quiz.unit)
   unitQuizzes: UnitQuiz[];
-} 
+}

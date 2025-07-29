@@ -1,5 +1,11 @@
 // src/dto/auth/register.dto.ts
-import { IsEmail, IsNotEmpty, MinLength, IsEnum, IsOptional } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  MinLength,
+  IsEnum,
+  IsOptional,
+} from 'class-validator';
 import { UserRole } from '../../entities/user.entity';
 
 export class RegisterDto {

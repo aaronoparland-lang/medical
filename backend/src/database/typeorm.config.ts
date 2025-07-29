@@ -10,21 +10,22 @@ const AppDataSource = new DataSource({
   type: 'postgres',
   host: process.env.POSTGRES_HOST || 'localhost',
   port: parseInt(process.env.POSTGRES_PORT || '5432'),
-  username: process.env.POSTGRES_USER || 'medical',
-  password: process.env.POSTGRES_PASSWORD || 'AU110s/6081/2021MT',
-  database: process.env.POSTGRES_DB || 'medical_tracker',
+  username: process.env.POSTGRES_USER,
+  password: process.env.POSTGRES_PASSWORD,
+  database: process.env.POSTGRES_DB,
   entities: [join(__dirname, '..', '**', '*.entity.{ts,js}')],
   migrations: [join(__dirname, 'migrations', '*.{ts,js}')],
   migrationsTableName: 'migrations',
   synchronize: false,
   logging: process.env.NODE_ENV !== 'production',
-  ssl: false
+  ssl: false,
 });
 
 export default AppDataSource;
 
-
-export const createTypeOrmConfig = (configService: ConfigService): TypeOrmModuleOptions => {
+export const createTypeOrmConfig = (
+  configService: ConfigService,
+): TypeOrmModuleOptions => {
   return {
     type: 'postgres',
     host: configService.get('POSTGRES_HOST'),
@@ -37,15 +38,15 @@ export const createTypeOrmConfig = (configService: ConfigService): TypeOrmModule
     synchronize: false,
     logging: configService.get('NODE_ENV') !== 'production',
   };
-}
+};
 
 export const typeOrmConfig: TypeOrmModuleOptions = {
   type: 'postgres',
   host: process.env.DATABASE_HOST || 'localhost',
   port: parseInt(process.env.DATABASE_PORT || '5432'),
-  username: process.env.DATABASE_USER || 'medical',
-  password: process.env.DATABASE_PASSWORD || 'AU110s/6081/2021MT',
-  database: process.env.DATABASE_NAME || 'medical_tracker',
+  username: process.env.POSTGRES_USER,
+  password: process.env.POSTGRES_PASSWORD,
+  database: process.env.POSTGRES_DB,
   entities: [__dirname + '/../**/*.entity{.ts,.js}'],
   synchronize: true, // Set to false in production
 };

@@ -1,8 +1,8 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class AddFlashcards1712261991 implements MigrationInterface {
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             CREATE TABLE flashcards (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 user_id UUID REFERENCES users(id) ON DELETE CASCADE,
@@ -20,11 +20,11 @@ export class AddFlashcards1712261991 implements MigrationInterface {
             CREATE INDEX idx_flashcards_question_id ON flashcards(question_id);
             CREATE INDEX idx_flashcards_next_review ON flashcards(next_review);
         `);
-    }
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             DROP TABLE IF EXISTS flashcards;
         `);
-    }
-} 
+  }
+}

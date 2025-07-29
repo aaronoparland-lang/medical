@@ -47,9 +47,7 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
     return (
       <div className="container mx-auto p-6">
         <Alert variant="destructive">
-          <AlertDescription>
-            {error.message}
-          </AlertDescription>
+          <AlertDescription>{error.message}</AlertDescription>
         </Alert>
       </div>
     );
@@ -59,9 +57,7 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
     return (
       <div className="container mx-auto p-6">
         <Alert>
-          <AlertDescription>
-            No questions available for this unit.
-          </AlertDescription>
+          <AlertDescription>No questions available for this unit.</AlertDescription>
         </Alert>
       </div>
     );
@@ -73,7 +69,8 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
         <Alert className="mb-4">
           <WifiOff className="h-4 w-4" />
           <AlertDescription>
-            You are currently offline. Your answers will be saved locally and synced when you're back online.
+            You are currently offline. Your answers will be saved locally and synced when you're
+            back online.
           </AlertDescription>
         </Alert>
       )}
@@ -86,9 +83,7 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
       </div>
 
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">
-          {currentQuestion.question_text}
-        </h2>
+        <h2 className="text-xl font-semibold mb-4">{currentQuestion.question_text}</h2>
 
         <div className="space-y-3">
           {currentQuestion.options.map((option, index) => (

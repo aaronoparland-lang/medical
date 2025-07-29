@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import AuthLayout from "@/components/auth/AuthLayout";
+import AuthLayout from '@/components/auth/AuthLayout';
 import { AuthForm } from '@/components/auth/AuthForm';
 import { FormField } from '@/components/auth/FormField';
 import { Notification } from '@/components/auth/Notification';
@@ -24,7 +24,9 @@ export default function ForgotPasswordPage() {
       await forgotPassword({ email });
       setSuccess(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred while processing your request');
+      setError(
+        err instanceof Error ? err.message : 'An error occurred while processing your request'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -32,10 +34,7 @@ export default function ForgotPasswordPage() {
 
   if (success) {
     return (
-      <AuthLayout
-        title="Check Your Email"
-        description="We've sent you password reset instructions"
-      >
+      <AuthLayout title="Check Your Email" description="We've sent you password reset instructions">
         <div className="text-center space-y-4">
           <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto">
             <svg
@@ -52,17 +51,12 @@ export default function ForgotPasswordPage() {
               />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Check Your Email
-          </h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Check Your Email</h2>
           <p className="text-gray-600 dark:text-gray-400">
             We've sent password reset instructions to {email}
           </p>
           <div className="pt-4">
-            <Link
-              href="/auth/login"
-              className="text-blue-600 hover:text-blue-700 font-medium"
-            >
+            <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium">
               Return to login
             </Link>
           </div>
@@ -72,17 +66,8 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <AuthLayout
-      title="Forgot Password"
-      description="Enter your email to reset your password"
-    >
-      {error && (
-        <Notification
-          type="error"
-          message={error}
-          onClose={() => setError(null)}
-        />
-      )}
+    <AuthLayout title="Forgot Password" description="Enter your email to reset your password">
+      {error && <Notification type="error" message={error} onClose={() => setError(null)} />}
 
       <AuthForm
         title="Reset Password"
@@ -93,10 +78,7 @@ export default function ForgotPasswordPage() {
         footer={
           <p className="text-center text-sm text-gray-600 dark:text-gray-400">
             Remember your password?{' '}
-            <Link
-              href="/auth/login"
-              className="text-blue-600 hover:text-blue-700 font-medium"
-            >
+            <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium">
               Sign in
             </Link>
           </p>
@@ -107,7 +89,7 @@ export default function ForgotPasswordPage() {
           type="email"
           name="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={e => setEmail(e.target.value)}
           required
           placeholder="Enter your email"
         />

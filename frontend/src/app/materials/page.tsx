@@ -85,8 +85,9 @@ export default function MaterialsPage() {
   }, []);
 
   const filteredMaterials = materials.filter(material => {
-    const matchesSearch = material.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         material.description?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      material.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      material.description?.toLowerCase().includes(searchTerm.toLowerCase());
 
     if (filter === 'all') return matchesSearch;
     return matchesSearch && material.type?.toLowerCase() === filter.toLowerCase();
@@ -114,7 +115,7 @@ export default function MaterialsPage() {
     const options: Intl.DateTimeFormatOptions = {
       year: 'numeric',
       month: 'short',
-      day: 'numeric'
+      day: 'numeric',
     };
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
@@ -149,7 +150,7 @@ export default function MaterialsPage() {
             placeholder="Search materials..."
             className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={e => setSearchTerm(e.target.value)}
           />
         </div>
         <div className="relative w-48">
@@ -159,7 +160,7 @@ export default function MaterialsPage() {
           <select
             className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={filter}
-            onChange={(e) => setFilter(e.target.value)}
+            onChange={e => setFilter(e.target.value)}
           >
             <option value="all">All Types</option>
             <option value="pdf">PDF</option>
@@ -179,16 +180,14 @@ export default function MaterialsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredMaterials.map((material) => (
+          {filteredMaterials.map(material => (
             <Card key={material.id} className="hover:shadow-md transition-shadow">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <Badge variant="outline" className="uppercase">
                     {material.type || 'File'}
                   </Badge>
-                  <span className="text-sm text-gray-500">
-                    {material.size || ''}
-                  </span>
+                  <span className="text-sm text-gray-500">{material.size || ''}</span>
                 </div>
                 <div className="flex items-center mt-2">
                   {getFileIcon(material.type)}
@@ -200,7 +199,9 @@ export default function MaterialsPage() {
 
                 <div className="flex items-center justify-between text-sm mb-4">
                   <span className="text-gray-500">By: {material.author || 'Unknown'}</span>
-                  <span className="text-gray-500">{material.uploadDate ? formatDate(material.uploadDate) : ''}</span>
+                  <span className="text-gray-500">
+                    {material.uploadDate ? formatDate(material.uploadDate) : ''}
+                  </span>
                 </div>
 
                 <div className="flex justify-end">

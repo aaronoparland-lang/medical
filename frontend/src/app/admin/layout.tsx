@@ -5,17 +5,17 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
-import { 
-  Users, 
-  Settings, 
-  BarChart3, 
-  FileText, 
+import {
+  Users,
+  Settings,
+  BarChart3,
+  FileText,
   Shield,
   LogOut,
   Menu,
   X,
   ChevronDown,
-  User
+  User,
 } from 'lucide-react';
 
 interface AdminLayoutProps {
@@ -179,9 +179,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           {/* Main Content */}
           <main className="flex-1 overflow-auto">
             <div className="p-4 sm:p-6 lg:p-8">
-              <Suspense fallback={<LoadingSpinner />}>
-                {children}
-              </Suspense>
+              <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
             </div>
           </main>
         </div>
@@ -190,4 +188,4 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   );
 };
 
-export default AdminLayout; 
+export default AdminLayout;

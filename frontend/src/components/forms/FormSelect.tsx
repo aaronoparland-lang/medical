@@ -45,7 +45,7 @@ export const FormSelect: React.FC<FormSelectProps> = ({
             {placeholder}
           </option>
         )}
-        {options.map((option) => (
+        {options.map(option => (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>
@@ -56,4 +56,4 @@ export const FormSelect: React.FC<FormSelectProps> = ({
       )}
     </div>
   );
-}; 
+};

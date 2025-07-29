@@ -27,8 +27,16 @@ describe('UnitQuizService', () => {
     const result = await service.scoreQuiz('user1', 'unit1', answers);
     expect(result.score).toBe(100);
     expect(result.passed).toBe(true);
-    expect(service.analyticsService.recordUnitQuizScore).toHaveBeenCalledWith('user1', 'unit1', 100);
-    expect(service.gamificationService.rewardForUnitQuiz).toHaveBeenCalledWith('user1', 'unit1', true);
+    expect(service.analyticsService.recordUnitQuizScore).toHaveBeenCalledWith(
+      'user1',
+      'unit1',
+      100,
+    );
+    expect(service.gamificationService.rewardForUnitQuiz).toHaveBeenCalledWith(
+      'user1',
+      'unit1',
+      true,
+    );
   });
 
   it('should return 0 score and not pass if all answers are wrong', async () => {
@@ -47,6 +55,8 @@ describe('UnitQuizService', () => {
 
   it('should throw NotFoundException if quiz not found', async () => {
     mockQuizRepo.findOne.mockResolvedValue(null);
-    await expect(service.scoreQuiz('user1', 'unit1', {})).rejects.toThrow(NotFoundException);
+    await expect(service.scoreQuiz('user1', 'unit1', {})).rejects.toThrow(
+      NotFoundException,
+    );
   });
-}); 
+});

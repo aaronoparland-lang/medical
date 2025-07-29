@@ -12,7 +12,7 @@ export default function UploadMaterialPage() {
 
   const handleUploadComplete = (material: any) => {
     setUploadedMaterial(material);
-    
+
     // Redirect to the material page after a short delay
     setTimeout(() => {
       router.push('/materials');
@@ -34,7 +34,7 @@ export default function UploadMaterialPage() {
       </div>
 
       <div className="max-w-3xl mx-auto">
-        <FileUpload 
+        <FileUpload
           onUploadComplete={handleUploadComplete}
           allowedFileTypes={['.pdf', '.doc', '.docx', '.txt', '.md', '.jpg', '.jpeg', '.png']}
           maxFileSizeMB={20}

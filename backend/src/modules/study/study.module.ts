@@ -7,11 +7,9 @@ import { TopicProgress } from '../../entities/topic-progress.entity';
 import { StudySession } from '../../entities/study-session.entity';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Topic, TopicProgress, StudySession])
-    ],
-    controllers: [StudyController],
-    providers: [StudyService],
-    exports: [StudyService]
+  imports: [TypeOrmModule.forFeature([Topic, TopicProgress, StudySession])],
+  controllers: [StudyController],
+  providers: [StudyService],
+  exports: [StudyService],
 })
-export class StudyModule {} 
+export class StudyModule {}

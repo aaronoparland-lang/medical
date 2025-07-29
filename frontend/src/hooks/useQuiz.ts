@@ -48,10 +48,10 @@ export function useQuiz(unitId: string, userId: string) {
     const loadQuizState = async () => {
       try {
         setIsLoading(true);
-        
+
         // Try to load from IndexedDB first
         const savedState = await quizStorage.getQuizState(userId, unitId);
-        
+
         if (savedState) {
           setCurrentState(savedState);
         } else {
@@ -85,65 +85,64 @@ export function useQuiz(unitId: string, userId: string) {
     loadQuizState();
   }, [unitId, userId]);
 
-  const answerQuestion = useCallback(async (questionId: string, answer: string) => {
-    if (!currentState) return;
+  const answerQuestion = useCallback(
+    async (questionId: string, answer: string) => {
+      if (!currentState) return;
 
-    const newState = {
-      ...currentState,
-      answers: {
-        ...currentState.answers,
-        [questionId]: answer,
-      },
-      lastModified: new Date(),
-    };
+      const newState = {
+        ...currentState,
+        answers: {
+          ...currentState.answers,
+          [questionId]: answer,
+        },
+        lastModified: new Date(),
+      };
 
-    // Save to IndexedDB
-    await quizStorage.saveQuizState(newState);
-    setCurrentState(newState);
+      // Save to IndexedDB
+      await quizStorage.saveQuizState(newState);
+      setCurrentState(newState);
 
-    // Save response
-    const response = {
-      id: uuidv4(),
-      userId,
-      questionId,
-      selectedAnswer: answer,
-      isCorrect: questions.find(q => q.id === questionId)?.correct_answer === answer,
-      timestamp: new Date(),
-      synced: false,
-    };
+      // Save response
+      const response = {
+        id: uuidv4(),
+        userId,
+        questionId,
+        selectedAnswer: answer,
+        isCorrect: questions.find(q => q.id === questionId)?.correct_answer === answer,
+        timestamp: new Date(),
+        synced: false,
+      };
 
-    await quizStorage.saveQuizResponse(response);
+      await quizStorage.saveQuizResponse(response);
 
-    // Try to sync if online
-    if (!isOffline) {
-      try {
-        const result = await fetch('/api/quiz/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(response),
-        });
+      // Try to sync if online
+      if (!isOffline) {
+        try {
+          const result = await fetch('/api/quiz/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(response),
+          });
 
-        if (result.ok) {
-          await quizStorage.markResponsesAsSynced([response.id]);
+          if (result.ok) {
+            await quizStorage.markResponsesAsSynced([response.id]);
+          }
+        } catch (err) {
+          console.error('Failed to sync response:', err);
         }
-      } catch (err) {
-        console.error('Failed to sync response:', err);
       }
-    }
 
-    // Add to sync queue
-    await syncService.addToOutbox(
-      `/api/quiz/submit/${currentState.id}`,
-      'POST',
-      {
+      // Add to sync queue
+      await syncService.addToOutbox(`/api/quiz/submit/${currentState.id}`, 'POST', {
         questionId,
         answer,
         timestamp: new Date().toISOString(),
-      }
-    );
-  }, [currentState, userId, questions, isOffline]);
+      });
+    },
+    [currentState, userId, questions, isOffline]
+  );
 
   const moveToNextQuestion = useCallback(() => {
     if (!currentState) return;
@@ -195,14 +194,10 @@ export function useQuiz(unitId: string, userId: string) {
     setCurrentState(updatedState);
 
     // Add to sync queue
-    await syncService.addToOutbox(
-      `/api/quiz/complete/${currentState.id}`,
-      'POST',
-      {
-        answers: currentState.answers,
-        completionTime: new Date().toISOString(),
-      }
-    );
+    await syncService.addToOutbox(`/api/quiz/complete/${currentState.id}`, 'POST', {
+      answers: currentState.answers,
+      completionTime: new Date().toISOString(),
+    });
   };
 
   return {
@@ -218,4 +213,4 @@ export function useQuiz(unitId: string, userId: string) {
     moveToPreviousQuestion,
     completeQuiz,
   };
-} 
+}

@@ -1,13 +1,14 @@
 const { Client } = require('pg');
 const bcrypt = require('bcryptjs');
+require('dotenv').config();
 
 async function testAuthentication() {
   const client = new Client({
-    host: 'localhost',
-    port: 5432,
-    user: 'medical',
-    password: 'AU110s/6081/2021MT',
-    database: 'medical_tracker',
+    host: process.env.POSTGRES_HOST || 'localhost',
+    port: parseInt(process.env.POSTGRES_PORT) || 5432,
+    user: process.env.POSTGRES_USER,
+    password: process.env.POSTGRES_PASSWORD,
+    database: process.env.POSTGRES_DB,
   });
 
   try {

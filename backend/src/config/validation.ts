@@ -60,7 +60,9 @@ export const validationSchema = Joi.object({
 
   // File Upload
   UPLOAD_MAX_FILE_SIZE: Joi.number().min(1024).default(10485760), // 10MB
-  UPLOAD_ALLOWED_MIME_TYPES: Joi.string().default('image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain'),
+  UPLOAD_ALLOWED_MIME_TYPES: Joi.string().default(
+    'image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain',
+  ),
   UPLOAD_DESTINATION: Joi.string().default('./uploads'),
 
   // Email
@@ -93,7 +95,9 @@ export const validationSchema = Joi.object({
   LOG_LEVEL: Joi.string()
     .valid('error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly')
     .default('info'),
-  LOG_FORMAT: Joi.string().valid('combined', 'common', 'dev', 'short', 'tiny').default('combined'),
+  LOG_FORMAT: Joi.string()
+    .valid('combined', 'common', 'dev', 'short', 'tiny')
+    .default('combined'),
   LOG_FILE: Joi.string().default('./logs/app.log'),
   LOG_MAX_SIZE: Joi.string().default('20m'),
   LOG_MAX_FILES: Joi.number().min(1).default(5),
@@ -111,7 +115,9 @@ export const validationSchema = Joi.object({
 
   // Swagger
   SWAGGER_TITLE: Joi.string().default('MedTrack Hub API'),
-  SWAGGER_DESCRIPTION: Joi.string().default('API documentation for MedTrack Hub'),
+  SWAGGER_DESCRIPTION: Joi.string().default(
+    'API documentation for MedTrack Hub',
+  ),
   SWAGGER_VERSION: Joi.string().default('1.0.0'),
   SWAGGER_PATH: Joi.string().default('docs'),
   SWAGGER_ENABLED: Joi.boolean().default(true),
@@ -127,7 +133,7 @@ export function validateConfig(config: Record<string, unknown>) {
   });
 
   if (error) {
-    const errorMessages = error.details.map((detail) => {
+    const errorMessages = error.details.map((detail: any) => {
       const key = detail.path.join('.');
       const message = detail.message;
       return `${key}: ${message}`;
@@ -135,7 +141,7 @@ export function validateConfig(config: Record<string, unknown>) {
 
     throw new Error(
       `Configuration validation failed:\n${errorMessages.join('\n')}\n\n` +
-      'Please check your environment variables and ensure all required values are set.'
+        'Please check your environment variables and ensure all required values are set.',
     );
   }
 

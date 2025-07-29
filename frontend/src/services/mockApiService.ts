@@ -155,7 +155,9 @@ const mockApiService = {
     // In a real app, you would check the password here
     // Set token expiration based on rememberMe flag
     const tokenExpiration = credentials.rememberMe ? '30d' : '1d';
-    console.log(`Setting token expiration to ${tokenExpiration} based on rememberMe: ${credentials.rememberMe}`);
+    console.log(
+      `Setting token expiration to ${tokenExpiration} based on rememberMe: ${credentials.rememberMe}`
+    );
 
     return {
       access_token: 'mock-jwt-token',

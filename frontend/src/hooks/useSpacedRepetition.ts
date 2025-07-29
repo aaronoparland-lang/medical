@@ -48,46 +48,52 @@ export function useSpacedRepetition(userId: string) {
     loadDueCards();
   }, [loadDueCards]);
 
-  const rateCard = useCallback(async (quality: number) => {
-    if (!currentCard) return;
+  const rateCard = useCallback(
+    async (quality: number) => {
+      if (!currentCard) return;
 
-    try {
-      const updatedCard = await spacedRepetition.updateCard(currentCard.id, quality);
-      if (updatedCard) {
-        // Remove the current card from due cards
-        setDueCards(prev => prev.filter(card => card.id !== currentCard.id));
-        
-        // Set the next card as current
-        if (dueCards.length > 1) {
-          setCurrentCard(dueCards[1]);
-        } else {
-          setCurrentCard(null);
+      try {
+        const updatedCard = await spacedRepetition.updateCard(currentCard.id, quality);
+        if (updatedCard) {
+          // Remove the current card from due cards
+          setDueCards(prev => prev.filter(card => card.id !== currentCard.id));
+
+          // Set the next card as current
+          if (dueCards.length > 1) {
+            setCurrentCard(dueCards[1]);
+          } else {
+            setCurrentCard(null);
+          }
+
+          // Update stats
+          const newStats = await spacedRepetition.getCardStats(userId);
+          setStats(newStats);
         }
-
-        // Update stats
-        const newStats = await spacedRepetition.getCardStats(userId);
-        setStats(newStats);
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error('Failed to update card'));
       }
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error('Failed to update card'));
-    }
-  }, [currentCard, dueCards, userId]);
+    },
+    [currentCard, dueCards, userId]
+  );
 
-  const createCard = useCallback(async (questionId: string) => {
-    try {
-      const card = await spacedRepetition.createFlashcard(userId, questionId);
-      if (card) {
-        setDueCards(prev => [...prev, card]);
-        if (!currentCard) {
-          setCurrentCard(card);
+  const createCard = useCallback(
+    async (questionId: string) => {
+      try {
+        const card = await spacedRepetition.createFlashcard(userId, questionId);
+        if (card) {
+          setDueCards(prev => [...prev, card]);
+          if (!currentCard) {
+            setCurrentCard(card);
+          }
+          const newStats = await spacedRepetition.getCardStats(userId);
+          setStats(newStats);
         }
-        const newStats = await spacedRepetition.getCardStats(userId);
-        setStats(newStats);
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error('Failed to create card'));
       }
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error('Failed to create card'));
-    }
-  }, [userId, currentCard]);
+    },
+    [userId, currentCard]
+  );
 
   const syncCards = useCallback(async () => {
     try {
@@ -113,4 +119,4 @@ export function useSpacedRepetition(userId: string) {
     syncCards,
     refreshCards: loadDueCards,
   };
-} 
+}

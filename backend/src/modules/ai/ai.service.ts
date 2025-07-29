@@ -82,7 +82,9 @@ export class AIService {
       }
 
       const userFeatures = await this.extractUserFeatures(userId);
-      const score = await this.model.predict(this.featuresToArray(userFeatures));
+      const score = await this.model.predict(
+        this.featuresToArray(userFeatures),
+      );
       const materials = await this.getRelevantMaterials(userFeatures);
 
       const recommendations = materials.map((material) => ({
@@ -118,11 +120,16 @@ export class AIService {
       throw new Error('User not found');
     }
 
-    const learningHistory = (user.learningHistory || []).map(item => ({
+    const learningHistory = (user.learningHistory || []).map((item) => ({
       ...item,
-      timestamp: item.timestamp instanceof Date ? item.timestamp.toISOString() : item.timestamp
+      timestamp:
+        item.timestamp instanceof Date
+          ? item.timestamp.toISOString()
+          : item.timestamp,
     })) as LearningHistoryItem[];
-    const preferences = user.preferences as UserPreferences || { learningStyle: 0.5 };
+    const preferences = (user.preferences as UserPreferences) || {
+      learningStyle: 0.5,
+    };
 
     return {
       completedMaterials: learningHistory.length,
@@ -153,7 +160,9 @@ export class AIService {
     ];
   }
 
-  private async getRelevantMaterials(features: UserFeatures): Promise<Material[]> {
+  private async getRelevantMaterials(
+    features: UserFeatures,
+  ): Promise<Material[]> {
     return this.materialRepository.find({
       where: {
         category: In(features.preferredCategories),
@@ -163,17 +172,25 @@ export class AIService {
     });
   }
 
-  private calculateMaterialRelevance(material: Material, features: UserFeatures): number {
+  private calculateMaterialRelevance(
+    material: Material,
+    features: UserFeatures,
+  ): number {
     return 1.0; // Placeholder
   }
 
-  private generateRecommendationReason(material: Material, features: UserFeatures): string {
+  private generateRecommendationReason(
+    material: Material,
+    features: UserFeatures,
+  ): string {
     return `Based on your learning style and performance in ${material.category}`;
   }
 
   private calculateAverageScore(history: LearningHistoryItem[]): number {
     if (!history?.length) return 0;
-    return history.reduce((sum, item) => sum + (item.score || 0), 0) / history.length;
+    return (
+      history.reduce((sum, item) => sum + (item.score || 0), 0) / history.length
+    );
   }
 
   private calculateTotalStudyTime(history: LearningHistoryItem[]): number {
@@ -190,13 +207,18 @@ export class AIService {
   private getLastActivityDate(history: LearningHistoryItem[]): Date {
     if (!history?.length) return new Date(0);
     return new Date(
-      Math.max(...history.map((item) => new Date(item.timestamp).getTime()))
+      Math.max(...history.map((item) => new Date(item.timestamp).getTime())),
     );
   }
 
-  private calculateDifficultyPreference(history: LearningHistoryItem[]): number {
+  private calculateDifficultyPreference(
+    history: LearningHistoryItem[],
+  ): number {
     if (!history?.length) return 0.5;
-    return history.reduce((sum, item) => sum + (item.difficulty || 0.5), 0) / history.length;
+    return (
+      history.reduce((sum, item) => sum + (item.difficulty || 0.5), 0) /
+      history.length
+    );
   }
 
   private determineLearningStyle(preferences: UserPreferences): number {
@@ -205,20 +227,27 @@ export class AIService {
 
   private calculateEngagementLevel(history: LearningHistoryItem[]): number {
     if (!history?.length) return 0;
-    return history.reduce((sum, item) => sum + (item.engagement || 0), 0) / history.length;
+    return (
+      history.reduce((sum, item) => sum + (item.engagement || 0), 0) /
+      history.length
+    );
   }
 
   private calculateQuizPerformance(history: LearningHistoryItem[]): number {
     if (!history?.length) return 0;
     const quizHistory = history.filter((item) => item.type === 'quiz');
     return quizHistory.length
-      ? quizHistory.reduce((sum, item) => sum + (item.score || 0), 0) / quizHistory.length
+      ? quizHistory.reduce((sum, item) => sum + (item.score || 0), 0) /
+          quizHistory.length
       : 0;
   }
 
   private calculateMaterialInteraction(history: LearningHistoryItem[]): number {
     if (!history?.length) return 0;
-    return history.reduce((sum, item) => sum + (item.interactionScore || 0), 0) / history.length;
+    return (
+      history.reduce((sum, item) => sum + (item.interactionScore || 0), 0) /
+      history.length
+    );
   }
 
   private calculateCategoryScore(categories: string[]): number {
@@ -226,11 +255,15 @@ export class AIService {
   }
 
   private calculateActivityScore(lastActivity: Date): number {
-    const daysSinceLastActivity = (Date.now() - lastActivity.getTime()) / (1000 * 60 * 60 * 24);
+    const daysSinceLastActivity =
+      (Date.now() - lastActivity.getTime()) / (1000 * 60 * 60 * 24);
     return Math.max(0, 1 - daysSinceLastActivity / 30);
   }
 
-  async trainModel(trainingData: { inputs: number[][]; labels: number[] }): Promise<void> {
+  async trainModel(trainingData: {
+    inputs: number[][];
+    labels: number[];
+  }): Promise<void> {
     try {
       await this.model.train(trainingData.inputs, trainingData.labels);
       await this.saveModel();

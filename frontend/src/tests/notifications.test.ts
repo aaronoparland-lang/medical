@@ -1,6 +1,6 @@
 /**
  * Notifications Module Tests
- * 
+ *
  * This file contains tests for the notifications module.
  */
 
@@ -46,7 +46,7 @@ const notificationsService = {
       ];
     }
   },
-  
+
   async createNotification(notification: any) {
     try {
       const response = await api.post('/notifications', notification);
@@ -62,7 +62,7 @@ const notificationsService = {
       };
     }
   },
-  
+
   async markAsRead(notificationId: string) {
     try {
       const response = await api.put(`/notifications/${notificationId}/read`);
@@ -76,7 +76,7 @@ const notificationsService = {
         read: true,
       };
     }
-  }
+  },
 };
 
 describe('Notifications Module', () => {
@@ -96,12 +96,12 @@ describe('Notifications Module', () => {
           type: 'info',
         },
       ];
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockNotifications });
-      
+
       const notifications = await notificationsService.getNotifications();
-      
+
       expect(api.get).toHaveBeenCalledWith('/notifications');
       expect(notifications).toEqual(mockNotifications);
     });
@@ -109,9 +109,9 @@ describe('Notifications Module', () => {
     it('should return mock notifications when API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const notifications = await notificationsService.getNotifications();
-      
+
       expect(api.get).toHaveBeenCalledWith('/notifications');
       expect(notifications).toBeDefined();
       expect(Array.isArray(notifications)).toBe(true);
@@ -132,19 +132,19 @@ describe('Notifications Module', () => {
         message: 'This is a new notification',
         type: 'info',
       };
-      
+
       const mockResponse = {
         id: '3',
         ...notification,
         date: '2025-04-28T12:00:00Z',
         read: false,
       };
-      
+
       // Mock successful API response
       (api.post as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await notificationsService.createNotification(notification);
-      
+
       expect(api.post).toHaveBeenCalledWith('/notifications', notification);
       expect(result).toEqual(mockResponse);
     });
@@ -155,12 +155,12 @@ describe('Notifications Module', () => {
         message: 'This is a new notification',
         type: 'info',
       };
-      
+
       // Mock API failure
       (api.post as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const result = await notificationsService.createNotification(notification);
-      
+
       expect(api.post).toHaveBeenCalledWith('/notifications', notification);
       expect(result).toBeDefined();
       expect(result.id).toBeDefined();
@@ -179,12 +179,12 @@ describe('Notifications Module', () => {
         id: '1',
         read: true,
       };
-      
+
       // Mock successful API response
       (api.put as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await notificationsService.markAsRead('1');
-      
+
       expect(api.put).toHaveBeenCalledWith('/notifications/1/read');
       expect(result).toEqual(mockResponse);
     });
@@ -192,9 +192,9 @@ describe('Notifications Module', () => {
     it('should return mock success response when API fails', async () => {
       // Mock API failure
       (api.put as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       const result = await notificationsService.markAsRead('1');
-      
+
       expect(api.put).toHaveBeenCalledWith('/notifications/1/read');
       expect(result).toBeDefined();
       expect(result.success).toBe(true);

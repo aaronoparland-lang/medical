@@ -7,15 +7,7 @@ import { apiService } from '@/services/api';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { SEO } from '@/components/SEO';
-import {
-  Award,
-  Clock,
-  CheckCircle,
-  XCircle,
-  BarChart2,
-  TrendingUp,
-  Brain
-} from 'lucide-react';
+import { Award, Clock, CheckCircle, XCircle, BarChart2, TrendingUp, Brain } from 'lucide-react';
 
 interface QuizResult {
   id: string;
@@ -89,9 +81,7 @@ export default function QuizResultsPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
           <div className="text-center">
-            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-              Error Loading Results
-            </h2>
+            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Error Loading Results</h2>
             <p className="mt-2 text-sm text-gray-600">{error}</p>
             <div className="mt-5">
               <button
@@ -109,15 +99,10 @@ export default function QuizResultsPage() {
 
   return (
     <ErrorBoundary>
-      <SEO
-        title="Quiz Results"
-        description="View your quiz results and performance analytics"
-      />
+      <SEO title="Quiz Results" description="View your quiz results and performance analytics" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Quiz Results
-          </h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Quiz Results</h1>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             Review your quiz performance and track your progress
           </p>
@@ -132,7 +117,7 @@ export default function QuizResultsPage() {
                   Recent Results
                 </h2>
                 <div className="space-y-4">
-                  {results.map((result) => (
+                  {results.map(result => (
                     <div
                       key={result.id}
                       className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
@@ -148,11 +133,7 @@ export default function QuizResultsPage() {
                           </p>
                         </div>
                         <div className="text-right">
-                          <span
-                            className={`text-2xl font-bold ${getScoreColor(
-                              result.score
-                            )}`}
-                          >
+                          <span className={`text-2xl font-bold ${getScoreColor(result.score)}`}>
                             {result.score}%
                           </span>
                           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -189,22 +170,14 @@ export default function QuizResultsPage() {
                 </h2>
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                      Quiz
-                    </h3>
+                    <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Quiz</h3>
                     <p className="mt-1 text-lg text-gray-900 dark:text-white">
                       {selectedResult.quizTitle}
                     </p>
                   </div>
                   <div>
-                    <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                      Score
-                    </h3>
-                    <p
-                      className={`mt-1 text-3xl font-bold ${getScoreColor(
-                        selectedResult.score
-                      )}`}
-                    >
+                    <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Score</h3>
+                    <p className={`mt-1 text-3xl font-bold ${getScoreColor(selectedResult.score)}`}>
                       {selectedResult.score}%
                     </p>
                   </div>
@@ -213,7 +186,7 @@ export default function QuizResultsPage() {
                       Questions
                     </h3>
                     <div className="mt-2 space-y-2">
-                      {selectedResult.questions.map((question) => (
+                      {selectedResult.questions.map(question => (
                         <div
                           key={question.id}
                           className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg"
@@ -260,4 +233,4 @@ export default function QuizResultsPage() {
       </div>
     </ErrorBoundary>
   );
-} 
+}

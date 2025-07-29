@@ -35,7 +35,7 @@ export default function CourseModulesPage() {
         setError(null);
         const [courseResponse, modulesResponse] = await Promise.all([
           apiService.get(`/courses/${courseId}`),
-          apiService.get(`/courses/${courseId}/modules`)
+          apiService.get(`/courses/${courseId}/modules`),
         ]);
         setCourseTitle(courseResponse.data.title);
         setModules(modulesResponse.data);
@@ -58,9 +58,7 @@ export default function CourseModulesPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
           <div className="text-center">
-            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-              Error Loading Modules
-            </h2>
+            <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Error Loading Modules</h2>
             <p className="mt-2 text-sm text-gray-600">{error}</p>
             <div className="mt-5">
               <button
@@ -78,10 +76,7 @@ export default function CourseModulesPage() {
 
   return (
     <ErrorBoundary>
-      <SEO
-        title={`${courseTitle} - Modules`}
-        description={`Course modules for ${courseTitle}`}
-      />
+      <SEO title={`${courseTitle} - Modules`} description={`Course modules for ${courseTitle}`} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -93,7 +88,7 @@ export default function CourseModulesPage() {
         </div>
 
         <div className="space-y-4">
-          {modules.map((module) => (
+          {modules.map(module => (
             <div
               key={module.id}
               className={`bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden ${
@@ -127,12 +122,8 @@ export default function CourseModulesPage() {
                 {!module.isLocked && (
                   <div className="mt-4">
                     <div className="flex items-center justify-between text-sm mb-1">
-                      <span className="text-gray-500 dark:text-gray-400">
-                        Progress
-                      </span>
-                      <span className="text-gray-900 dark:text-white">
-                        {module.progress}%
-                      </span>
+                      <span className="text-gray-500 dark:text-gray-400">Progress</span>
+                      <span className="text-gray-900 dark:text-white">{module.progress}%</span>
                     </div>
                     <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
                       <div
@@ -155,10 +146,10 @@ export default function CourseModulesPage() {
                     {module.isCompleted
                       ? 'Review Module'
                       : module.isLocked
-                      ? 'Module Locked'
-                      : module.progress > 0
-                      ? 'Continue Module'
-                      : 'Start Module'}
+                        ? 'Module Locked'
+                        : module.progress > 0
+                          ? 'Continue Module'
+                          : 'Start Module'}
                   </button>
                 </div>
               </div>
@@ -168,4 +159,4 @@ export default function CourseModulesPage() {
       </div>
     </ErrorBoundary>
   );
-} 
+}

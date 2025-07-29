@@ -13,7 +13,11 @@ export class TokenBlacklistService {
   ) {}
 
   async addToBlacklist(token: string, expires: number): Promise<void> {
-    await this.cacheService.set(`${this.blacklistPrefix}${token}`, true, expires);
+    await this.cacheService.set(
+      `${this.blacklistPrefix}${token}`,
+      true,
+      expires,
+    );
   }
 
   async blacklistToken(token: string): Promise<void> {
@@ -30,23 +34,21 @@ export class TokenBlacklistService {
       const ttl = exp ? exp - now : this.defaultTTL;
 
       // Add to blacklist with expiration
-      await this.cacheService.set(
-        `${this.blacklistPrefix}${token}`,
-        true,
-        ttl
-      );
+      await this.cacheService.set(`${this.blacklistPrefix}${token}`, true, ttl);
     } catch (error) {
       // If token is invalid, blacklist it for default period
       await this.cacheService.set(
         `${this.blacklistPrefix}${token}`,
         true,
-        this.defaultTTL
+        this.defaultTTL,
       );
     }
   }
 
   async isBlacklisted(token: string): Promise<boolean> {
-    return await this.cacheService.get(`${this.blacklistPrefix}${token}`) === true;
+    return (
+      (await this.cacheService.get(`${this.blacklistPrefix}${token}`)) === true
+    );
   }
 
   async clearExpiredTokens(): Promise<void> {

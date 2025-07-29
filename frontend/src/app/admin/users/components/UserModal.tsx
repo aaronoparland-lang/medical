@@ -21,7 +21,7 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
     role: user?.role || '',
     status: user?.status || 'active',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -77,10 +77,7 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
               <h3 className="text-lg font-medium text-gray-900">
                 {user ? 'Edit User' : 'Add New User'}
               </h3>
-              <button
-                onClick={onClose}
-                className="text-gray-400 hover:text-gray-500"
-              >
+              <button onClick={onClose} className="text-gray-400 hover:text-gray-500">
                 <X className="h-6 w-6" />
               </button>
             </div>
@@ -88,9 +85,7 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Name
-                </label>
+                <label className="block text-sm font-medium text-gray-700">Name</label>
                 <div className="mt-1 relative rounded-md shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <User className="h-5 w-5 text-gray-400" />
@@ -98,23 +93,19 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={e => setFormData({ ...formData, name: e.target.value })}
                     className={`block w-full pl-10 pr-3 py-2 border ${
                       errors.name ? 'border-red-300' : 'border-gray-300'
                     } rounded-md focus:ring-blue-500 focus:border-blue-500`}
                     placeholder="Enter name"
                   />
                 </div>
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-600">{errors.name}</p>
-                )}
+                {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
               </div>
 
               {/* Email Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Email
-                </label>
+                <label className="block text-sm font-medium text-gray-700">Email</label>
                 <div className="mt-1 relative rounded-md shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Mail className="h-5 w-5 text-gray-400" />
@@ -122,30 +113,26 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
                   <input
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={e => setFormData({ ...formData, email: e.target.value })}
                     className={`block w-full pl-10 pr-3 py-2 border ${
                       errors.email ? 'border-red-300' : 'border-gray-300'
                     } rounded-md focus:ring-blue-500 focus:border-blue-500`}
                     placeholder="Enter email"
                   />
                 </div>
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-                )}
+                {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
               </div>
 
               {/* Role Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Role
-                </label>
+                <label className="block text-sm font-medium text-gray-700">Role</label>
                 <div className="mt-1 relative rounded-md shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Shield className="h-5 w-5 text-gray-400" />
                   </div>
                   <select
                     value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    onChange={e => setFormData({ ...formData, role: e.target.value })}
                     className={`block w-full pl-10 pr-3 py-2 border ${
                       errors.role ? 'border-red-300' : 'border-gray-300'
                     } rounded-md focus:ring-blue-500 focus:border-blue-500`}
@@ -157,20 +144,16 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
                     <option value="admin">Admin</option>
                   </select>
                 </div>
-                {errors.role && (
-                  <p className="mt-1 text-sm text-red-600">{errors.role}</p>
-                )}
+                {errors.role && <p className="mt-1 text-sm text-red-600">{errors.role}</p>}
               </div>
 
               {/* Status Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Status
-                </label>
+                <label className="block text-sm font-medium text-gray-700">Status</label>
                 <div className="mt-1">
                   <select
                     value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                    onChange={e => setFormData({ ...formData, status: e.target.value })}
                     className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
                   >
                     <option value="active">Active</option>
@@ -184,9 +167,7 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
               {!user && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Password
-                    </label>
+                    <label className="block text-sm font-medium text-gray-700">Password</label>
                     <div className="mt-1 relative rounded-md shadow-sm">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <Lock className="h-5 w-5 text-gray-400" />
@@ -194,7 +175,7 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
                       <input
                         type="password"
                         value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        onChange={e => setFormData({ ...formData, password: e.target.value })}
                         className={`block w-full pl-10 pr-3 py-2 border ${
                           errors.password ? 'border-red-300' : 'border-gray-300'
                         } rounded-md focus:ring-blue-500 focus:border-blue-500`}
@@ -217,7 +198,9 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
                       <input
                         type="password"
                         value={formData.confirmPassword}
-                        onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                        onChange={e =>
+                          setFormData({ ...formData, confirmPassword: e.target.value })
+                        }
                         className={`block w-full pl-10 pr-3 py-2 border ${
                           errors.confirmPassword ? 'border-red-300' : 'border-gray-300'
                         } rounded-md focus:ring-blue-500 focus:border-blue-500`}
@@ -255,4 +238,4 @@ const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose, user, onSave }) 
   );
 };
 
-export default UserModal; 
+export default UserModal;

@@ -21,10 +21,8 @@ export const RateLimitInfo: React.FC<RateLimitInfoProps> = ({ endpoint, classNam
           Rate limit exceeded. Please try again in {remainingTime} seconds.
         </div>
       ) : (
-        <div className="text-green-500">
-          {remainingRequests} requests remaining
-        </div>
+        <div className="text-green-500">{remainingRequests} requests remaining</div>
       )}
     </div>
   );
-}; 
+};

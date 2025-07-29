@@ -22,7 +22,7 @@ const MobileNav: React.FC = () => {
         className={`fixed inset-0 z-40 bg-white transition-transform duration-300 ease-in-out ${open ? 'translate-x-0' : '-translate-x-full'} lg:hidden`}
       >
         <div className="flex items-center justify-between p-4 border-b">
-          <span className="text-xl font-bold text-blue-600">MedTrack</span>
+          <span className="text-xl font-bold text-blue-600">MedTrack Hub</span>
           <button
             className="p-2 rounded hover:bg-gray-100"
             onClick={() => setOpen(false)}
@@ -32,7 +32,7 @@ const MobileNav: React.FC = () => {
           </button>
         </div>
         <nav className="flex flex-col p-4 space-y-2">
-          {navigationConfig.map((item) => (
+          {navigationConfig.map(item => (
             <Link
               key={item.href}
               href={item.href}
@@ -49,4 +49,4 @@ const MobileNav: React.FC = () => {
   );
 };
 
-export default MobileNav; 
+export default MobileNav;

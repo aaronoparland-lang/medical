@@ -12,9 +12,16 @@ import * as bcrypt from 'bcryptjs';
 import * as speakeasy from 'speakeasy';
 import * as qrcode from 'qrcode';
 import * as crypto from 'crypto';
-import { UserSecuritySettings, UserSession, SecurityEvent } from '../../entities/security.entity';
+import {
+  UserSecuritySettings,
+  UserSession,
+  SecurityEvent,
+} from '../../entities/security.entity';
 import { User } from '../../entities/user.entity';
-import { SecuritySettingsDto, ChangePasswordDto } from '../../dto/auth/security.dto';
+import {
+  SecuritySettingsDto,
+  ChangePasswordDto,
+} from '../../dto/auth/security.dto';
 import { TokenBlacklistService } from './token-blacklist.service';
 
 interface SecurityEventData {
@@ -50,7 +57,9 @@ export class SecurityService {
     return codes;
   }
 
-  async setupTwoFactor(userId: string): Promise<{ secret: string; qrCode: string }> {
+  async setupTwoFactor(
+    userId: string,
+  ): Promise<{ secret: string; qrCode: string }> {
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) {
       throw new UnauthorizedException('User not found');
@@ -113,7 +122,10 @@ export class SecurityService {
       throw new UnauthorizedException('User not found');
     }
 
-    const isValid = await bcrypt.compare(dto.currentPassword, user.password_hash);
+    const isValid = await bcrypt.compare(
+      dto.currentPassword,
+      user.password_hash,
+    );
     if (!isValid) {
       throw new UnauthorizedException('Current password is incorrect');
     }
@@ -132,7 +144,10 @@ export class SecurityService {
     });
   }
 
-  async updateSecuritySettings(userId: string, settingsDto: SecuritySettingsDto): Promise<void> {
+  async updateSecuritySettings(
+    userId: string,
+    settingsDto: SecuritySettingsDto,
+  ): Promise<void> {
     let settings = await this.securitySettingsRepo.findOne({
       where: { userId },
     });
@@ -183,7 +198,10 @@ export class SecurityService {
 
     // Add the session's token to the blacklist if it exists
     if (session.token) {
-      await this.tokenBlacklistService.addToBlacklist(session.token, 7 * 24 * 60 * 60); // 7 days
+      await this.tokenBlacklistService.addToBlacklist(
+        session.token,
+        7 * 24 * 60 * 60,
+      ); // 7 days
     }
 
     // Log the event
@@ -194,7 +212,11 @@ export class SecurityService {
     });
   }
 
-  async logSecurityEvent(userId: string, eventType: string, eventData: SecurityEventData): Promise<void> {
+  async logSecurityEvent(
+    userId: string,
+    eventType: string,
+    eventData: SecurityEventData,
+  ): Promise<void> {
     const event = this.securityEventRepo.create({
       userId,
       eventType,
@@ -207,7 +229,10 @@ export class SecurityService {
     await this.securityEventRepo.save(event);
   }
 
-  async getSecurityEvents(userId: string, limit = 50): Promise<SecurityEvent[]> {
+  async getSecurityEvents(
+    userId: string,
+    limit = 50,
+  ): Promise<SecurityEvent[]> {
     return this.securityEventRepo.find({
       where: { userId },
       order: { timestamp: 'DESC' },
@@ -257,7 +282,10 @@ export class SecurityService {
       throw new UnauthorizedException('Invalid verification token');
     }
 
-    if (!settings.emailVerificationExpires || settings.emailVerificationExpires < new Date()) {
+    if (
+      !settings.emailVerificationExpires ||
+      settings.emailVerificationExpires < new Date()
+    ) {
       throw new UnauthorizedException('Verification token has expired');
     }
 
@@ -321,9 +349,14 @@ export class SecurityService {
     console.log(`Initiating account recovery for ${email}`);
   }
 
-  async verifyRecoveryRequest(token: string, answers: { [key: string]: string }): Promise<boolean> {
+  async verifyRecoveryRequest(
+    token: string,
+    answers: { [key: string]: string },
+  ): Promise<boolean> {
     // TODO: Implement recovery request verification
-    console.log(`Verifying recovery request with token ${token} and answers ${JSON.stringify(answers)}`);
+    console.log(
+      `Verifying recovery request with token ${token} and answers ${JSON.stringify(answers)}`,
+    );
     return true; // or false based on logic
   }
 }

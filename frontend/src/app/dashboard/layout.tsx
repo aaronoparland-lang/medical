@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
-import { 
+import {
   LayoutDashboard,
   BookOpen,
   BarChart3,
@@ -22,7 +22,7 @@ import {
   Bell,
   Search,
   Sun,
-  Moon
+  Moon,
 } from 'lucide-react';
 
 interface DashboardLayoutProps {
@@ -108,41 +108,56 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       title: 'New Course Available',
       message: 'Introduction to Cardiology is now available',
       time: '2 hours ago',
-      unread: true
+      unread: true,
     },
     {
       id: '2',
       title: 'Assignment Due',
       message: 'Complete the Anatomy quiz by tomorrow',
       time: '5 hours ago',
-      unread: true
+      unread: true,
     },
     {
       id: '3',
       title: 'Achievement Unlocked',
       message: 'You completed 5 courses this week!',
       time: '1 day ago',
-      unread: false
-    }
+      unread: false,
+    },
   ];
 
   return (
     <ErrorBoundary>
       <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Mobile overlay */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black bg-opacity-50 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* Sidebar */}
         <nav
-          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-800 shadow-lg transform transition-transform duration-200 ease-in-out ${
-            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          } lg:translate-x-0 lg:static lg:inset-0`}
+          className={`
+            fixed inset-y-0 left-0 z-50 flex flex-col border-r
+            transform transition-all duration-300 ease-in-out
+            ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+            lg:translate-x-0 lg:static lg:inset-0
+            ${sidebarCollapsed ? 'lg:w-16' : 'lg:w-64'}
+            w-64 bg-white dark:bg-gray-800 shadow-lg
+          `}
         >
           {/* Sidebar Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-3">
               <LayoutDashboard className="h-8 w-8 text-blue-600" />
-              <div>
-                <h1 className="text-xl font-bold">Dashboard</h1>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Medical Education</p>
-              </div>
+              {(!sidebarCollapsed || sidebarOpen) && (
+                <div>
+                  <h1 className="text-xl font-bold">Dashboard</h1>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Medical Education</p>
+                </div>
+              )}
             </div>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -161,10 +176,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                 <a
                   key={item.id}
                   href={item.href}
-                  className="flex items-center space-x-3 px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className={`flex items-center px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+                    sidebarCollapsed ? 'justify-center' : 'space-x-3'
+                  }`}
+                  title={sidebarCollapsed ? item.label : undefined}
                 >
                   <item.icon className="h-5 w-5" />
-                  <span>{item.label}</span>
+                  {(!sidebarCollapsed || sidebarOpen) && <span>{item.label}</span>}
                 </a>
               ))}
             </div>
@@ -172,14 +190,18 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
 
           {/* User Profile */}
           <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
+            <div className={`flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-700 ${
+              sidebarCollapsed ? 'justify-center' : 'space-x-3'
+            }`}>
               <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
                 <User className="h-5 w-5 text-white" />
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate">{user.name}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user.role}</p>
-              </div>
+              {(!sidebarCollapsed || sidebarOpen) && (
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">{user.name}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user.role}</p>
+                </div>
+              )}
             </div>
           </div>
         </nav>
@@ -189,24 +211,44 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           {/* Header */}
           <header className="bg-white dark:bg-gray-800 shadow-sm">
             <div className="flex items-center justify-between p-4">
-              <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
-                aria-label="Toggle sidebar"
-                title="Toggle sidebar"
-                aria-expanded={sidebarOpen ? "true" : "false"}
-              >
-                <Menu className="h-6 w-6" />
-              </button>
+              <div className="flex items-center space-x-2">
+                {/* Mobile toggle button */}
+                <button
+                  onClick={() => setSidebarOpen(!sidebarOpen)}
+                  className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                  aria-label="Toggle sidebar"
+                  title="Toggle sidebar"
+                  aria-expanded={sidebarOpen ? 'true' : 'false'}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+
+                {/* Desktop collapse button */}
+                <button
+                  onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                  className="hidden lg:flex p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                  aria-label="Collapse sidebar"
+                  title="Collapse sidebar"
+                  aria-expanded={!sidebarCollapsed ? 'true' : 'false'}
+                >
+                  {sidebarCollapsed ? (
+                    <ChevronDown className="h-5 w-5 rotate-90" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 -rotate-90" />
+                  )}
+                </button>
+              </div>
 
               {/* Search */}
               <div className="relative hidden sm:block">
-                <Search className={`absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`} />
+                <Search
+                  className={`absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}
+                />
                 <input
                   type="text"
                   placeholder="Search courses, topics..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={e => setSearchQuery(e.target.value)}
                   className={`pl-10 pr-4 py-2 w-64 rounded-lg border ${
                     theme === 'dark'
                       ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
@@ -238,7 +280,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                     className="notifications-button relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     aria-label="Toggle notifications"
                     title="Toggle notifications"
-                    aria-expanded={notificationsOpen ? "true" : "false"}
+                    aria-expanded={notificationsOpen ? 'true' : 'false'}
                   >
                     <Bell className="h-5 w-5" />
                     <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full" />
@@ -251,12 +293,19 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                       </div>
                       <div className="max-h-80 overflow-y-auto">
                         {notifications.map(notification => (
-                          <div key={notification.id} className="p-4 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
+                          <div
+                            key={notification.id}
+                            className="p-4 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+                          >
                             <div className="flex items-start space-x-3">
-                              <div className={`w-2 h-2 rounded-full mt-2 ${notification.unread ? 'bg-blue-500' : 'bg-gray-300'}`} />
+                              <div
+                                className={`w-2 h-2 rounded-full mt-2 ${notification.unread ? 'bg-blue-500' : 'bg-gray-300'}`}
+                              />
                               <div className="flex-1">
                                 <p className="text-sm font-medium">{notification.title}</p>
-                                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{notification.message}</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                                  {notification.message}
+                                </p>
                                 <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
                               </div>
                             </div>
@@ -274,7 +323,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                     className="user-menu-button flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
                     aria-label="User menu"
                     title="User menu"
-                    aria-expanded={userMenuOpen ? "true" : "false"}
+                    aria-expanded={userMenuOpen ? 'true' : 'false'}
                   >
                     <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
                       <User className="h-4 w-4 text-white" />
@@ -310,9 +359,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           {/* Main Content */}
           <main className="flex-1 overflow-auto">
             <div className="p-4 sm:p-6 lg:p-8">
-              <Suspense fallback={<LoadingSpinner />}>
-                {children}
-              </Suspense>
+              <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
             </div>
           </main>
         </div>

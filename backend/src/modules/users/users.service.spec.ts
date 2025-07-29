@@ -26,7 +26,7 @@ describe('UsersService', () => {
       findByEmail,
       create,
       update,
-      delete: deleteUser
+      delete: deleteUser,
     };
 
     // Create mock cache service
@@ -36,8 +36,8 @@ describe('UsersService', () => {
     const clearCacheFn = jest.fn();
     const mgetCacheFn = jest.fn();
     const resetCacheFn = jest.fn();
-    const generateKeyFn = jest.fn((prefix, params) =>
-      `${prefix}:${Object.values(params).join(':')}`
+    const generateKeyFn = jest.fn(
+      (prefix, params) => `${prefix}:${Object.values(params).join(':')}`,
     );
 
     mockCacheService = {
@@ -47,7 +47,7 @@ describe('UsersService', () => {
       clear: clearCacheFn,
       mget: mgetCacheFn,
       reset: resetCacheFn,
-      generateKey: generateKeyFn
+      generateKey: generateKeyFn,
     };
 
     const module: TestingModule = await Test.createTestingModule({

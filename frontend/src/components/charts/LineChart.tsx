@@ -12,15 +12,7 @@ import {
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 interface LineChartProps {
   data: {
@@ -61,4 +53,4 @@ export const LineChart: React.FC<LineChartProps> = ({ data, title, height = 400 
       <Line options={options} data={data} />
     </div>
   );
-}; 
+};

@@ -1,15 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  BookOpen, 
-  Clock, 
-  TrendingUp, 
-  Calendar, 
-  Bell, 
-  Search, 
-  Plus, 
-  Settings, 
+import {
+  BookOpen,
+  Clock,
+  TrendingUp,
+  Calendar,
+  Bell,
+  Search,
+  Plus,
+  Settings,
   ChevronRight,
   Target,
   Award,
@@ -17,9 +17,27 @@ import {
   BarChart3,
   CheckCircle,
   XCircle,
-  GripVertical
+  GripVertical,
+  Zap,
+  Timer,
 } from 'lucide-react';
-import { LineChart, Line, AreaChart, Area, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  BarChart,
+  Bar,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+import { AnalyticsDashboard } from '../AnalyticsDashboard';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 // Define interfaces for type safety
 interface Widget {
@@ -61,10 +79,11 @@ export const MedicalEducationDashboard = () => {
     { id: 'progress', x: 0, y: 0, w: 2, h: 1, component: 'ProgressChart' },
     { id: 'schedule', x: 2, y: 0, w: 1, h: 1, component: 'StudySchedule' },
     { id: 'completion', x: 0, y: 1, w: 1, h: 1, component: 'CourseCompletion' },
-    { id: 'deadlines', x: 1, y: 1, w: 2, h: 1, component: 'UpcomingDeadlines' }
+    { id: 'deadlines', x: 1, y: 1, w: 2, h: 1, component: 'UpcomingDeadlines' },
   ]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   // Mock data
   const [dashboardData, setDashboardData] = useState<DashboardData>({
@@ -72,7 +91,7 @@ export const MedicalEducationDashboard = () => {
       totalCourses: 12,
       completedCourses: 8,
       hoursStudied: 145,
-      avgScore: 87
+      avgScore: 87,
     },
     progressData: [
       { month: 'Jan', hours: 20, score: 85 },
@@ -80,24 +99,29 @@ export const MedicalEducationDashboard = () => {
       { month: 'Mar', hours: 30, score: 87 },
       { month: 'Apr', hours: 35, score: 90 },
       { month: 'May', hours: 28, score: 89 },
-      { month: 'Jun', hours: 32, score: 92 }
+      { month: 'Jun', hours: 32, score: 92 },
     ],
     courseData: [
       { name: 'Anatomy', completed: 95, total: 100 },
       { name: 'Physiology', completed: 78, total: 100 },
       { name: 'Pathology', completed: 85, total: 100 },
-      { name: 'Pharmacology', completed: 62, total: 100 }
+      { name: 'Pharmacology', completed: 62, total: 100 },
     ],
     upcomingDeadlines: [
       { id: 1, title: 'Cardiology Quiz', date: '2025-06-10', priority: 'high' },
       { id: 2, title: 'Anatomy Assignment', date: '2025-06-12', priority: 'medium' },
-      { id: 3, title: 'Clinical Case Study', date: '2025-06-15', priority: 'low' }
+      { id: 3, title: 'Clinical Case Study', date: '2025-06-15', priority: 'low' },
     ],
     recentActivity: [
-      { id: 1, type: 'completion', title: 'Completed Respiratory System Module', time: '2 hours ago' },
+      {
+        id: 1,
+        type: 'completion',
+        title: 'Completed Respiratory System Module',
+        time: '2 hours ago',
+      },
       { id: 2, type: 'quiz', title: 'Scored 94% on Cardiovascular Quiz', time: '1 day ago' },
-      { id: 3, type: 'study', title: 'Studied for 3 hours', time: '2 days ago' }
-    ]
+      { id: 3, type: 'study', title: 'Studied for 3 hours', time: '2 days ago' },
+    ],
   });
 
   // Simulate API fetch
@@ -123,8 +147,8 @@ export const MedicalEducationDashboard = () => {
         ...prev,
         stats: {
           ...prev.stats,
-          hoursStudied: prev.stats.hoursStudied + Math.floor(Math.random() * 2)
-        }
+          hoursStudied: prev.stats.hoursStudied + Math.floor(Math.random() * 2),
+        },
       }));
     }, 30000);
 
@@ -148,9 +172,12 @@ export const MedicalEducationDashboard = () => {
         const newWidgets = [...prev];
         const draggedIndex = newWidgets.findIndex(w => w.id === draggedWidget);
         const targetIndex = newWidgets.findIndex(w => w.id === targetId);
-        
+
         if (draggedIndex !== -1 && targetIndex !== -1) {
-          [newWidgets[draggedIndex], newWidgets[targetIndex]] = [newWidgets[targetIndex], newWidgets[draggedIndex]];
+          [newWidgets[draggedIndex], newWidgets[targetIndex]] = [
+            newWidgets[targetIndex],
+            newWidgets[draggedIndex],
+          ];
         }
         return newWidgets;
       });
@@ -166,7 +193,8 @@ export const MedicalEducationDashboard = () => {
           <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
           {change && (
             <p className={`text-sm mt-1 ${change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-              {change >= 0 ? '+' : ''}{change}% from last month
+              {change >= 0 ? '+' : ''}
+              {change}% from last month
             </p>
           )}
         </div>
@@ -182,8 +210,8 @@ export const MedicalEducationDashboard = () => {
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-900">Study Progress</h3>
         <div className="flex space-x-2">
-          <button 
-            className="p-2 hover:bg-gray-100 rounded-lg" 
+          <button
+            className="p-2 hover:bg-gray-100 rounded-lg"
             aria-label="Configure study progress chart"
           >
             <Settings className="w-4 h-4 text-gray-500" />
@@ -196,8 +224,22 @@ export const MedicalEducationDashboard = () => {
           <XAxis dataKey="month" />
           <YAxis />
           <Tooltip />
-          <Area type="monotone" dataKey="hours" stackId="1" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.6} />
-          <Area type="monotone" dataKey="score" stackId="2" stroke="#10B981" fill="#10B981" fillOpacity={0.6} />
+          <Area
+            type="monotone"
+            dataKey="hours"
+            stackId="1"
+            stroke="#3B82F6"
+            fill="#3B82F6"
+            fillOpacity={0.6}
+          />
+          <Area
+            type="monotone"
+            dataKey="score"
+            stackId="2"
+            stroke="#10B981"
+            fill="#10B981"
+            fillOpacity={0.6}
+          />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -207,14 +249,14 @@ export const MedicalEducationDashboard = () => {
     <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Course Progress</h3>
       <div className="space-y-4">
-        {dashboardData.courseData.map((course) => (
+        {dashboardData.courseData.map(course => (
           <div key={course.name}>
             <div className="flex justify-between text-sm mb-1">
               <span className="font-medium text-gray-700">{course.name}</span>
               <span className="text-gray-500">{course.completed}%</span>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
+              <div
                 className="progress-bar"
                 style={{ '--progress-width': `${course.completed}%` } as React.CSSProperties}
               ></div>
@@ -229,17 +271,24 @@ export const MedicalEducationDashboard = () => {
     <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Upcoming Deadlines</h3>
       <div className="space-y-3">
-        {dashboardData.upcomingDeadlines.map((deadline) => (
-          <div key={deadline.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+        {dashboardData.upcomingDeadlines.map(deadline => (
+          <div
+            key={deadline.id}
+            className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+          >
             <div>
               <p className="font-medium text-gray-900">{deadline.title}</p>
               <p className="text-sm text-gray-500">{deadline.date}</p>
             </div>
-            <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-              deadline.priority === 'high' ? 'bg-red-100 text-red-800' :
-              deadline.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-              'bg-green-100 text-green-800'
-            }`}>
+            <div
+              className={`px-2 py-1 rounded-full text-xs font-medium ${
+                deadline.priority === 'high'
+                  ? 'bg-red-100 text-red-800'
+                  : deadline.priority === 'medium'
+                    ? 'bg-yellow-100 text-yellow-800'
+                    : 'bg-green-100 text-green-800'
+              }`}
+            >
               {deadline.priority}
             </div>
           </div>
@@ -282,9 +331,9 @@ export const MedicalEducationDashboard = () => {
       ProgressChart,
       CourseCompletion,
       UpcomingDeadlines,
-      StudySchedule
+      StudySchedule,
     };
-    
+
     const Component = components[widget.component];
     return Component ? <Component /> : null;
   };
@@ -307,8 +356,8 @@ export const MedicalEducationDashboard = () => {
         <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-red-200">
           <XCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
           <p className="text-red-600 font-medium">{error}</p>
-          <button 
-            onClick={() => window.location.reload()} 
+          <button
+            onClick={() => window.location.reload()}
             className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
           >
             Retry
@@ -333,16 +382,18 @@ export const MedicalEducationDashboard = () => {
                 type="text"
                 placeholder="Search courses, assignments..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
             <div className="relative">
-              <label htmlFor="course-filter" className="sr-only">Filter courses</label>
-              <select 
+              <label htmlFor="course-filter" className="sr-only">
+                Filter courses
+              </label>
+              <select
                 id="course-filter"
                 value={selectedFilter}
-                onChange={(e) => setSelectedFilter(e.target.value)}
+                onChange={e => setSelectedFilter(e.target.value)}
                 className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">All Courses</option>
@@ -350,7 +401,7 @@ export const MedicalEducationDashboard = () => {
                 <option value="completed">Completed</option>
               </select>
             </div>
-            <button 
+            <button
               className="relative p-2 text-gray-600 hover:text-gray-900"
               aria-label="View notifications"
             >
@@ -364,27 +415,45 @@ export const MedicalEducationDashboard = () => {
       <div className="flex">
         <aside className="w-64 bg-white border-r border-gray-200 min-h-screen p-6">
           <nav className="space-y-2">
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-blue-600 bg-blue-50 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-blue-600 bg-blue-50 rounded-lg"
+            >
               <BarChart3 className="w-5 h-5" />
               <span className="font-medium">Dashboard</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+            >
               <BookOpen className="w-5 h-5" />
               <span>My Courses</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+            >
               <Calendar className="w-5 h-5" />
               <span>Schedule</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+            >
               <Target className="w-5 h-5" />
               <span>Goals</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+            >
               <Award className="w-5 h-5" />
               <span>Achievements</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+            <a
+              href="#"
+              className="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+            >
               <Users className="w-5 h-5" />
               <span>Study Groups</span>
             </a>
@@ -393,6 +462,14 @@ export const MedicalEducationDashboard = () => {
           <div className="mt-8">
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Quick Actions</h3>
             <div className="space-y-2">
+              <button
+                onClick={() => router.push('/rapid-review')}
+                className="w-full flex items-center space-x-2 px-3 py-2 text-left bg-yellow-50 text-yellow-800 hover:bg-yellow-100 rounded-lg border border-yellow-200"
+              >
+                <Zap className="w-4 h-4" />
+                <span className="font-medium">Rapid Review</span>
+                <Timer className="w-3 h-3 ml-auto" />
+              </button>
               <button className="w-full flex items-center space-x-2 px-3 py-2 text-left text-gray-700 hover:bg-gray-100 rounded-lg">
                 <Plus className="w-4 h-4" />
                 <span>Add Course</span>
@@ -410,6 +487,24 @@ export const MedicalEducationDashboard = () => {
         </aside>
 
         <main className="flex-1 p-6">
+          {/* --- Analytics Overview Section --- */}
+          <section className="mb-8">
+            <h2 className="text-xl font-bold mb-4">Analytics Overview</h2>
+            <AnalyticsDashboard />
+          </section>
+
+          {/* --- NEW: Rapid Review Button --- */}
+          <div className="mb-8 flex justify-end">
+            <Button
+              onClick={() => router.push('/rapid-review')}
+              size="lg"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow"
+            >
+              Start Rapid Review
+            </Button>
+          </div>
+          {/* --- END NEW --- */}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <StatCard
               icon={BookOpen}
@@ -442,13 +537,13 @@ export const MedicalEducationDashboard = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            {widgets.map((widget) => (
+            {widgets.map(widget => (
               <div
                 key={widget.id}
                 draggable
-                onDragStart={(e) => handleDragStart(e, widget.id)}
+                onDragStart={e => handleDragStart(e, widget.id)}
                 onDragOver={handleDragOver}
-                onDrop={(e) => handleDrop(e, widget.id)}
+                onDrop={e => handleDrop(e, widget.id)}
                 className="cursor-move relative group"
               >
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -465,12 +560,20 @@ export const MedicalEducationDashboard = () => {
               <button className="text-blue-600 hover:text-blue-700 font-medium">View All</button>
             </div>
             <div className="space-y-4">
-              {dashboardData.recentActivity.map((activity) => (
-                <div key={activity.id} className="flex items-center space-x-4 p-4 hover:bg-gray-50 rounded-lg">
-                  <div className={`p-2 rounded-full ${
-                    activity.type === 'completion' ? 'bg-green-100' :
-                    activity.type === 'quiz' ? 'bg-blue-100' : 'bg-purple-100'
-                  }`}>
+              {dashboardData.recentActivity.map(activity => (
+                <div
+                  key={activity.id}
+                  className="flex items-center space-x-4 p-4 hover:bg-gray-50 rounded-lg"
+                >
+                  <div
+                    className={`p-2 rounded-full ${
+                      activity.type === 'completion'
+                        ? 'bg-green-100'
+                        : activity.type === 'quiz'
+                          ? 'bg-blue-100'
+                          : 'bg-purple-100'
+                    }`}
+                  >
                     {activity.type === 'completion' ? (
                       <CheckCircle className="w-4 h-4 text-green-600" />
                     ) : activity.type === 'quiz' ? (

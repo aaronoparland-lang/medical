@@ -1,4 +1,3 @@
-
 // src/components/layout/TopNav.tsx
 import React from 'react';
 import Link from 'next/link';
@@ -12,7 +11,7 @@ interface TopNavProps {
 const TopNav: React.FC<TopNavProps> = ({ onMenuClick }) => {
   const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuthStore();
-  
+
   return (
     <header className="bg-white dark:bg-gray-800 shadow">
       <div className="px-4 sm:px-6 lg:px-8">
@@ -39,14 +38,14 @@ const TopNav: React.FC<TopNavProps> = ({ onMenuClick }) => {
                 />
               </svg>
             </button>
-            
+
             <div className="flex-shrink-0 flex items-center ml-2 md:ml-0">
               <Link href="/" className="text-lg font-bold text-blue-600 dark:text-blue-400">
                 MedTracker
               </Link>
             </div>
           </div>
-          
+
           <div className="ml-4 flex items-center gap-4">
             <button
               type="button"
@@ -88,7 +87,7 @@ const TopNav: React.FC<TopNavProps> = ({ onMenuClick }) => {
                 </svg>
               )}
             </button>
-            
+
             <div className="relative">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">

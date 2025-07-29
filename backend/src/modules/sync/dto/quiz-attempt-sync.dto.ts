@@ -1,4 +1,10 @@
-import { IsString, IsNumber, IsDate, IsBoolean, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsNumber,
+  IsDate,
+  IsBoolean,
+  IsOptional,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -41,4 +47,4 @@ export class QuizAttemptSyncDto {
 
   @ApiProperty({ type: Object })
   answers: Record<string, string>;
-} 
+}

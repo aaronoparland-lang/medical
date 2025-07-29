@@ -42,13 +42,13 @@ function validateRegistrationData(body: RegistrationBody) {
 
   return {
     isValid: Object.keys(errors).length === 0,
-    errors
+    errors,
   };
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json() as RegistrationBody;
+    const body = (await request.json()) as RegistrationBody;
     console.log('Registration request received for:', body.email);
 
     // Validate the registration data
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           message: 'Validation failed',
-          errors: validation.errors
+          errors: validation.errors,
         },
         { status: 400 }
       );
@@ -69,16 +69,16 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           email: body.email,
           username: body.username,
           name: body.name || body.username, // Use username as name if not provided
           password: body.password,
-          role: body.role || 'student' // Default to student role
+          role: body.role || 'student', // Default to student role
         }),
-        signal: AbortSignal.timeout(5000)
+        signal: AbortSignal.timeout(5000),
       });
 
       const data = await response.json();
@@ -94,9 +94,13 @@ export async function POST(request: Request) {
         // Handle duplicate key errors more gracefully
         if (errorMessage.includes('duplicate key') || errorMessage.includes('already exists')) {
           if (errorMessage.includes('email')) {
-            errorMessage = 'This email is already registered. Please use a different email or try logging in.';
+            errorMessage =
+              'This email is already registered. Please use a different email or try logging in.';
             fieldErrors.email = 'Email already in use';
-          } else if (errorMessage.includes('username') || errorMessage.includes('UQ_c0d176bcc1665dc7cb60482c817')) {
+          } else if (
+            errorMessage.includes('username') ||
+            errorMessage.includes('UQ_c0d176bcc1665dc7cb60482c817')
+          ) {
             // Check if there's a suggested username in the response
             let suggestedUsername = '';
 
@@ -123,7 +127,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             message: errorMessage,
-            errors: fieldErrors
+            errors: fieldErrors,
           },
           { status: statusCode }
         );
@@ -133,7 +137,7 @@ export async function POST(request: Request) {
       // Add a success message to the response
       return NextResponse.json({
         ...data,
-        message: 'Registration successful! You can now log in with your credentials.'
+        message: 'Registration successful! You can now log in with your credentials.',
       });
     } catch (backendError) {
       console.error('Backend connection error:', backendError);
@@ -156,19 +160,16 @@ export async function POST(request: Request) {
           email: body.email,
           name: body.name || body.username,
           role: body.role || 'student',
-          username: body.username
+          username: body.username,
         },
         accessToken: 'mock-token-' + Date.now(),
         refreshToken: 'mock-refresh-token-' + Date.now(),
-        message: 'Registration successful! (MOCK RESPONSE - Backend unavailable) You can now log in with your credentials.'
+        message:
+          'Registration successful! (MOCK RESPONSE - Backend unavailable) You can now log in with your credentials.',
       });
     }
   } catch (error) {
     console.error('Registration error:', error);
-    return NextResponse.json(
-      { message: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: 'Internal server error' }, { status: 500 });
   }
 }
-

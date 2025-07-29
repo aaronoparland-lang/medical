@@ -13,7 +13,7 @@ export const TestConfig = {
   jwt: {
     secret: 'test-secret',
     signOptions: { expiresIn: '1h' },
-  }
+  },
 };
 
 export const TestModuleConfig = {
@@ -60,19 +60,19 @@ export const TestModuleWithEntitiesAndProviders = {
 };
 
 export const AdditionalTestConfig = {
-    database: {
-      type: 'sqlite',
-      database: ':memory:',
-      entities: ['src/**/*.entity.ts'],
-      synchronize: true,
+  database: {
+    type: 'sqlite',
+    database: ':memory:',
+    entities: ['src/**/*.entity.ts'],
+    synchronize: true,
+  },
+  jwt: {
+    secret: 'test-secret',
+    signOptions: {
+      expiresIn: '1h',
     },
-    jwt: {
-      secret: 'test-secret',
-      signOptions: {
-        expiresIn: '1h',
-      },
-    },
-    currentDate: new Date().toISOString(),
+  },
+  currentDate: new Date().toISOString(),
 };
 export const ExtendedTestConfig = {
   database: {
@@ -102,9 +102,9 @@ export const BaseTestConfig = {
     },
   },
   user: {
-    username: 'test-user'
+    username: 'test-user',
   },
-  currentDate: new Date().toISOString()
+  currentDate: new Date().toISOString(),
 };
 
 export const ExtendedTestConfigWithUser = {
@@ -121,9 +121,9 @@ export const ExtendedTestConfigWithUser = {
     },
   },
   user: {
-    username: 'test-user'
+    username: 'test-user',
   },
-  currentDate: new Date().toISOString()
+  currentDate: new Date().toISOString(),
 };
 
 export const ExtendedTestConfigWithEntities = {
@@ -138,9 +138,9 @@ export const ExtendedTestConfigWithEntities = {
     signOptions: { expiresIn: '1d' },
   },
   user: {
-    username: 'test-user'
+    username: 'test-user',
   },
-  currentDate: new Date().toISOString()
+  currentDate: new Date().toISOString(),
 };
 
 export const MemoryTestConfig = {

@@ -27,12 +27,12 @@ class ApiService {
   private setupInterceptors(): void {
     // Request interceptor
     this.api.interceptors.request.use(
-      async (config) => {
+      async config => {
         try {
           // Check rate limit
           const endpoint = config.url?.replace(/^\//, '') || '';
           const isAllowed = await rateLimiter.checkLimit(endpoint);
-          
+
           if (!isAllowed) {
             const resetTime = rateLimiter.getResetTime(endpoint);
             const remainingTime = Math.ceil((resetTime - Date.now()) / 1000);
@@ -48,15 +48,15 @@ class ApiService {
           return Promise.reject(error);
         }
       },
-      (error) => {
+      error => {
         return Promise.reject(error);
       }
     );
 
     // Response interceptor
     this.api.interceptors.response.use(
-      (response) => response,
-      async (error) => {
+      response => response,
+      async error => {
         const originalRequest = error.config;
 
         // Handle token refresh

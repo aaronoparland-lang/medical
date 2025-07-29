@@ -1,12 +1,12 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class InitialSchema1712265445000 implements MigrationInterface {
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        // Enable UUID extension
-        await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`);
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    // Enable UUID extension
+    await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`);
 
-        // Create users table
-        await queryRunner.query(`
+    // Create users table
+    await queryRunner.query(`
             CREATE TABLE users (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 email VARCHAR(255) UNIQUE NOT NULL,
@@ -18,8 +18,8 @@ export class InitialSchema1712265445000 implements MigrationInterface {
             )
         `);
 
-        // Create units table
-        await queryRunner.query(`
+    // Create units table
+    await queryRunner.query(`
             CREATE TABLE units (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 title VARCHAR(255) NOT NULL,
@@ -30,8 +30,8 @@ export class InitialSchema1712265445000 implements MigrationInterface {
             )
         `);
 
-        // Create materials table
-        await queryRunner.query(`
+    // Create materials table
+    await queryRunner.query(`
             CREATE TABLE materials (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 title VARCHAR(255) NOT NULL,
@@ -45,8 +45,8 @@ export class InitialSchema1712265445000 implements MigrationInterface {
             )
         `);
 
-        // Create progress table
-        await queryRunner.query(`
+    // Create progress table
+    await queryRunner.query(`
             CREATE TABLE progress (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 user_id UUID REFERENCES users(id) ON DELETE CASCADE,
@@ -59,8 +59,8 @@ export class InitialSchema1712265445000 implements MigrationInterface {
             )
         `);
 
-        // Create quiz_questions table
-        await queryRunner.query(`
+    // Create quiz_questions table
+    await queryRunner.query(`
             CREATE TABLE quiz_questions (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 unit_id UUID REFERENCES units(id) ON DELETE CASCADE,
@@ -73,8 +73,8 @@ export class InitialSchema1712265445000 implements MigrationInterface {
             )
         `);
 
-        // Create user_responses table
-        await queryRunner.query(`
+    // Create user_responses table
+    await queryRunner.query(`
             CREATE TABLE user_responses (
                 id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
                 user_id UUID REFERENCES users(id) ON DELETE CASCADE,
@@ -84,16 +84,16 @@ export class InitialSchema1712265445000 implements MigrationInterface {
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             )
         `);
-    }
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        // Drop tables in reverse order to handle dependencies
-        await queryRunner.query(`DROP TABLE IF EXISTS user_responses`);
-        await queryRunner.query(`DROP TABLE IF EXISTS quiz_questions`);
-        await queryRunner.query(`DROP TABLE IF EXISTS progress`);
-        await queryRunner.query(`DROP TABLE IF EXISTS materials`);
-        await queryRunner.query(`DROP TABLE IF EXISTS units`);
-        await queryRunner.query(`DROP TABLE IF EXISTS users`);
-        await queryRunner.query(`DROP EXTENSION IF EXISTS "uuid-ossp"`);
-    }
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    // Drop tables in reverse order to handle dependencies
+    await queryRunner.query(`DROP TABLE IF EXISTS user_responses`);
+    await queryRunner.query(`DROP TABLE IF EXISTS quiz_questions`);
+    await queryRunner.query(`DROP TABLE IF EXISTS progress`);
+    await queryRunner.query(`DROP TABLE IF EXISTS materials`);
+    await queryRunner.query(`DROP TABLE IF EXISTS units`);
+    await queryRunner.query(`DROP TABLE IF EXISTS users`);
+    await queryRunner.query(`DROP EXTENSION IF EXISTS "uuid-ossp"`);
+  }
 }

@@ -43,6 +43,4 @@ export class UsersRepository {
     const count = await this.repository.count({ where: { id } });
     return count > 0;
   }
-
-  
 }

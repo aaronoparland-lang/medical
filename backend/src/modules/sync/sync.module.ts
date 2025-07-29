@@ -6,11 +6,9 @@ import { QuizAttempt } from '../../entities/quiz-attempt.entity';
 import { Progress } from '../../entities/progress.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([QuizAttempt, Progress]),
-  ],
+  imports: [TypeOrmModule.forFeature([QuizAttempt, Progress])],
   controllers: [SyncController],
   providers: [SyncService],
   exports: [SyncService],
 })
-export class SyncModule {} 
+export class SyncModule {}

@@ -9,4 +9,4 @@ import { User } from '../../entities/user.entity';
   controllers: [AdminController],
   providers: [AdminService],
 })
-export class AdminModule {} 
+export class AdminModule {}

@@ -1,4 +1,3 @@
-
 // src/contexts/ProgressContext.tsx
 'use client';
 
@@ -55,7 +54,9 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <ProgressContext.Provider value={{ userProgress, loading, error, updateProgress, refreshProgress }}>
+    <ProgressContext.Provider
+      value={{ userProgress, loading, error, updateProgress, refreshProgress }}
+    >
       {children}
     </ProgressContext.Provider>
   );

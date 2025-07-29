@@ -21,4 +21,4 @@ export function withRole<P extends object>(
 
     return <WrappedComponent {...props} />;
   };
-} 
+}

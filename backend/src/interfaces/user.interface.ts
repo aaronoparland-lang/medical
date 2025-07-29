@@ -16,28 +16,28 @@ export interface IUser {
 }
 
 export interface UserInterface {
-    id: string;
-    email: string;
-    name: string;
-    password_hash: string;
-    role: string;
-    created_at: Date;
-    updated_at: Date;
-  }
+  id: string;
+  email: string;
+  name: string;
+  password_hash: string;
+  role: string;
+  created_at: Date;
+  updated_at: Date;
+}
 export interface UserCreateInterface {
-    email: string;
-    name: string;
-    password: string;
-  }
+  email: string;
+  name: string;
+  password: string;
+}
 export interface UserUpdateInterface {
-    id: string;
-    email?: string;
-    name?: string;
-    password?: string;
-    role?: string;
-    created_at?: Date;
-    updated_at?: Date;
-  }
+  id: string;
+  email?: string;
+  name?: string;
+  password?: string;
+  role?: string;
+  created_at?: Date;
+  updated_at?: Date;
+}
 
 //     }
 //     await this.usersRepository.save(user);

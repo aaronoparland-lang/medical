@@ -176,7 +176,7 @@ export interface ChartConfig {
 }
 
 // Permission types
-export type Permission = 
+export type Permission =
   | 'read'
   | 'write'
   | 'delete'

@@ -1,10 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
-import { 
-  HealthCheck, 
-  HealthCheckService, 
+import {
+  HealthCheck,
+  HealthCheckService,
   TypeOrmHealthIndicator,
   MemoryHealthIndicator,
-  DiskHealthIndicator
+  DiskHealthIndicator,
 } from '@nestjs/terminus';
 import { RedisHealthIndicator } from './redis.health';
 
@@ -24,19 +24,20 @@ export class HealthController {
     return this.health.check([
       // Database check
       () => this.db.pingCheck('database'),
-      
+
       // Redis check
       () => this.redis.isHealthy('redis'),
-      
+
       // Memory usage check - 200MB heap, 3GB RSS
       () => this.memory.checkHeap('memory_heap', 200 * 1024 * 1024),
       () => this.memory.checkRSS('memory_rss', 3000 * 1024 * 1024),
-      
+
       // Storage check - 90% threshold
-      () => this.disk.checkStorage('storage', {
-        thresholdPercent: 0.9,
-        path: '/',
-      }),
+      () =>
+        this.disk.checkStorage('storage', {
+          thresholdPercent: 0.9,
+          path: '/',
+        }),
     ]);
   }
 }

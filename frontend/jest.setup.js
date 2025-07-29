@@ -129,9 +129,7 @@ jest.mock('next-auth/react', () => ({
 // Custom matchers
 expect.extend({
   toHaveBeenCalledWithMatch(received, expected) {
-    const pass = received.mock.calls.some(call =>
-      expect(call[0]).toMatchObject(expected)
-    );
+    const pass = received.mock.calls.some(call => expect(call[0]).toMatchObject(expected));
     return {
       pass,
       message: () =>

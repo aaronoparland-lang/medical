@@ -41,6 +41,4 @@ export class TestHelper {
     const app = await this.createTestingApp();
     return app.get(Connection);
   }
-
-
 }

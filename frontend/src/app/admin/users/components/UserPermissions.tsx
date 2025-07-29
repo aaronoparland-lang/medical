@@ -92,12 +92,10 @@ const UserPermissions: React.FC = () => {
 
       {/* Role Selection */}
       <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Select Role
-        </label>
+        <label className="block text-sm font-medium text-gray-700 mb-2">Select Role</label>
         <select
           value={selectedRole}
-          onChange={(e) => handleRoleSelect(e.target.value)}
+          onChange={e => handleRoleSelect(e.target.value)}
           className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="">Choose a role</option>
@@ -128,9 +126,7 @@ const UserPermissions: React.FC = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm font-medium text-gray-900">
-                          {permission.name}
-                        </p>
+                        <p className="text-sm font-medium text-gray-900">{permission.name}</p>
                         <button
                           onClick={() => handlePermissionToggle(permission.id)}
                           className={`p-1 rounded-full ${
@@ -146,9 +142,7 @@ const UserPermissions: React.FC = () => {
                           )}
                         </button>
                       </div>
-                      <p className="text-sm text-gray-500 mt-1">
-                        {permission.description}
-                      </p>
+                      <p className="text-sm text-gray-500 mt-1">{permission.description}</p>
                     </div>
                   </div>
                 ))}
@@ -161,16 +155,12 @@ const UserPermissions: React.FC = () => {
       {!selectedRole && (
         <div className="text-center py-12">
           <Shield className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">
-            No Role Selected
-          </h3>
-          <p className="text-gray-500">
-            Please select a role to view and manage its permissions
-          </p>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">No Role Selected</h3>
+          <p className="text-gray-500">Please select a role to view and manage its permissions</p>
         </div>
       )}
     </div>
   );
 };
 
-export default UserPermissions; 
+export default UserPermissions;

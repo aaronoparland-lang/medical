@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { 
+import {
   Menu,
   Search,
   Bell,
@@ -11,7 +11,9 @@ import {
   Sun,
   Moon,
   ChevronDown,
-  HelpCircle
+  ChevronLeft,
+  ChevronRight,
+  HelpCircle,
 } from 'lucide-react';
 import '@/app/components.css';
 
@@ -63,21 +65,40 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   userMenuOpen,
   setUserMenuOpen,
   user,
-  notifications
+  notifications,
 }) => {
   return (
     <header className="bg-card shadow-sm border-b border-border">
       <div className="flex items-center justify-between p-4">
-        <button
-          type="button"
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="text-muted-foreground hover:text-foreground"
-          aria-expanded={sidebarOpen ? "true" : "false"}
-          aria-label="Toggle sidebar"
-          title="Toggle Sidebar"
-        >
-          <Menu className="h-6 w-6" aria-hidden="true" />
-        </button>
+        <div className="flex items-center space-x-2">
+          {/* Mobile toggle button */}
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-700 transition-colors lg:hidden"
+            aria-expanded={sidebarOpen ? 'true' : 'false'}
+            aria-label="Toggle sidebar"
+            title="Toggle Sidebar"
+          >
+            <Menu className="h-6 w-6" aria-hidden="true" />
+          </button>
+
+          {/* Desktop collapse button */}
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            className="hidden lg:flex p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-700 transition-colors"
+            aria-expanded={!sidebarCollapsed ? 'true' : 'false'}
+            aria-label="Collapse sidebar"
+            title="Collapse Sidebar"
+          >
+            {sidebarCollapsed ? (
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
 
         {/* Search */}
         <div className="relative hidden sm:block">
@@ -86,7 +107,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             type="text"
             placeholder="Search courses, topics..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             className={`search-input ${theme === 'dark' ? 'search-input-dark' : 'search-input-light'}`}
           />
         </div>
@@ -116,7 +137,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               className="notifications-button relative p-2 rounded-radius-md hover:bg-muted transition-colors"
               title="Toggle notifications"
               aria-label="Toggle notifications"
-              aria-expanded={notificationsOpen ? "true" : "false"}
+              aria-expanded={notificationsOpen ? 'true' : 'false'}
             >
               <Bell className="h-5 w-5 text-foreground" />
               <span
@@ -142,13 +163,24 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                     </div>
                   ) : (
                     notifications.map(notification => (
-                      <div key={notification.id} className="p-4 border-b border-border hover:bg-muted">
+                      <div
+                        key={notification.id}
+                        className="p-4 border-b border-border hover:bg-muted"
+                      >
                         <div className="flex items-start space-x-3">
-                          <div className={`w-2 h-2 rounded-full mt-2 ${notification.unread ? 'bg-primary' : 'bg-muted'}`}></div>
+                          <div
+                            className={`w-2 h-2 rounded-full mt-2 ${notification.unread ? 'bg-primary' : 'bg-muted'}`}
+                          ></div>
                           <div className="flex-1">
-                            <p className="text-sm font-medium text-card-foreground">{notification.title}</p>
-                            <p className="text-sm text-muted-foreground mt-1">{notification.message}</p>
-                            <p className="text-xs text-muted-foreground mt-1">{notification.time}</p>
+                            <p className="text-sm font-medium text-card-foreground">
+                              {notification.title}
+                            </p>
+                            <p className="text-sm text-muted-foreground mt-1">
+                              {notification.message}
+                            </p>
+                            <p className="text-xs text-muted-foreground mt-1">
+                              {notification.time}
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -167,7 +199,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               className="user-menu-button flex items-center space-x-2 p-2 rounded-radius-md hover:bg-muted transition-colors"
               aria-label="User menu"
               title="User menu"
-              aria-expanded={userMenuOpen ? "true" : "false"}
+              aria-expanded={userMenuOpen ? 'true' : 'false'}
             >
               <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
                 <User className="h-4 w-4 text-primary-foreground" />
@@ -182,16 +214,25 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                   <p className="text-xs text-muted-foreground">{user.email}</p>
                 </div>
                 <div className="p-2">
-                  <button type="button" className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-foreground">
+                  <button
+                    type="button"
+                    className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-foreground"
+                  >
                     <Settings className="h-4 w-4" />
                     <span className="text-sm">Settings</span>
                   </button>
-                  <button type="button" className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-foreground">
+                  <button
+                    type="button"
+                    className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-foreground"
+                  >
                     <HelpCircle className="h-4 w-4" />
                     <span className="text-sm">Help & Support</span>
                   </button>
                   <hr className="my-2 border-border" />
-                  <button type="button" className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-destructive">
+                  <button
+                    type="button"
+                    className="w-full flex items-center space-x-2 px-3 py-2 rounded-radius-sm hover:bg-muted text-left text-destructive"
+                  >
                     <LogOut className="h-4 w-4" />
                     <span className="text-sm">Sign Out</span>
                   </button>

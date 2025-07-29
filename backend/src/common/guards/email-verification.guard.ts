@@ -1,5 +1,10 @@
 // src/common/guards/email-verification.guard.ts
-import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { SecurityService } from '../../modules/auth/security.service';
 
 @Injectable()
@@ -15,7 +20,7 @@ export class EmailVerificationGuard implements CanActivate {
     }
 
     const isVerified = await this.securityService.isEmailVerified(user.id);
-    
+
     if (!isVerified) {
       throw new UnauthorizedException('Email verification required');
     }

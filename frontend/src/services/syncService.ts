@@ -50,7 +50,7 @@ class SyncService {
             type: 'update',
             data: progress,
             timestamp: new Date(),
-            retryCount: 0
+            retryCount: 0,
           });
         }
       }
@@ -104,7 +104,7 @@ class SyncService {
           type: 'update',
           data: progress,
           timestamp: new Date(),
-          retryCount: 0
+          retryCount: 0,
         });
       }
     }
@@ -118,7 +118,7 @@ class SyncService {
         for (const progress of response.data) {
           await offlineStorage.saveProgress({
             ...progress,
-            synced: true
+            synced: true,
           });
         }
         return response.data;
@@ -134,4 +134,4 @@ class SyncService {
   }
 }
 
-export const syncService = new SyncService(); 
+export const syncService = new SyncService();

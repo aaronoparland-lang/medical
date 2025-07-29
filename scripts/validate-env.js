@@ -1,3 +1,6 @@
+// Load environment variables from .env file
+require('dotenv').config();
+
 const requiredEnvVars = {
   common: [
     'NODE_ENV',

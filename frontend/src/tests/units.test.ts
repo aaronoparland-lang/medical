@@ -1,6 +1,6 @@
 /**
  * Units Module Tests
- * 
+ *
  * This file contains tests for the units module.
  */
 
@@ -29,7 +29,7 @@ const unitsService = {
       return mockApiService.getUnits();
     }
   },
-  
+
   async getUnitById(id: string) {
     try {
       const response = await api.get(`/units/${id}`);
@@ -39,7 +39,7 @@ const unitsService = {
       return mockApiService.getUnitById(id);
     }
   },
-  
+
   async createUnit(unitData: any) {
     try {
       const response = await api.post('/units', unitData);
@@ -48,7 +48,7 @@ const unitsService = {
       console.warn('Error creating unit via API, using mock data:', error);
       return mockApiService.createUnit(unitData);
     }
-  }
+  },
 };
 
 describe('Units Module', () => {
@@ -62,12 +62,12 @@ describe('Units Module', () => {
         { id: '1', title: 'Unit 1', materialId: '1' },
         { id: '2', title: 'Unit 2', materialId: '1' },
       ];
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockUnits });
-      
+
       const units = await unitsService.getUnits();
-      
+
       expect(api.get).toHaveBeenCalledWith('/units');
       expect(units).toEqual(mockUnits);
     });
@@ -75,12 +75,12 @@ describe('Units Module', () => {
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockGetUnits = vi.spyOn(mockApiService, 'getUnits');
-      
+
       const units = await unitsService.getUnits();
-      
+
       expect(api.get).toHaveBeenCalledWith('/units');
       expect(mockGetUnits).toHaveBeenCalled();
       expect(units.length).toBeGreaterThan(0);
@@ -90,12 +90,12 @@ describe('Units Module', () => {
   describe('Get Unit by ID', () => {
     it('should fetch a specific unit from API when available', async () => {
       const mockUnit = { id: '1', title: 'Unit 1', materialId: '1' };
-      
+
       // Mock successful API response
       (api.get as any).mockResolvedValueOnce({ data: mockUnit });
-      
+
       const unit = await unitsService.getUnitById('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/units/1');
       expect(unit).toEqual(mockUnit);
     });
@@ -103,12 +103,12 @@ describe('Units Module', () => {
     it('should fall back to mock API when real API fails', async () => {
       // Mock API failure
       (api.get as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockGetUnitById = vi.spyOn(mockApiService, 'getUnitById');
-      
+
       const unit = await unitsService.getUnitById('1');
-      
+
       expect(api.get).toHaveBeenCalledWith('/units/1');
       expect(mockGetUnitById).toHaveBeenCalledWith('1');
       expect(unit.id).toBe('1');
@@ -122,19 +122,19 @@ describe('Units Module', () => {
         description: 'Test description',
         materialId: '1',
       };
-      
+
       const mockResponse = {
         id: '3',
         title: 'New Unit',
         description: 'Test description',
         materialId: '1',
       };
-      
+
       // Mock successful API response
       (api.post as any).mockResolvedValueOnce({ data: mockResponse });
-      
+
       const result = await unitsService.createUnit(unitData);
-      
+
       expect(api.post).toHaveBeenCalledWith('/units', unitData);
       expect(result).toEqual(mockResponse);
     });
@@ -145,15 +145,15 @@ describe('Units Module', () => {
         description: 'Test description',
         materialId: '1',
       };
-      
+
       // Mock API failure
       (api.post as any).mockRejectedValueOnce(new Error('API error'));
-      
+
       // Spy on mock API
       const mockCreateUnit = vi.spyOn(mockApiService, 'createUnit');
-      
+
       const result = await unitsService.createUnit(unitData);
-      
+
       expect(api.post).toHaveBeenCalledWith('/units', unitData);
       expect(mockCreateUnit).toHaveBeenCalledWith(unitData);
       expect(result.title).toBe(unitData.title);
@@ -163,7 +163,7 @@ describe('Units Module', () => {
   describe('Mock API Units', () => {
     it('should return units from mock API', async () => {
       const units = await mockApiService.getUnits();
-      
+
       expect(units).toBeDefined();
       expect(Array.isArray(units)).toBe(true);
       expect(units.length).toBeGreaterThan(0);
@@ -174,7 +174,7 @@ describe('Units Module', () => {
 
     it('should get a unit by ID from mock API', async () => {
       const unit = await mockApiService.getUnitById('1');
-      
+
       expect(unit).toBeDefined();
       expect(unit.id).toBe('1');
       expect(unit.title).toBeDefined();
@@ -186,9 +186,9 @@ describe('Units Module', () => {
         description: 'This is a test unit',
         materialId: '1',
       };
-      
+
       const unit = await mockApiService.createUnit(unitData);
-      
+
       expect(unit).toBeDefined();
       expect(unit.id).toBeDefined();
       expect(unit.title).toBe(unitData.title);

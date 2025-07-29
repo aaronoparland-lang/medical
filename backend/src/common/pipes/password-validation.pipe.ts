@@ -7,29 +7,36 @@ export class PasswordValidationPipe implements PipeTransform {
       return value;
     }
 
-    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{10,})/;
+    const passwordRegex =
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})/;
     const passwordErrors = [];
 
-    if (value.password.length < 10) {
-      passwordErrors.push('Password must be at least 10 characters long');
+    if (value.password.length < 8) {
+      passwordErrors.push('Password must be at least 8 characters long');
     }
     if (!/[A-Z]/.test(value.password)) {
-      passwordErrors.push('Password must contain at least one uppercase letter');
+      passwordErrors.push(
+        'Password must contain at least one uppercase letter',
+      );
     }
     if (!/[a-z]/.test(value.password)) {
-      passwordErrors.push('Password must contain at least one lowercase letter');
+      passwordErrors.push(
+        'Password must contain at least one lowercase letter',
+      );
     }
     if (!/[0-9]/.test(value.password)) {
       passwordErrors.push('Password must contain at least one number');
     }
     if (!/[!@#$%^&*]/.test(value.password)) {
-      passwordErrors.push('Password must contain at least one special character (!@#$%^&*)');
+      passwordErrors.push(
+        'Password must contain at least one special character (!@#$%^&*)',
+      );
     }
 
     if (!passwordRegex.test(value.password)) {
       throw new BadRequestException({
         message: 'Password does not meet security requirements',
-        details: passwordErrors
+        details: passwordErrors,
       });
     }
     return value;

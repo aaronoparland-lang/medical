@@ -18,4 +18,4 @@ export class GamificationService {
     // ...other injections
   ) {}
   // ...existing methods
-} 
+}

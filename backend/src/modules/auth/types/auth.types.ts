@@ -44,8 +44,8 @@ export interface RegisterRequest {
   password: string;
   firstName?: string;
   lastName?: string;
-  name?: string;  // For backward compatibility
-  username?: string;  // Add username support
+  name?: string; // For backward compatibility
+  username?: string; // Add username support
   deviceId?: string;
   deviceInfo?: DeviceInfo;
   role?: string;

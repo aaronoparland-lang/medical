@@ -14,7 +14,9 @@ const AppDataSource = new DataSource({
   password: process.env.POSTGRES_PASSWORD,
   database: process.env.POSTGRES_DB,
   entities: [path.join(__dirname, '..', '**', '*.entity.{ts,js}')],
-  migrations: [path.join(__dirname, '..', 'database', 'migrations', '*.{ts,js}')],
+  migrations: [
+    path.join(__dirname, '..', 'database', 'migrations', '*.{ts,js}'),
+  ],
   migrationsTableName: 'migrations',
   migrationsRun: true,
   synchronize: false,

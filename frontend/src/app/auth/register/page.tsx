@@ -1,10 +1,21 @@
-"use client";
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Head from 'next/head';
-import { FaUser, FaEnvelope, FaLock, FaSpinner, FaUserTag, FaCheck, FaTimes, FaInfoCircle, FaEye, FaEyeSlash } from 'react-icons/fa';
+import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaSpinner,
+  FaUserTag,
+  FaCheck,
+  FaTimes,
+  FaInfoCircle,
+  FaEye,
+  FaEyeSlash,
+} from 'react-icons/fa';
 import { useAuth } from '@/contexts/AuthContext';
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
@@ -50,7 +61,13 @@ const generateNameFromEmail = (email: string): string => {
 };
 
 // Error fallback component
-function ErrorFallback({ error, resetErrorBoundary }: { error: Error; resetErrorBoundary: () => void }) {
+function ErrorFallback({
+  error,
+  resetErrorBoundary,
+}: {
+  error: Error;
+  resetErrorBoundary: () => void;
+}) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
@@ -91,7 +108,7 @@ const API_CONFIG = {
 // API client with retry logic
 async function apiClient(endpoint: string, options: RequestInit = {}) {
   let lastError: Error | null = null;
-  
+
   for (let attempt = 0; attempt < API_CONFIG.retryAttempts; attempt++) {
     try {
       const controller = new AbortController();
@@ -125,7 +142,8 @@ async function apiClient(endpoint: string, options: RequestInit = {}) {
 
 // Security headers configuration
 const securityHeaders = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;",
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;",
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'X-XSS-Protection': '1; mode=block',
@@ -152,7 +170,7 @@ const performanceMetrics = {
 const trackPerformance = (metric: keyof typeof performanceMetrics) => {
   if (ANALYTICS_CONFIG.enabled) {
     performanceMetrics[metric]++;
-    
+
     // Send metrics to analytics endpoint
     if (ANALYTICS_CONFIG.endpoint) {
       fetch(ANALYTICS_CONFIG.endpoint, {
@@ -192,10 +210,16 @@ const trackUserInteraction = (action: string, details?: Record<string, any>) => 
   }
 };
 
-const AuthLayout = dynamic(() => import('@/components/auth/AuthLayout').then(mod => mod.default || (() => <div>Layout unavailable</div>)), {
-  ssr: false,
-  loading: () => <div>Loading layout...</div>,
-});
+const AuthLayout = dynamic(
+  () =>
+    import('@/components/auth/AuthLayout').then(
+      mod => mod.default || (() => <div>Layout unavailable</div>)
+    ),
+  {
+    ssr: false,
+    loading: () => <div>Loading layout...</div>,
+  }
+);
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -207,7 +231,7 @@ export default function RegisterPage() {
     email: '',
     password: '',
     confirmPassword: '',
-    acceptTerms: false
+    acceptTerms: false,
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -240,22 +264,13 @@ export default function RegisterPage() {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === 'checkbox' ? checked : value,
     }));
   };
 
   return (
-    <AuthLayout
-      title="Create Account"
-      description="Join our medical education platform"
-    >
-      {error && (
-        <Notification
-          type="error"
-          message={error}
-          onClose={() => setError(null)}
-        />
-      )}
+    <AuthLayout title="Create Account" description="Join our medical education platform">
+      {error && <Notification type="error" message={error} onClose={() => setError(null)} />}
 
       <AuthForm
         title="Sign Up"
@@ -266,10 +281,7 @@ export default function RegisterPage() {
         footer={
           <p className="text-center text-sm text-gray-600 dark:text-gray-400">
             Already have an account?{' '}
-            <Link
-              href="/auth/login"
-              className="text-blue-600 hover:text-blue-700 font-medium"
-            >
+            <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium">
               Sign in
             </Link>
           </p>
@@ -304,7 +316,7 @@ export default function RegisterPage() {
             onChange={handleChange}
             required
             placeholder="Create a password"
-            helperText="Must be at least 8 characters long"
+            helperText="Must be at least 8 characters with uppercase, lowercase, number, and special character"
           />
 
           <FormField
@@ -329,22 +341,13 @@ export default function RegisterPage() {
               />
             </div>
             <div className="ml-3 text-sm">
-              <label
-                htmlFor="acceptTerms"
-                className="text-gray-600 dark:text-gray-300"
-              >
+              <label htmlFor="acceptTerms" className="text-gray-600 dark:text-gray-300">
                 I agree to the{' '}
-                <Link
-                  href="/terms"
-                  className="text-blue-600 hover:text-blue-700 font-medium"
-                >
+                <Link href="/terms" className="text-blue-600 hover:text-blue-700 font-medium">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link
-                  href="/privacy"
-                  className="text-blue-600 hover:text-blue-700 font-medium"
-                >
+                <Link href="/privacy" className="text-blue-600 hover:text-blue-700 font-medium">
                   Privacy Policy
                 </Link>
               </label>
@@ -355,6 +358,3 @@ export default function RegisterPage() {
     </AuthLayout>
   );
 }
-
-
-

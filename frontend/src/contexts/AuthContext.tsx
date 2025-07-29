@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -79,7 +79,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       setError(null);
-      const response = await apiService.post<{ token: string; user: User }>('/auth/register', userData);
+      const response = await apiService.post<{ token: string; user: User }>(
+        '/auth/register',
+        userData
+      );
       localStorage.setItem('token', response.data.token);
       setUser(response.data.user);
       router.push('/dashboard');
@@ -125,7 +128,7 @@ export const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
-}; 
+};
 interface User {
   id: string;
   name: string;

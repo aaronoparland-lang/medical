@@ -15,7 +15,7 @@ export default function ProgressPage() {
     lastActivity: null,
     courseProgress: [],
     recentActivities: [],
-    achievements: []
+    achievements: [],
   });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -23,10 +23,10 @@ export default function ProgressPage() {
     const fetchProgressData = async () => {
       try {
         setIsLoading(true);
-        
+
         // In a real app, you would fetch this data from your API
         // For now, we'll use placeholder data
-        
+
         const placeholderData = {
           overallProgress: 48,
           coursesCompleted: 7,
@@ -42,18 +42,56 @@ export default function ProgressPage() {
             { id: '6', title: 'Pharmacology', progress: 30, completed: false },
           ],
           recentActivities: [
-            { id: '1', type: 'course', title: 'Completed quiz in Physiology Fundamentals', date: '2025-04-06T18:22:00Z' },
-            { id: '2', type: 'material', title: 'Downloaded Anatomy Lecture Notes', date: '2025-04-06T15:45:00Z' },
-            { id: '3', type: 'course', title: 'Watched video in Clinical Medicine', date: '2025-04-05T14:30:00Z' },
-            { id: '4', type: 'course', title: 'Completed module in Pathology Basics', date: '2025-04-04T10:15:00Z' },
+            {
+              id: '1',
+              type: 'course',
+              title: 'Completed quiz in Physiology Fundamentals',
+              date: '2025-04-06T18:22:00Z',
+            },
+            {
+              id: '2',
+              type: 'material',
+              title: 'Downloaded Anatomy Lecture Notes',
+              date: '2025-04-06T15:45:00Z',
+            },
+            {
+              id: '3',
+              type: 'course',
+              title: 'Watched video in Clinical Medicine',
+              date: '2025-04-05T14:30:00Z',
+            },
+            {
+              id: '4',
+              type: 'course',
+              title: 'Completed module in Pathology Basics',
+              date: '2025-04-04T10:15:00Z',
+            },
           ],
           achievements: [
-            { id: '1', title: 'Fast Learner', description: 'Completed 5 courses', icon: 'trophy', date: '2025-03-15T09:30:00Z' },
-            { id: '2', title: 'Consistent Student', description: 'Maintained a 10-day streak', icon: 'calendar', date: '2025-04-01T14:45:00Z' },
-            { id: '3', title: 'Knowledge Seeker', description: 'Downloaded 20 study materials', icon: 'book', date: '2025-03-28T11:20:00Z' },
-          ]
+            {
+              id: '1',
+              title: 'Fast Learner',
+              description: 'Completed 5 courses',
+              icon: 'trophy',
+              date: '2025-03-15T09:30:00Z',
+            },
+            {
+              id: '2',
+              title: 'Consistent Student',
+              description: 'Maintained a 10-day streak',
+              icon: 'calendar',
+              date: '2025-04-01T14:45:00Z',
+            },
+            {
+              id: '3',
+              title: 'Knowledge Seeker',
+              description: 'Downloaded 20 study materials',
+              icon: 'book',
+              date: '2025-03-28T11:20:00Z',
+            },
+          ],
         };
-        
+
         setProgressData(placeholderData);
         setIsLoading(false);
       } catch (error) {
@@ -65,12 +103,12 @@ export default function ProgressPage() {
     fetchProgressData();
   }, []);
 
-  const formatDate = (dateString) => {
-    const options = { 
-      month: 'short', 
-      day: 'numeric', 
-      hour: '2-digit', 
-      minute: '2-digit' 
+  const formatDate = dateString => {
+    const options = {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
     };
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
@@ -107,7 +145,7 @@ export default function ProgressPage() {
             </p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Learning Streak</CardTitle>
@@ -115,12 +153,10 @@ export default function ProgressPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{progressData.streak} days</div>
-            <p className="text-xs text-gray-500 mt-2">
-              Keep up the good work!
-            </p>
+            <p className="text-xs text-gray-500 mt-2">Keep up the good work!</p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Recent Activity</CardTitle>
@@ -128,14 +164,14 @@ export default function ProgressPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {progressData.lastActivity ? formatDate(progressData.lastActivity) : 'No activity yet'}
+              {progressData.lastActivity
+                ? formatDate(progressData.lastActivity)
+                : 'No activity yet'}
             </div>
-            <p className="text-xs text-gray-500 mt-2">
-              Last learning session
-            </p>
+            <p className="text-xs text-gray-500 mt-2">Last learning session</p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Achievements</CardTitle>
@@ -143,9 +179,7 @@ export default function ProgressPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{progressData.achievements.length}</div>
-            <p className="text-xs text-gray-500 mt-2">
-              Badges earned
-            </p>
+            <p className="text-xs text-gray-500 mt-2">Badges earned</p>
           </CardContent>
         </Card>
       </div>
@@ -154,7 +188,7 @@ export default function ProgressPage() {
       <div>
         <h2 className="text-xl font-bold mb-4">Course Progress</h2>
         <div className="space-y-4">
-          {progressData.courseProgress.map((course) => (
+          {progressData.courseProgress.map(course => (
             <Card key={course.id}>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
@@ -188,7 +222,7 @@ export default function ProgressPage() {
           <Card>
             <CardContent className="p-4">
               <ul className="space-y-4">
-                {progressData.recentActivities.map((activity) => (
+                {progressData.recentActivities.map(activity => (
                   <li key={activity.id} className="flex items-start">
                     <div className="flex-shrink-0 h-4 w-4 rounded-full bg-blue-500 mt-1"></div>
                     <div className="ml-3">
@@ -208,7 +242,7 @@ export default function ProgressPage() {
           <Card>
             <CardContent className="p-4">
               <ul className="space-y-4">
-                {progressData.achievements.map((achievement) => (
+                {progressData.achievements.map(achievement => (
                   <li key={achievement.id} className="flex items-center p-2 border rounded-lg">
                     <div className="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
                       <Trophy className="h-5 w-5" />

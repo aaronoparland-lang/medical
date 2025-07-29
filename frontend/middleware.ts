@@ -29,8 +29,10 @@ export default withAuth(
     callbacks: {
       authorized: ({ req, token }) => {
         // Public routes that don't require authentication
-        if (req.nextUrl.pathname.startsWith('/auth/') ||
-            req.nextUrl.pathname.startsWith('/api/auth/')) {
+        if (
+          req.nextUrl.pathname.startsWith('/auth/') ||
+          req.nextUrl.pathname.startsWith('/api/auth/')
+        ) {
           return true;
         }
 
@@ -70,6 +72,7 @@ export const config = {
     '/settings/:path*',
     '/profile/:path*',
     '/notifications/:path*',
+    '/chat/:path*',
     '/auth/:path*',
   ],
 };

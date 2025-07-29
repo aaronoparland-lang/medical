@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useEffect, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
@@ -32,4 +32,4 @@ export function ProtectedRoute({ children, redirectTo = '/auth/login' }: Protect
   }
 
   return <>{children}</>;
-} 
+}

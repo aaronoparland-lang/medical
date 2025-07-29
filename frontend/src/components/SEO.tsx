@@ -21,7 +21,7 @@ export function generateMetadata({
   ogImage = '/images/og-image.jpg',
   ogType = 'website',
   twitterCard = 'summary_large_image',
-  noIndex = false
+  noIndex = false,
 }: SEOProps = {}): Metadata {
   const siteTitle = `${title} | Medical Learning Platform`;
 
@@ -62,7 +62,7 @@ export function SEO({
   ogImage = '/images/og-image.jpg',
   ogType = 'website',
   twitterCard = 'summary_large_image',
-  noIndex = false
+  noIndex = false,
 }: SEOProps = {}) {
   const siteTitle = `${title} | MedTrack Hub`;
 
