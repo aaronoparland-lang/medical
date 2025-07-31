@@ -19,6 +19,10 @@ import { StudySession } from './study-session.entity';
 import { TopicProgress } from './topic-progress.entity';
 import { Flashcard } from './flashcard.entity';
 import { Role } from './role.entity';
+import { LearningPath } from './learning-path.entity';
+import { LearningPathProgress } from './learning-path-progress.entity';
+import { LearningGoal } from './learning-goal.entity';
+import { LearningGoalProgress } from './learning-goal-progress.entity';
 
 // Re-export Role for use in other modules
 export { Role } from './role.entity';
@@ -159,6 +163,18 @@ export class User {
 
   @OneToMany(() => LearningSuggestion, (suggestion) => suggestion.user)
   learning_suggestions: LearningSuggestion[];
+
+  @OneToMany(() => LearningPath, (path) => path.created_by)
+  created_learning_paths: LearningPath[];
+
+  @OneToMany(() => LearningPathProgress, (progress) => progress.user)
+  learning_path_progress: LearningPathProgress[];
+
+  @OneToMany(() => LearningGoal, (goal) => goal.user)
+  learning_goals: LearningGoal[];
+
+  @OneToMany(() => LearningGoalProgress, (progress) => progress.user)
+  learning_goal_progress: LearningGoalProgress[];
 
   @Column({ type: 'jsonb', nullable: true })
   learningHistory: {

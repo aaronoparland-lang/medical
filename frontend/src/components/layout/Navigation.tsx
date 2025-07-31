@@ -15,6 +15,7 @@ import {
   X,
   Bot,
   Zap,
+  Route,
 } from 'lucide-react';
 
 export const Navigation = () => {
@@ -25,6 +26,7 @@ export const Navigation = () => {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
     { name: 'Courses', href: '/courses', icon: BookOpen },
+    { name: 'Learning Paths', href: '/learning-paths', icon: Route },
     { name: 'Rapid Review', href: '/rapid-review', icon: Zap, highlight: true },
     { name: 'AI Tutor', href: '/chat', icon: Bot },
     { name: 'Schedule', href: '/schedule', icon: Calendar },

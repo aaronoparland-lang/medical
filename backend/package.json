@@ -26,12 +26,14 @@
     "test:e2e:watch": "jest --config ./test/jest-e2e.json --watch",
     "typeorm": "typeorm-ts-node-commonjs",
     "migration:generate": "npm run typeorm -- migration:generate -d src/database/typeorm.config.ts",
-    "migration:run": "npx typeorm migration:run",
+    "migration:run": "npx typeorm-ts-node-commonjs migration:run -d src/database/typeorm.config.ts",
     "migration:revert": "npm run typeorm -- migration:revert -d src/database/typeorm.config.ts",
     "schema:sync": "pnpm run typeorm -- schema:sync -d src/database/typeorm.config.ts",
     "schema:drop": "pnpm run typeorm -- schema:drop -d src/database/typeorm.config.ts",
     "health-check": "ts-node scripts/health-check.ts",
-    "setup:admin": "ts-node src/scripts/setup-admin.ts"
+    "setup:admin": "ts-node src/scripts/setup-admin.ts",
+    "seed": "ts-node src/scripts/seed-database.ts",
+    "seed:learning-paths-goals": "ts-node src/scripts/seed-database.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.57.0",

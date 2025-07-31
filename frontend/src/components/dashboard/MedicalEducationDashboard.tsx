@@ -36,8 +36,12 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { AnalyticsDashboard } from '../AnalyticsDashboard';
+import { CourseDiscovery } from '../course/CourseDiscovery';
+import { LearningPathProgressWidget } from './LearningPathProgressWidget';
+import { GoalsProgressWidget } from './GoalsProgressWidget';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/useAuth';
 
 // Define interfaces for type safety
 interface Widget {
@@ -71,6 +75,7 @@ interface DashboardData {
 }
 
 export const MedicalEducationDashboard = () => {
+  const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');
   const [notifications, setNotifications] = useState([]);
@@ -78,8 +83,10 @@ export const MedicalEducationDashboard = () => {
   const [widgets, setWidgets] = useState<Widget[]>([
     { id: 'progress', x: 0, y: 0, w: 2, h: 1, component: 'ProgressChart' },
     { id: 'schedule', x: 2, y: 0, w: 1, h: 1, component: 'StudySchedule' },
-    { id: 'completion', x: 0, y: 1, w: 1, h: 1, component: 'CourseCompletion' },
-    { id: 'deadlines', x: 1, y: 1, w: 2, h: 1, component: 'UpcomingDeadlines' },
+    { id: 'learning-paths', x: 0, y: 1, w: 1, h: 1, component: 'LearningPathProgressWidget' },
+    { id: 'goals', x: 1, y: 1, w: 1, h: 1, component: 'GoalsProgressWidget' },
+    { id: 'completion', x: 2, y: 1, w: 1, h: 1, component: 'CourseCompletion' },
+    { id: 'deadlines', x: 0, y: 2, w: 3, h: 1, component: 'UpcomingDeadlines' },
   ]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -332,6 +339,8 @@ export const MedicalEducationDashboard = () => {
       CourseCompletion,
       UpcomingDeadlines,
       StudySchedule,
+      LearningPathProgressWidget,
+      GoalsProgressWidget,
     };
 
     const Component = components[widget.component];
@@ -590,6 +599,11 @@ export const MedicalEducationDashboard = () => {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Course Discovery Section */}
+          <div className="mt-8">
+            <CourseDiscovery userId={user?.id} />
           </div>
         </main>
       </div>

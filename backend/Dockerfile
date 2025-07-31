@@ -1,36 +1,83 @@
 # backend/Dockerfile
-FROM node:20-alpine AS builder
+FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS builder
 
 WORKDIR /app
 
-# Install pnpm
-RUN npm install -g pnpm
+# Install security updates and required packages
+RUN apk update && apk upgrade && \
+    apk add --no-cache dumb-init && \
+    rm -rf /var/cache/apk/*
 
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
+# Install pnpm with specific version for security
+RUN npm install -g pnpm@9.12.3
+
+# Create non-root user for build process
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nextjs -u 1001
+
+# Copy package files with proper ownership
+COPY --chown=nextjs:nodejs package.json pnpm-lock.yaml ./
 
 # Install dependencies
 RUN pnpm install --frozen-lockfile
 
-# Copy source code
-COPY . .
+# Copy source code with proper ownership
+COPY --chown=nextjs:nodejs . .
 
 # Build the application
 RUN pnpm run build
 
-FROM node:20-alpine AS runner
+# Production stage
+FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS runner
+
 WORKDIR /app
 
-# Install pnpm
-RUN npm install -g pnpm
+# Install security updates and essential runtime dependencies
+RUN apk update && apk upgrade && \
+    apk add --no-cache \
+    dumb-init \
+    curl \
+    tini && \
+    rm -rf /var/cache/apk/*
 
-ENV NODE_ENV=production
+# Install pnpm with specific version
+RUN npm install -g pnpm@9.12.3
 
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/pnpm-lock.yaml ./pnpm-lock.yaml
+# Create non-root user for production
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nextjs -u 1001
 
-RUN pnpm install --frozen-lockfile --prod
+# Set production environment
+ENV NODE_ENV=production \
+    PORT=3002 \
+    HOSTNAME="0.0.0.0"
 
+# Copy built application with proper ownership
+COPY --from=builder --chown=nextjs:nodejs /app/dist ./dist
+COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=nextjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
+
+# Install only production dependencies
+RUN pnpm install --frozen-lockfile --prod && \
+    pnpm store prune && \
+    rm -rf ~/.npm ~/.pnpm-store
+
+# Create necessary directories with proper permissions
+RUN mkdir -p /app/logs && \
+    chown -R nextjs:nodejs /app/logs
+
+# Switch to non-root user
+USER nextjs
+
+# Add health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD curl -f http://localhost:${PORT}/api/health || exit 1
+
+# Expose the port
 EXPOSE 3002
+
+# Use tini as init system for proper signal handling
+ENTRYPOINT ["tini", "--"]
+
+# Start the application
 CMD ["node", "dist/main.js"]

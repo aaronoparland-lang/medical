@@ -118,14 +118,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-radius-md hover:bg-muted transition-colors"
+            className="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             aria-label="Toggle theme"
             title="Toggle theme"
           >
             {theme === 'dark' ? (
-              <Sun className="h-5 w-5 text-chart-1" />
+              <Sun className="h-5 w-5 text-yellow-500 dark:text-yellow-400" />
             ) : (
-              <Moon className="h-5 w-5 text-muted-foreground" />
+              <Moon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             )}
           </button>
 
@@ -134,14 +134,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             <button
               type="button"
               onClick={() => setNotificationsOpen(!notificationsOpen)}
-              className="notifications-button relative p-2 rounded-radius-md hover:bg-muted transition-colors"
+              className="notifications-button relative p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               title="Toggle notifications"
               aria-label="Toggle notifications"
               aria-expanded={notificationsOpen ? 'true' : 'false'}
             >
-              <Bell className="h-5 w-5 text-foreground" />
+              <Bell className="h-5 w-5 text-gray-600 dark:text-gray-300" />
               <span
-                className="absolute -top-1 -right-1 h-3 w-3 bg-destructive rounded-full"
+                className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"
                 aria-live="polite"
                 aria-label={`${notifications.filter(n => n.unread).length} unread notifications`}
               ></span>

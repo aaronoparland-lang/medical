@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/button';
 import useRequireAuth from '@/hooks/useRequireAuth';
 import { ArrowLeft, Download, File, Share, Trash } from 'lucide-react';
 import materialService from '@/services/materialService';

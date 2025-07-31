@@ -95,6 +95,25 @@ export class CoursesController {
     return await this.coursesService.findAll(filters);
   }
 
+  @Get('featured')
+  @ApiOperation({ summary: 'Get featured courses' })
+  @ApiQuery({ name: 'limit', required: false, description: 'Number of courses to return (default: 10)' })
+  async getFeaturedCourses(@Query('limit') limit?: number) {
+    return await this.coursesService.getFeaturedCourses(limit);
+  }
+
+  @Get('recommended')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get recommended courses for current user' })
+  @ApiQuery({ name: 'limit', required: false, description: 'Number of courses to return (default: 10)' })
+  async getRecommendedCourses(
+    @Request() req: ExpressRequest & { user: any },
+    @Query('limit') limit?: number,
+  ) {
+    return await this.coursesService.getRecommendedCourses(req.user.id, limit);
+  }
+
   @Get('my-courses')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()

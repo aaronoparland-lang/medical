@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Temporarily disable standalone output for testing
-  // output: 'standalone',
+  // Enable standalone output for Docker builds
+  output: 'standalone',
 
   // Disable experimental features that cause HMR issues
   experimental: {

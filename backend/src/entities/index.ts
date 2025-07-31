@@ -8,3 +8,8 @@ export * from './quiz-question.entity';
 export * from './unit.entity';
 export * from './user-response.entity';
 export * from './clinical-case.entity';
+export * from './learning-path.entity';
+export * from './learning-path-progress.entity';
+export * from './learning-path-milestone.entity';
+export * from './learning-goal.entity';
+export * from './learning-goal-progress.entity';

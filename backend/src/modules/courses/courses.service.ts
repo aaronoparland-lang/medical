@@ -290,7 +290,7 @@ export class CoursesService {
     // Check if course exists and is published
     const course = await this.courseRepository.findOne({
       where: { id: courseId, status: CourseStatus.PUBLISHED },
-      relations: ['units'],
+      relations: ['units', 'prerequisite_courses'],
     });
 
     if (!course) {
@@ -307,6 +307,9 @@ export class CoursesService {
     if (existingEnrollment) {
       throw new BadRequestException('User is already enrolled in this course');
     }
+
+    // Check prerequisites
+    await this.checkPrerequisites(course, userId);
 
     // Create enrollment
     const enrollment = this.enrollmentRepository.create({
@@ -393,5 +396,83 @@ export class CoursesService {
         completed_at: new Date(),
       }),
     });
+  }
+
+  async getFeaturedCourses(limit = 10) {
+    return await this.courseRepository.find({
+      where: {
+        status: CourseStatus.PUBLISHED,
+        is_featured: true
+      },
+      relations: ['instructor', 'category'],
+      order: { rating: 'DESC', enrollment_count: 'DESC' },
+      take: limit,
+    });
+  }
+
+  async getRecommendedCourses(userId: string, limit = 10) {
+    // Get user's enrolled courses to understand their interests
+    const userEnrollments = await this.enrollmentRepository.find({
+      where: { user_id: userId },
+      relations: ['course', 'course.category'],
+    });
+
+    const enrolledCategoryIds = userEnrollments
+      .map(e => e.course.category?.id)
+      .filter(Boolean);
+
+    const enrolledCourseIds = userEnrollments.map(e => e.course.id);
+
+    // Find courses in similar categories that user hasn't enrolled in
+    const queryBuilder = this.courseRepository
+      .createQueryBuilder('course')
+      .leftJoinAndSelect('course.instructor', 'instructor')
+      .leftJoinAndSelect('course.category', 'category')
+      .where('course.status = :status', { status: CourseStatus.PUBLISHED })
+      .andWhere('course.id NOT IN (:...enrolledIds)', {
+        enrolledIds: enrolledCourseIds.length > 0 ? enrolledCourseIds : ['']
+      });
+
+    if (enrolledCategoryIds.length > 0) {
+      queryBuilder.andWhere('course.category_id IN (:...categoryIds)', {
+        categoryIds: enrolledCategoryIds
+      });
+    }
+
+    return await queryBuilder
+      .orderBy('course.rating', 'DESC')
+      .addOrderBy('course.enrollment_count', 'DESC')
+      .take(limit)
+      .getMany();
+  }
+
+  private async checkPrerequisites(course: Course, userId: string): Promise<void> {
+    if (!course.prerequisites) {
+      return;
+    }
+
+    // Check course prerequisites
+    if (course.prerequisites.course_ids && course.prerequisites.course_ids.length > 0) {
+      const completedCourses = await this.enrollmentRepository.find({
+        where: {
+          user_id: userId,
+          status: EnrollmentStatus.COMPLETED,
+        },
+        relations: ['course'],
+      });
+
+      const completedCourseIds = completedCourses.map(e => e.course_id);
+      const missingPrerequisites = course.prerequisites.course_ids.filter(
+        id => !completedCourseIds.includes(id)
+      );
+
+      if (missingPrerequisites.length > 0) {
+        const prerequisiteCourses = await this.courseRepository.findByIds(missingPrerequisites);
+
+        throw new BadRequestException(
+          `Prerequisites not met. Please complete: ${prerequisiteCourses.map(c => c.title).join(', ')}`
+        );
+      }
+    }
   }
 }

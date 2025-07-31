@@ -27,6 +27,8 @@ import { CPDModule } from './modules/cpd/cpd.module';
 import { AIModule } from './modules/ai/ai.module';
 import { WeeklyDigestModule } from './modules/digest/weekly-digest.module';
 import { RolesModule } from './modules/roles/roles.module';
+import { LearningPathsModule } from './modules/learning-paths/learning-paths.module';
+import { LearningGoalsModule } from './modules/learning-goals/learning-goals.module';
 // import { FeaturesModule } from './modules/features/features.module'; // Disabled due to AI dependency
 
 @Module({
@@ -75,6 +77,8 @@ import { RolesModule } from './modules/roles/roles.module';
     AIModule,
     // WeeklyDigestModule,
     RolesModule,
+    LearningPathsModule,
+    LearningGoalsModule,
     // FeaturesModule,
   ],
   controllers: [AppController],

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { PrerequisitesChecker } from './PrerequisitesChecker';
+import { useParams } from 'next/navigation';
 import {
   BookOpen,
   ChevronRight,
@@ -35,6 +37,9 @@ import {
 } from 'lucide-react';
 
 export const EducationalCourseLayout = () => {
+  const params = useParams();
+  const courseId = params?.courseId as string;
+
   const [currentChapter, setCurrentChapter] = useState(0);
   const [currentLesson, setCurrentLesson] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -50,6 +55,8 @@ export const EducationalCourseLayout = () => {
   const [offlineMode, setOfflineMode] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [highlightedText, setHighlightedText] = useState(new Set());
+  const [showPrerequisites, setShowPrerequisites] = useState(true);
+  const [prerequisitesMet, setPrerequisitesMet] = useState(false);
   const videoRef = useRef(null);
   const notesRef = useRef(null);
 
@@ -721,6 +728,17 @@ export const EducationalCourseLayout = () => {
         <main className="flex-1 p-6">
           <Breadcrumb />
           <ProgressBar />
+
+          {/* Prerequisites Checker */}
+          {showPrerequisites && courseId && (
+            <div className="mb-6">
+              <PrerequisitesChecker
+                courseId={courseId}
+                onPrerequisitesMet={setPrerequisitesMet}
+              />
+            </div>
+          )}
+
           <ContentRenderer />
 
           {showNotes && <NotesPanel />}

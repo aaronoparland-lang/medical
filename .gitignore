@@ -129,7 +129,7 @@ desktop.ini
 # 📦 Package manager files
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
+# pnpm-lock.yaml - Keep this for reproducible builds
 .pnpm-store/
 
 # 🐳 Docker

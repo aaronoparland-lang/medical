@@ -74,8 +74,8 @@ Dockerfile*
 docker-compose*
 .dockerignore
 
-# Scripts
-scripts
+# Scripts (commented out to include scripts directory)
+# scripts
 
 # Jupyter Notebook
 .ipynb_checkpoints
