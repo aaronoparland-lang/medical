@@ -4,15 +4,14 @@
  * This file contains tests for the authentication module.
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { signIn, signOut } from 'next-auth/react';
 import mockApiService from '../services/mockApiService';
 
 // Mock next-auth
-vi.mock('next-auth/react', () => ({
-  signIn: vi.fn(),
-  signOut: vi.fn(),
-  useSession: vi.fn(() => ({
+jest.mock('next-auth/react', () => ({
+  signIn: jest.fn(),
+  signOut: jest.fn(),
+  useSession: jest.fn(() => ({
     data: {
       user: {
         id: 'test-user-id',
@@ -28,7 +27,7 @@ vi.mock('next-auth/react', () => ({
 
 describe('Authentication Module', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    jest.clearAllMocks();
   });
 
   describe('Login Functionality', () => {
