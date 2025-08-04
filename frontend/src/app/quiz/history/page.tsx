@@ -7,7 +7,7 @@ import { apiService } from '@/services/api';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { toast } from 'sonner';
 import { Calendar, Clock, Award, BarChart } from 'lucide-react';
 

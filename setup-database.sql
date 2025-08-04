@@ -1,8 +1,11 @@
 -- Setup script for MedTrack Hub database
 -- Run this as the postgres superuser
+--
+-- SECURITY NOTE: Replace 'your_secure_password' with a strong password
+-- and store it securely in your environment variables
 
 -- Create the medical user
-CREATE USER medical WITH PASSWORD 'AU110s/6081/2021MT';
+CREATE USER medical WITH PASSWORD 'your_secure_password';
 
 -- Create the database
 CREATE DATABASE medical_tracker OWNER medical;

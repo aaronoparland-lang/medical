@@ -282,7 +282,8 @@ export class FeedbackService {
   private async analyzeDifficulty(userId: string, question: Question): Promise<any> {
     // Get user's recent performance
     const recentAnswers = await this.answerRepository.find({
-      where: { user_id: userId },
+      where: { attempt: { user_id: userId } },
+      relations: ['attempt'],
       order: { created_at: 'DESC' },
       take: 20,
     });

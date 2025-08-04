@@ -40,7 +40,7 @@ const clinicalCases = [
       sections: [
         {
           id: 'history',
-          type: 'history',
+          type: 'history' as const,
           title: 'History Taking',
           content: '<p>You are evaluating a 55-year-old male who presents with chest pain. Begin by taking a focused history.</p><p><strong>Chief Complaint:</strong> "I have crushing chest pain that started 2 hours ago."</p>',
           order: 1,
@@ -49,7 +49,7 @@ const clinicalCases = [
         },
         {
           id: 'physical_exam',
-          type: 'physical_exam',
+          type: 'physical_exam' as const,
           title: 'Physical Examination',
           content: '<p>Perform a focused cardiovascular and pulmonary examination.</p><p><strong>General:</strong> Patient appears uncomfortable, diaphoretic</p><p><strong>Cardiovascular:</strong> Regular rate and rhythm, no murmurs, rubs, or gallops</p><p><strong>Pulmonary:</strong> Clear to auscultation bilaterally</p>',
           order: 2,
@@ -59,7 +59,7 @@ const clinicalCases = [
         },
         {
           id: 'diagnostics',
-          type: 'diagnostics',
+          type: 'diagnostics' as const,
           title: 'Diagnostic Workup',
           content: '<p>Order appropriate diagnostic tests based on your clinical assessment.</p>',
           order: 3,
@@ -69,7 +69,7 @@ const clinicalCases = [
         },
         {
           id: 'treatment',
-          type: 'treatment',
+          type: 'treatment' as const,
           title: 'Treatment Plan',
           content: '<p>Based on your findings, develop an appropriate treatment plan.</p>',
           order: 4,
@@ -107,7 +107,7 @@ const clinicalCases = [
               points: 3
             }
           ],
-          type: 'single_choice',
+          type: 'single_choice' as const,
           required: true
         },
         {
@@ -121,7 +121,7 @@ const clinicalCases = [
               is_correct: true,
               feedback: 'Correct! ECG should be obtained within 10 minutes of presentation for chest pain.',
               points: 15,
-              consequences: ['ECG shows ST-elevation in leads II, III, aVF suggesting inferior STEMI']
+              consequences: 'ECG shows ST-elevation in leads II, III, aVF suggesting inferior STEMI'
             },
             {
               id: 'chest_xray',
@@ -138,25 +138,43 @@ const clinicalCases = [
               points: 10
             }
           ],
-          type: 'single_choice',
+          type: 'single_choice' as const,
           required: true
         }
       ]
     },
     diagnostic_criteria: {
-      primary_diagnosis: 'ST-Elevation Myocardial Infarction (STEMI)',
+      final_diagnosis: 'ST-Elevation Myocardial Infarction (STEMI)',
       differential_diagnoses: [
-        'Unstable angina',
-        'Non-STEMI',
-        'Aortic dissection',
-        'Pulmonary embolism',
-        'Pericarditis'
+        {
+          diagnosis: 'Unstable angina',
+          probability: 0.2,
+          supporting_evidence: ['Chest pain', 'Risk factors'],
+          contradicting_evidence: ['ST-elevation on ECG']
+        },
+        {
+          diagnosis: 'Non-STEMI',
+          probability: 0.15,
+          supporting_evidence: ['Chest pain', 'Cardiac biomarkers'],
+          contradicting_evidence: ['ST-elevation on ECG']
+        },
+        {
+          diagnosis: 'Aortic dissection',
+          probability: 0.05,
+          supporting_evidence: ['Chest pain'],
+          contradicting_evidence: ['ECG changes', 'No back pain']
+        }
       ],
       key_findings: [
         'ST-elevation on ECG',
         'Typical chest pain presentation',
         'Risk factors present',
         'Elevated cardiac biomarkers'
+      ],
+      red_flags: [
+        'Ongoing chest pain',
+        'Hemodynamic instability',
+        'Arrhythmias'
       ]
     }
   },
@@ -195,7 +213,7 @@ const clinicalCases = [
       sections: [
         {
           id: 'history',
-          type: 'history',
+          type: 'history' as const,
           title: 'History and Review of Systems',
           content: '<p>Gather history from parents about the child\'s symptoms and recent exposures.</p>',
           order: 1,
@@ -204,7 +222,7 @@ const clinicalCases = [
         },
         {
           id: 'physical_exam',
-          type: 'physical_exam',
+          type: 'physical_exam' as const,
           title: 'Physical Examination',
           content: '<p>Perform a gentle, systematic examination of the child.</p><p><strong>General:</strong> Alert, interactive child, appears mildly ill</p><p><strong>HEENT:</strong> Conjunctival injection, strawberry tongue</p><p><strong>Skin:</strong> Erythematous maculopapular rash on face, trunk, and extremities</p>',
           order: 2,
@@ -213,7 +231,7 @@ const clinicalCases = [
         },
         {
           id: 'diagnosis',
-          type: 'diagnostics',
+          type: 'diagnostics' as const,
           title: 'Clinical Diagnosis',
           content: '<p>Based on your clinical findings, what is your diagnosis?</p>',
           order: 3,
@@ -222,7 +240,7 @@ const clinicalCases = [
         },
         {
           id: 'treatment',
-          type: 'treatment',
+          type: 'treatment' as const,
           title: 'Management Plan',
           content: '<p>Develop an appropriate treatment and follow-up plan.</p>',
           order: 4,
@@ -258,7 +276,7 @@ const clinicalCases = [
               points: 2
             }
           ],
-          type: 'single_choice',
+          type: 'single_choice' as const,
           required: true
         }
       ]
@@ -280,9 +298,13 @@ export async function seedClinicalCases(dataSource: DataSource) {
   if (!instructor) {
     instructor = userRepository.create({
       email: 'instructor@medtrack.com',
+      username: 'dr.sarah.johnson',
       name: 'Dr. Sarah Johnson',
+      first_name: 'Sarah',
+      last_name: 'Johnson',
+      password_hash: 'temp_hash', // This should be properly hashed in real implementation
       role: UserRole.TEACHER,
-      is_verified: true,
+      email_verified: true,
     });
     instructor = await userRepository.save(instructor);
     console.log('✅ Created instructor user for clinical cases');
@@ -302,7 +324,7 @@ export async function seedClinicalCases(dataSource: DataSource) {
         status: CaseStatus.PUBLISHED,
       });
 
-      const savedCase = await clinicalCaseRepository.save(clinicalCase);
+      const savedCase = await clinicalCaseRepository.save(clinicalCase) as ClinicalCase;
       createdCases.push(savedCase);
       console.log(`✅ Created clinical case: ${savedCase.title}`);
     } else {

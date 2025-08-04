@@ -40,7 +40,7 @@ import { CourseDiscovery } from '../course/CourseDiscovery';
 import { LearningPathProgressWidget } from './LearningPathProgressWidget';
 import { GoalsProgressWidget } from './GoalsProgressWidget';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 
 // Define interfaces for type safety

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { LearningPathProgress, LearningPathProgressStatus } from '../../entities/learning-path-progress.entity';
 import { LearningPath } from '../../entities/learning-path.entity';
-import { LearningPathMilestone } from '../../entities/learning-path-milestone.entity';
+import { LearningPathMilestone, MilestoneStatus } from '../../entities/learning-path-milestone.entity';
 import { User } from '../../entities/user.entity';
 
 export interface StartLearningPathDto {
@@ -331,7 +331,7 @@ export class LearningPathProgressService {
 
   private async checkMilestoneAchievements(progress: LearningPathProgress): Promise<void> {
     const milestones = await this.milestoneRepository.find({
-      where: { learning_path_id: progress.learning_path_id, status: 'active' },
+      where: { learning_path_id: progress.learning_path_id, status: MilestoneStatus.ACTIVE },
     });
 
     for (const milestone of milestones) {

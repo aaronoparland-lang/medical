@@ -32,10 +32,13 @@ export interface CreateLearningGoalDto {
     time_bound: string;
   };
   milestones?: {
+    id?: string;
     title: string;
     description: string;
     target_date: Date;
     target_value: number;
+    completed?: boolean;
+    completed_at?: Date;
     order: number;
   }[];
   reminder_settings?: {
@@ -261,14 +264,43 @@ export class LearningGoalsService {
 
     // Update milestone completion if provided
     if (updateDto.milestones) {
-      goal.milestones = updateDto.milestones.map(milestone => ({
+      goal.milestones = updateDto.milestones.map((milestone, index) => ({
         ...milestone,
-        id: milestone.id || `milestone_${Date.now()}_${Math.random()}`,
+        id: milestone.id || `milestone_${Date.now()}_${index}`,
+        completed: milestone.completed || false,
+        completed_at: milestone.completed && !milestone.completed_at ? new Date() : milestone.completed_at,
       }));
     }
 
     Object.assign(goal, updateDto);
     return await this.goalRepository.save(goal);
+  }
+
+  async updateMilestone(
+    goalId: string,
+    milestoneId: string,
+    userId: string,
+    updateData: { completed?: boolean; completed_at?: Date }
+  ): Promise<LearningGoal> {
+    const goal = await this.findOne(goalId, userId);
+
+    if (!goal.milestones) {
+      throw new NotFoundException('Goal has no milestones');
+    }
+
+    const milestoneIndex = goal.milestones.findIndex(m => m.id === milestoneId);
+    if (milestoneIndex === -1) {
+      throw new NotFoundException('Milestone not found');
+    }
+
+    // Update the specific milestone
+    goal.milestones[milestoneIndex] = {
+      ...goal.milestones[milestoneIndex],
+      ...updateData,
+      completed_at: updateData.completed ? (updateData.completed_at || new Date()) : undefined,
+    };
+
+    return this.goalRepository.save(goal);
   }
 
   async remove(id: string, userId: string): Promise<void> {
@@ -523,9 +555,9 @@ export class LearningGoalsService {
   private generateRelevantSuggestion(goalData: Partial<CreateLearningGoalDto>): string {
     const category = goalData.category;
     const suggestions = {
-      [GoalCategory.USMLE_STEP1]: "Aligns with USMLE Step 1 preparation timeline",
-      [GoalCategory.CLINICAL_SKILLS]: "Supports clinical competency development",
-      [GoalCategory.SPECIALTY_PREP]: "Relevant to your chosen medical specialty",
+      [GoalCategory.ASSESSMENT_SCORE]: "Aligns with assessment preparation timeline",
+      [GoalCategory.SKILL_MASTERY]: "Supports clinical competency development",
+      [GoalCategory.CUSTOM]: "Relevant to your chosen medical specialty",
     };
     
     return suggestions[category as GoalCategory] || "Ensure this goal supports your broader medical education objectives";

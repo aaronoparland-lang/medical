@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Upload, X, File, Check } from 'lucide-react';
 import materialService from '@/services/materialService';
@@ -337,7 +337,7 @@ export default function FileUpload({
           {/* Upload Button */}
           <div className="flex justify-end">
             <Button
-              variant="primary"
+              variant="default"
               onClick={handleUpload}
               disabled={!file || isUploading || !title.trim()}
               isLoading={isUploading}

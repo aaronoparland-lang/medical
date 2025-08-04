@@ -1,7 +1,4 @@
-import { Material } from '@/types/material';
-import { api } from './api';
-import { mockApiService } from './mockApiService';
-import { ApiError } from '@/types/api';
+import { apiService } from './api';
 
 export interface Material {
   id: string;
@@ -14,46 +11,60 @@ export interface Material {
   url?: string;
 }
 
+// Mock data for development
+const mockMaterials: Material[] = [
+  {
+    id: '1',
+    title: 'Anatomy Fundamentals',
+    description: 'Basic anatomy concepts and structures',
+    type: 'PDF',
+    author: 'Dr. Smith',
+    uploadDate: '2024-01-15',
+    size: '2.5 MB',
+    url: '/materials/anatomy-fundamentals.pdf'
+  },
+  {
+    id: '2',
+    title: 'Pharmacology Basics',
+    description: 'Introduction to pharmacological principles',
+    type: 'Video',
+    author: 'Dr. Johnson',
+    uploadDate: '2024-01-20',
+    size: '150 MB',
+    url: '/materials/pharmacology-basics.mp4'
+  }
+];
+
 const materialService = {
   async getMaterials(): Promise<Material[]> {
     try {
-      const response = await api.get('/materials');
+      const response = await apiService.get('/materials');
       return response.data;
     } catch (error) {
       console.warn('Error fetching materials from API, using mock data:', error);
-      try {
-        // Fallback to mock API
-        return await mockApiService.getMaterials();
-      } catch (mockError) {
-        console.error('Error fetching materials from mock API:', mockError);
-        throw new ApiError({
-          code: 'MATERIALS_FETCH_ERROR',
-          message: mockError instanceof Error ? mockError.message : 'Failed to fetch materials',
-          status: 500,
-        });
-      }
+      // Return mock data as fallback
+      return mockMaterials;
     }
   },
 
   async getMaterialById(id: string): Promise<Material> {
     try {
-      const response = await api.get(`/materials/${id}`);
+      const response = await apiService.get(`/materials/${id}`);
       return response.data;
     } catch (error) {
       console.warn('Error fetching material by ID from API, using mock data:', error);
-      try {
-        // Fallback to mock API
-        return await mockApiService.getMaterialById(id);
-      } catch (mockError) {
-        console.error('Error fetching material by ID from mock API:', mockError);
-        throw mockError;
+      // Return mock data as fallback
+      const material = mockMaterials.find(m => m.id === id);
+      if (material) {
+        return material;
       }
+      throw new Error(`Material with id ${id} not found`);
     }
   },
 
   async uploadMaterial(formData: FormData): Promise<Material> {
     try {
-      const response = await api.post('/materials/upload', formData, {
+      const response = await apiService.post('/materials/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -61,53 +72,43 @@ const materialService = {
       return response.data;
     } catch (error) {
       console.warn('Error uploading material to API, using mock data:', error);
-      try {
-        // Fallback to mock API
-        // Extract data from FormData
-        const title = formData.get('title') as string;
-        const description = formData.get('description') as string;
-        const file = formData.get('file') as File;
-        const type = file.name.split('.').pop() || 'unknown';
+      // Create mock material from form data
+      const title = formData.get('title') as string || 'Untitled';
+      const description = formData.get('description') as string || '';
+      const file = formData.get('file') as File;
+      const type = file?.name.split('.').pop() || 'unknown';
 
-        return await mockApiService.createMaterial({
-          title,
-          description,
-          type,
-          author: 'Current User',
-        });
-      } catch (mockError) {
-        console.error('Error uploading material to mock API:', mockError);
-        throw new ApiError({
-          code: 'MATERIAL_UPLOAD_ERROR',
-          message: mockError instanceof Error ? mockError.message : 'Failed to upload material',
-          status: 500,
-        });
-      }
+      const newMaterial: Material = {
+        id: Date.now().toString(),
+        title,
+        description,
+        type,
+        author: 'Current User',
+        uploadDate: new Date().toISOString().split('T')[0],
+        size: file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : 'Unknown',
+        url: `/materials/${title.toLowerCase().replace(/\s+/g, '-')}.${type}`
+      };
+
+      return newMaterial;
     }
   },
 
   async deleteMaterial(id: string): Promise<void> {
     try {
-      await api.delete(`/materials/${id}`);
+      await apiService.delete(`/materials/${id}`);
     } catch (error) {
-      console.warn('Error deleting material from API, using mock data:', error);
-      try {
-        // Fallback to mock API
-        await mockApiService.deleteMaterial(id);
-      } catch (mockError) {
-        console.error('Error deleting material from mock API:', mockError);
-        throw mockError;
-      }
+      console.warn('Error deleting material from API:', error);
+      // Mock deletion - just log it
+      console.log('Mock delete material:', id);
     }
   },
 
   async shareMaterial(id: string, userIds: string[]): Promise<void> {
     try {
-      await api.post('/materials/share', { materialId: id, userIds });
+      await apiService.post('/materials/share', { materialId: id, userIds });
     } catch (error) {
-      console.warn('Error sharing material via API, using mock data:', error);
-      // Mock API doesn't have a share endpoint, so we'll just simulate success
-      await new Promise(resolve => setTimeout(resolve, 500));
+      console.warn('Error sharing material via API:', error);
+      // Mock sharing - just log it
       console.log('Mock share material:', { id, userIds });
     }
   },

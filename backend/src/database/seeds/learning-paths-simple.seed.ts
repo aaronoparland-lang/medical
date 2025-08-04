@@ -6,7 +6,7 @@ export async function seedLearningPathsSimple(dataSource: DataSource) {
   try {
     // Create a system user if it doesn't exist
     await dataSource.query(`
-      INSERT INTO users (id, email, username, name, first_name, last_name, password_hash, role, email_verified, created_at, updated_at)
+      INSERT INTO users (id, email, username, name, first_name, last_name, password_hash, role, email_verified, "createdAt", "updatedAt")
       VALUES (
         gen_random_uuid(),
         'system@medlearn.com',

@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../../../auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth-config';
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001';
+const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3002';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { courseId: string } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
-    
+
     if (!session?.accessToken) {
       return NextResponse.json(
         { error: 'Authentication required' },
@@ -18,7 +18,8 @@ export async function GET(
       );
     }
 
-    const { courseId } = params;
+    const resolvedParams = await params;
+    const { courseId } = resolvedParams;
 
     const response = await fetch(`${BACKEND_URL}/courses/${courseId}`, {
       method: 'GET',

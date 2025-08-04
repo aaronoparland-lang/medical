@@ -1,10 +1,9 @@
 import axios from 'axios';
-import { format } from 'date-fns';
 
 const BACKEND_URL = 'http://localhost:3002';
 const FRONTEND_URL = 'http://localhost:3000';
 const CURRENT_USER = 'Pkowech';
-const CURRENT_DATE = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
+const CURRENT_DATE = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
 async function checkHealth() {
   console.log(`Health Check Started at ${CURRENT_DATE} by ${CURRENT_USER}\n`);

@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../../auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth-config';
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001';
+const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3002';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { caseId: string } }
+  { params }: { params: Promise<{ caseId: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
-    const { caseId } = params;
+    const resolvedParams = await params;
+    const { caseId } = resolvedParams;
 
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
@@ -46,7 +47,7 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { caseId: string } }
+  { params }: { params: Promise<{ caseId: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -58,7 +59,8 @@ export async function PATCH(
       );
     }
 
-    const { caseId } = params;
+    const resolvedParams = await params;
+    const { caseId } = resolvedParams;
     const body = await request.json();
 
     const response = await fetch(`${BACKEND_URL}/clinical-cases/${caseId}`, {
@@ -91,7 +93,7 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { caseId: string } }
+  { params }: { params: Promise<{ caseId: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -103,7 +105,8 @@ export async function DELETE(
       );
     }
 
-    const { caseId } = params;
+    const resolvedParams = await params;
+    const { caseId } = resolvedParams;
 
     const response = await fetch(`${BACKEND_URL}/clinical-cases/${caseId}`, {
       method: 'DELETE',

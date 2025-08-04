@@ -21,34 +21,9 @@ import {
   Shield,
 } from 'lucide-react';
 import { NavigationItemComponent } from './NavigationItem';
+import { SidebarProps, NavigationItem } from '@/types/navigation';
 
-interface NavigationItem {
-  id: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  href: string;
-  badge?: string | number;
-  children?: NavigationItem[];
-}
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  role: string;
-  isAuthenticated: boolean;
-}
-
-interface AppSidebarProps {
-  sidebarOpen: boolean;
-  sidebarCollapsed: boolean;
-  setSidebarOpen: (open: boolean) => void;
-  theme: string;
-  user: User;
-}
-
-export const AppSidebar: React.FC<AppSidebarProps> = ({
+export const AppSidebar: React.FC<SidebarProps> = ({
   sidebarOpen,
   sidebarCollapsed,
   setSidebarOpen,

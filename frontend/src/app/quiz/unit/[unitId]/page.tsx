@@ -2,14 +2,22 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-export default function UnitQuizPage({ params }) {
-  const { unitId } = params;
+export default function UnitQuizPage({ params }: { params: Promise<{ unitId: string }> }) {
+  const [unitId, setUnitId] = useState<string>('');
   const [quiz, setQuiz] = useState(null);
   const [eligible, setEligible] = useState(false);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
 
   useEffect(() => {
+    params.then(resolvedParams => {
+      setUnitId(resolvedParams.unitId);
+    });
+  }, [params]);
+
+  useEffect(() => {
+    if (!unitId) return;
+
     fetch(`/api/quiz/unit/${unitId}/eligibility`)
       .then(res => res.json())
       .then(data => setEligible(data.eligible));

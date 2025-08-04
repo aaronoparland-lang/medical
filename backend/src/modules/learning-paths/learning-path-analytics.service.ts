@@ -1,12 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { LearningPath } from '../../entities/learning-path.entity';
-import { LearningPathProgress } from '../../entities/learning-path-progress.entity';
+import { LearningPath, LearningPathStatus } from '../../entities/learning-path.entity';
+import { LearningPathProgress, LearningPathProgressStatus } from '../../entities/learning-path-progress.entity';
 import { LearningPathMilestone } from '../../entities/learning-path-milestone.entity';
 import { User } from '../../entities/user.entity';
 
-interface PathAnalytics {
+export interface PathAnalytics {
   path_id: string;
   title: string;
   total_enrollments: number;
@@ -48,7 +48,7 @@ interface PathAnalytics {
   }[];
 }
 
-interface UserInsights {
+export interface UserInsights {
   user_id: string;
   learning_velocity: number;
   preferred_difficulty: string;
@@ -68,7 +68,7 @@ interface UserInsights {
   };
 }
 
-interface SystemAnalytics {
+export interface SystemAnalytics {
   total_paths: number;
   total_enrollments: number;
   overall_completion_rate: number;
@@ -251,13 +251,13 @@ export class LearningPathAnalyticsService {
   async getSystemAnalytics(): Promise<SystemAnalytics> {
     try {
       const totalPaths = await this.pathRepository.count({
-        where: { status: 'published' },
+        where: { status: LearningPathStatus.PUBLISHED },
       });
 
       const totalEnrollments = await this.progressRepository.count();
 
       const completedEnrollments = await this.progressRepository.count({
-        where: { status: 'completed' },
+        where: { status: LearningPathProgressStatus.COMPLETED },
       });
 
       const overallCompletionRate = totalEnrollments > 0 

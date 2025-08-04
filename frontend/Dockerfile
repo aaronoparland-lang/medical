@@ -1,5 +1,5 @@
 # frontend/Dockerfile
-FROM node:20-alpine AS builder
+FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS builder
 
 WORKDIR /app
 
@@ -14,9 +14,10 @@ RUN addgroup -g 1001 -S nodejs && \
 
 # Copy package files with proper ownership
 COPY --chown=nextjs:nodejs package.json ./
+COPY --chown=nextjs:nodejs package-lock.json* ./
 
-# Install dependencies (generate lock file if needed)
-RUN npm install
+# Install dependencies with clean install for reproducible builds
+RUN npm ci --only=production --no-audit --no-fund || npm install --only=production --no-audit --no-fund
 
 # Copy source code with proper ownership
 COPY --chown=nextjs:nodejs . .
@@ -25,7 +26,7 @@ COPY --chown=nextjs:nodejs . .
 RUN npm run build
 
 # Production stage
-FROM node:20-alpine AS runner
+FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS runner
 
 WORKDIR /app
 

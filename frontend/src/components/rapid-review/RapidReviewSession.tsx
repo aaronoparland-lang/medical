@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useRapidReview } from '@/hooks/useRapidReview';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Zap, Target, CheckCircle, XCircle, RotateCcw, Timer } from 'lucide-react';

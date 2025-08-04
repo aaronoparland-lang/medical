@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { useSession } from 'next-auth/react';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ThumbsUp, ThumbsDown, Clock, CheckCircle2 } from 'lucide-react';

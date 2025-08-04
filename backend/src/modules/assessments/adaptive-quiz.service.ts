@@ -190,8 +190,8 @@ export class AdaptiveQuizService {
   private async getUserPerformanceProfile(userId: string): Promise<UserPerformanceProfile> {
     // Get recent answers for ability estimation
     const recentAnswers = await this.answerRepository.find({
-      where: { user_id: userId },
-      relations: ['question'],
+      where: { attempt: { user_id: userId } },
+      relations: ['question', 'attempt'],
       order: { created_at: 'DESC' },
       take: 50,
     });

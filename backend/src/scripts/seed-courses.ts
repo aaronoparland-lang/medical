@@ -201,9 +201,13 @@ export async function seedCourses(dataSource: DataSource) {
   if (!instructor) {
     instructor = userRepository.create({
       email: 'instructor@medtrack.com',
+      username: 'dr.sarah.johnson',
       name: 'Dr. Sarah Johnson',
+      first_name: 'Sarah',
+      last_name: 'Johnson',
+      password_hash: 'temp_hash', // This should be properly hashed in real implementation
       role: UserRole.TEACHER,
-      is_verified: true,
+      email_verified: true,
     });
     instructor = await userRepository.save(instructor);
     console.log('✅ Created instructor user');
@@ -221,7 +225,7 @@ export async function seedCourses(dataSource: DataSource) {
       
       const course = courseRepository.create({
         ...courseData,
-        category_id: category?.id,
+        category: category,
         instructor_id: instructor.id,
         status: CourseStatus.PUBLISHED,
         rating: Math.random() * 2 + 3, // Random rating between 3-5

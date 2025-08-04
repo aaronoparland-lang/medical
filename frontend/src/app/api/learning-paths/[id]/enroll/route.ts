@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001';
+const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3002';
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const body = await request.json();
-    
-    const response = await fetch(`${BACKEND_URL}/learning-paths/${params.id}/enroll`, {
+    const resolvedParams = await params;
+
+    const response = await fetch(`${BACKEND_URL}/learning-paths/${resolvedParams.id}/enroll`, {
       method: 'POST',
       headers: {
         'Authorization': request.headers.get('Authorization') || '',

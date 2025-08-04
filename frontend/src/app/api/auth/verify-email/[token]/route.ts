@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 
-export async function GET(request: Request, { params }: { params: { token: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ token: string }> }) {
   try {
-    const response = await fetch(`http://localhost:3002/v1/security/email/verify/${params.token}`, {
+    const resolvedParams = await params;
+    const response = await fetch(`http://localhost:3002/v1/security/email/verify/${resolvedParams.token}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

@@ -1,27 +1,10 @@
 #!/usr/bin/env ts-node
-import { DataSource } from 'typeorm';
+import { AppDataSource } from '../database/datasource';
 import { config } from 'dotenv';
 import * as path from 'path';
 
 // Load environment variables from .env.production
 config({ path: path.join(__dirname, '../../.env.production') });
-
-const AppDataSource = new DataSource({
-  type: 'postgres',
-  host: process.env.POSTGRES_HOST,
-  port: parseInt(process.env.POSTGRES_PORT || '5432'),
-  username: process.env.POSTGRES_USER,
-  password: process.env.POSTGRES_PASSWORD,
-  database: process.env.POSTGRES_DB,
-  entities: [path.join(__dirname, '..', '**', '*.entity.{ts,js}')],
-  migrations: [
-    path.join(__dirname, '..', 'database', 'migrations', '*.{ts,js}'),
-  ],
-  migrationsTableName: 'migrations',
-  migrationsRun: true,
-  synchronize: false,
-  logging: true,
-});
 
 async function runMigrations() {
   try {

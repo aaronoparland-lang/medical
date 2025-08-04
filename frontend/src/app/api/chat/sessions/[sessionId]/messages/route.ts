@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../../../../auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth-config';
 
-export async function GET(request: NextRequest, { params }: { params: { sessionId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ sessionId: string }> }) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -10,7 +10,8 @@ export async function GET(request: NextRequest, { params }: { params: { sessionI
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { sessionId } = params;
+    const resolvedParams = await params;
+    const { sessionId } = resolvedParams;
 
     // Get the authorization token from the request
     const authHeader = request.headers.get('authorization');

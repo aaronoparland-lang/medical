@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, FindOptionsWhere, In } from 'typeorm';
-import { LearningPath, LearningPathType, LearningPathCategory, LearningPathStatus } from '../../entities/learning-path.entity';
+import { LearningPath, LearningPathType, LearningPathCategory, LearningPathStatus, LearningPathDifficulty } from '../../entities/learning-path.entity';
 import { LearningPathProgress, LearningPathProgressStatus } from '../../entities/learning-path-progress.entity';
 import { LearningPathMilestone } from '../../entities/learning-path-milestone.entity';
 import { User } from '../../entities/user.entity';
@@ -75,6 +75,7 @@ export class LearningPathsService {
 
     const learningPath = this.learningPathRepository.create({
       ...createDto,
+      difficulty: createDto.difficulty as LearningPathDifficulty,
       created_by: user,
       courses,
       assessments,

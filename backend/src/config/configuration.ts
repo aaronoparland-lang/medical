@@ -21,7 +21,7 @@ export default registerAs('app', () => ({
     username: process.env.POSTGRES_USER,
     password: process.env.POSTGRES_PASSWORD,
     database: process.env.POSTGRES_DB,
-    synchronize: process.env.TYPEORM_SYNC === 'true',
+    synchronize: false, // NEVER enable in production
     logging: process.env.TYPEORM_LOGGING === 'true',
     ssl:
       process.env.DATABASE_SSL === 'true'

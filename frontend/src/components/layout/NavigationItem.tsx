@@ -2,15 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-
-interface NavigationItem {
-  id: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  href: string;
-  badge?: string | number;
-  children?: NavigationItem[];
-}
+import { NavigationItem } from '@/types/navigation';
 
 interface NavigationItemProps {
   item: NavigationItem;

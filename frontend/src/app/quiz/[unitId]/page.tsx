@@ -1,16 +1,24 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuiz } from '@/hooks/useQuiz';
 import { useSession } from 'next-auth/react';
 import { Progress } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { WifiOff, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function QuizPage({ params }: { params: { unitId: string } }) {
+export default function QuizPage({ params }: { params: Promise<{ unitId: string }> }) {
   const { data: session } = useSession();
+  const [unitId, setUnitId] = useState<string>('');
+
+  useEffect(() => {
+    params.then(resolvedParams => {
+      setUnitId(resolvedParams.unitId);
+    });
+  }, [params]);
+
   const {
     questions,
     currentState,
@@ -22,7 +30,7 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
     answerQuestion,
     moveToNextQuestion,
     moveToPreviousQuestion,
-  } = useQuiz(params.unitId, session?.user?.id || '');
+  } = useQuiz(unitId, session?.user?.id || '');
 
   useEffect(() => {
     // Register service worker
@@ -31,7 +39,7 @@ export default function QuizPage({ params }: { params: { unitId: string } }) {
     }
   }, []);
 
-  if (isLoading) {
+  if (!unitId || isLoading) {
     return (
       <div className="container mx-auto p-6">
         <div className="animate-pulse space-y-4">

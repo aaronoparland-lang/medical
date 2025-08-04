@@ -5,7 +5,18 @@ export default withAuth(
   function middleware(req) {
     const token = req.nextauth.token;
     const isAuth = !!token;
-    const isAuthPage = req.nextUrl.pathname.startsWith('/auth');
+    const pathname = req.nextUrl.pathname;
+
+    // Check if it's an auth route
+    const isAuthPage = pathname.startsWith('/auth') || pathname.startsWith('/(auth)');
+
+    // Check if it's an app route (protected)
+    const isAppPage = pathname.startsWith('/(app)') ||
+                     pathname.startsWith('/dashboard') ||
+                     pathname.startsWith('/courses') ||
+                     pathname.startsWith('/materials') ||
+                     pathname.startsWith('/profile') ||
+                     pathname.startsWith('/settings');
 
     if (isAuthPage) {
       if (isAuth) {
@@ -14,8 +25,8 @@ export default withAuth(
       return null;
     }
 
-    if (!isAuth) {
-      let from = req.nextUrl.pathname;
+    if (isAppPage && !isAuth) {
+      let from = pathname;
       if (req.nextUrl.search) {
         from += req.nextUrl.search;
       }
@@ -28,28 +39,33 @@ export default withAuth(
   {
     callbacks: {
       authorized: ({ req, token }) => {
+        const pathname = req.nextUrl.pathname;
+
         // Public routes that don't require authentication
         if (
-          req.nextUrl.pathname.startsWith('/auth/') ||
-          req.nextUrl.pathname.startsWith('/api/auth/')
+          pathname.startsWith('/auth/') ||
+          pathname.startsWith('/(auth)/') ||
+          pathname.startsWith('/api/auth/') ||
+          pathname === '/' ||
+          pathname.startsWith('/(marketing)/')
         ) {
           return true;
         }
 
-        // Check if user is authenticated
+        // Check if user is authenticated for protected routes
         if (!token) {
           return false;
         }
 
         // Admin-only routes
-        const adminRoutes = ['/settings/admin', '/users/manage'];
-        if (adminRoutes.some(route => req.nextUrl.pathname.startsWith(route))) {
+        const adminRoutes = ['/settings/admin', '/users/manage', '/(app)/admin'];
+        if (adminRoutes.some(route => pathname.startsWith(route))) {
           return token.role === 'admin';
         }
 
         // Instructor-only routes
-        const instructorRoutes = ['/courses/create', '/courses/edit'];
-        if (instructorRoutes.some(route => req.nextUrl.pathname.startsWith(route))) {
+        const instructorRoutes = ['/courses/create', '/courses/edit', '/(app)/courses/create'];
+        if (instructorRoutes.some(route => pathname.startsWith(route))) {
           return ['admin', 'instructor'].includes(token.role as string);
         }
 
@@ -62,6 +78,11 @@ export default withAuth(
 
 export const config = {
   matcher: [
+    // Protected app routes
+    '/(app)/:path*',
+    // Auth routes
+    '/(auth)/:path*',
+    // Legacy routes that might still exist
     '/dashboard/:path*',
     '/materials/:path*',
     '/courses/:path*',
@@ -73,6 +94,5 @@ export const config = {
     '/profile/:path*',
     '/notifications/:path*',
     '/chat/:path*',
-    '/auth/:path*',
   ],
 };

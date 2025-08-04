@@ -2,13 +2,14 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { LearningPathProgress } from '../../entities/learning-path-progress.entity';
-import { LearningGoal } from '../../entities/learning-goal.entity';
+import { LearningGoal, GoalType, GoalCategory, GoalPriority, GoalStatus } from '../../entities/learning-goal.entity';
 import { Progress } from '../../entities/progress.entity';
 import { AssessmentAttempt } from '../../entities/assessment-attempt.entity';
-import { ClinicalCaseAttempt } from '../../entities/clinical-case-attempt.entity';
+import { CaseAttempt } from '../../entities/case-attempt.entity';
 import { CourseEnrollment } from '../../entities/course-enrollment.entity';
 import { LearningPathProgressService } from './learning-path-progress.service';
 import { LearningGoalsService } from '../learning-goals/learning-goals.service';
+import { ProgressEntryType } from '../../entities/learning-goal-progress.entity';
 
 @Injectable()
 export class LearningPathIntegrationService {
@@ -23,8 +24,8 @@ export class LearningPathIntegrationService {
     private materialProgressRepository: Repository<Progress>,
     @InjectRepository(AssessmentAttempt)
     private assessmentAttemptRepository: Repository<AssessmentAttempt>,
-    @InjectRepository(ClinicalCaseAttempt)
-    private clinicalCaseAttemptRepository: Repository<ClinicalCaseAttempt>,
+    @InjectRepository(CaseAttempt)
+    private clinicalCaseAttemptRepository: Repository<CaseAttempt>,
     @InjectRepository(CourseEnrollment)
     private courseEnrollmentRepository: Repository<CourseEnrollment>,
     private pathProgressService: LearningPathProgressService,
@@ -177,9 +178,9 @@ export class LearningPathIntegrationService {
           await this.goalsService.create({
             title: `Milestone: ${milestone.title}`,
             description: milestone.description,
-            type: 'custom',
-            category: 'learning_path',
-            priority: milestone.is_required ? 'high' : 'medium',
+            type: GoalType.CUSTOM,
+            category: GoalCategory.LEARNING_PATH,
+            priority: milestone.is_required ? GoalPriority.HIGH : GoalPriority.MEDIUM,
             target_criteria: {
               type: 'boolean',
               target_value: true,
@@ -316,7 +317,7 @@ export class LearningPathIntegrationService {
       where: {
         user_id: userId,
         course_id: courseId,
-        status: 'active',
+        status: GoalStatus.ACTIVE,
       },
     });
 
@@ -324,7 +325,7 @@ export class LearningPathIntegrationService {
       if (goal.category === 'course_completion' && progressData.status === 'completed') {
         // Mark goal as completed
         await this.goalsService.update(goal.id, {
-          status: 'completed',
+          status: GoalStatus.COMPLETED,
           progress_percentage: 100,
         }, userId);
       } else if (goal.category === 'study_time' && progressData.time_spent_minutes) {
@@ -333,7 +334,7 @@ export class LearningPathIntegrationService {
         const newValue = currentValue + progressData.time_spent_minutes;
         
         await this.goalsService.addProgressEntry(goal.id, userId, {
-          entry_type: 'automatic',
+          entry_type: ProgressEntryType.AUTOMATIC,
           progress_value: newValue,
           notes: `Course progress update: ${courseId}`,
           metadata: { source: 'course_progress', course_id: courseId },
@@ -353,7 +354,7 @@ export class LearningPathIntegrationService {
     const relatedGoals = await this.goalRepository.find({
       where: {
         user_id: userId,
-        status: 'active',
+        status: GoalStatus.ACTIVE,
       },
     });
 
@@ -362,7 +363,7 @@ export class LearningPathIntegrationService {
         const targetScore = Number(goal.target_criteria.target_value);
         if (attemptData.score >= targetScore) {
           await this.goalsService.addProgressEntry(goal.id, userId, {
-            entry_type: 'automatic',
+            entry_type: ProgressEntryType.AUTOMATIC,
             progress_value: attemptData.score,
             notes: `Assessment completed: ${assessmentId}`,
             metadata: { source: 'assessment_result', assessment_id: assessmentId },
@@ -383,8 +384,8 @@ export class LearningPathIntegrationService {
     const relatedGoals = await this.goalRepository.find({
       where: {
         user_id: userId,
-        category: 'clinical_cases',
-        status: 'active',
+        category: GoalCategory.CLINICAL_CASES,
+        status: GoalStatus.ACTIVE,
       },
     });
 
@@ -394,7 +395,7 @@ export class LearningPathIntegrationService {
         const newValue = currentValue + 1;
         
         await this.goalsService.addProgressEntry(goal.id, userId, {
-          entry_type: 'automatic',
+          entry_type: ProgressEntryType.AUTOMATIC,
           progress_value: newValue,
           notes: `Clinical case completed: ${caseId}`,
           metadata: { source: 'clinical_case_completion', case_id: caseId },

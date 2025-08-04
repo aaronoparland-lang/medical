@@ -16,42 +16,8 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import '@/app/components.css';
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  role: string;
-  isAuthenticated: boolean;
-}
-
-interface Notification {
-  id: string;
-  title: string;
-  message: string;
-  time: string;
-  unread: boolean;
-}
-
-interface AppHeaderProps {
-  sidebarOpen: boolean;
-  setSidebarOpen: (open: boolean) => void;
-  sidebarCollapsed: boolean;
-  setSidebarCollapsed: (collapsed: boolean) => void;
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
-  theme: string;
-  toggleTheme: () => void;
-  notificationsOpen: boolean;
-  setNotificationsOpen: (open: boolean) => void;
-  userMenuOpen: boolean;
-  setUserMenuOpen: (open: boolean) => void;
-  user: User;
-  notifications: Notification[];
-}
-
-export const AppHeader: React.FC<AppHeaderProps> = ({
+import { HeaderProps } from '@/types/navigation';
+export const AppHeader: React.FC<HeaderProps> = ({
   sidebarOpen,
   setSidebarOpen,
   sidebarCollapsed,

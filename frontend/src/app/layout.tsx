@@ -1,8 +1,9 @@
 // app/layout.tsx
 import './globals.css';
 import { ReactNode } from 'react';
-import { ClientLayout } from './ClientLayout';
 import { Providers } from './providers';
+import { Toaster } from 'react-hot-toast';
+import { SyncStatusBanner } from '@/components/SyncStatusBanner';
 
 export const metadata = {
   metadataBase: new URL('http://localhost:3000'),
@@ -61,7 +62,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="en">
       <body>
         <Providers>
-          <ClientLayout>{children}</ClientLayout>
+          <Toaster position="top-right" />
+          <SyncStatusBanner />
+          {children}
         </Providers>
       </body>
     </html>

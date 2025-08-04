@@ -13,7 +13,7 @@ import {
   HttpCode,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LearningPathsService, CreateLearningPathDto, UpdateLearningPathDto, LearningPathFilters } from './learning-paths.service';
 import { LearningPathProgressService, StartLearningPathDto, UpdateProgressDto } from './learning-path-progress.service';
 import { LearningPathRecommendationsService } from './learning-path-recommendations.service';

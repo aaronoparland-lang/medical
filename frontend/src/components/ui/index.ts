@@ -1,4 +1,4 @@
-export { Button, buttonVariants } from './button'
+export { Button, buttonVariants } from './Button'
 export { Alert, AlertDescription, AlertTitle } from './alert'
 export { Badge, badgeVariants } from './badge'
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent } from './card'

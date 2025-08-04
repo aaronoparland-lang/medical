@@ -17,7 +17,7 @@ import { Assessment } from '../../entities/assessment.entity';
 import { ClinicalCase } from '../../entities/clinical-case.entity';
 import { Progress } from '../../entities/progress.entity';
 import { AssessmentAttempt } from '../../entities/assessment-attempt.entity';
-import { ClinicalCaseAttempt } from '../../entities/clinical-case-attempt.entity';
+import { CaseAttempt } from '../../entities/case-attempt.entity';
 import { CourseEnrollment } from '../../entities/course-enrollment.entity';
 import { LearningGoalsModule } from '../learning-goals/learning-goals.module';
 
@@ -34,7 +34,7 @@ import { LearningGoalsModule } from '../learning-goals/learning-goals.module';
       ClinicalCase,
       Progress,
       AssessmentAttempt,
-      ClinicalCaseAttempt,
+      CaseAttempt,
       CourseEnrollment,
     ]),
     LearningGoalsModule,
