@@ -8,7 +8,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
-import * as bcrypt from 'bcryptjs';
+import * as argon2 from 'argon2';
 import * as speakeasy from 'speakeasy';
 import * as qrcode from 'qrcode';
 import * as crypto from 'crypto';
@@ -122,9 +122,9 @@ export class SecurityService {
       throw new UnauthorizedException('User not found');
     }
 
-    const isValid = await bcrypt.compare(
-      dto.currentPassword,
+    const isValid = await argon2.verify(
       user.password_hash,
+      dto.currentPassword,
     );
     if (!isValid) {
       throw new UnauthorizedException('Current password is incorrect');
@@ -134,7 +134,7 @@ export class SecurityService {
       throw new BadRequestException('New passwords do not match');
     }
 
-    const passwordHash = await bcrypt.hash(dto.newPassword, 12);
+    const passwordHash = await argon2.hash(dto.newPassword);
     user.password_hash = passwordHash;
     await this.userRepo.save(user);
 

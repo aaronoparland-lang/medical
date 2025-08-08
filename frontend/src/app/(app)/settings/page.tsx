@@ -309,7 +309,7 @@ export default function SettingsPage() {
                 Change Password
               </Button>
 
-              <Button variant="danger" size="sm">
+              <Button variant="destructive" size="sm">
                 Delete Account
               </Button>
             </div>
@@ -329,8 +329,13 @@ export default function SettingsPage() {
             {saveMessage}
           </div>
         )}
-        <Button variant="primary" onClick={handleSaveSettings} isLoading={isSaving}>
-          Save Settings
+        <Button
+          variant="default"
+          onClick={handleSaveSettings}
+          disabled={isSaving}
+          className={isSaving ? 'opacity-50 cursor-not-allowed' : ''}
+        >
+          {isSaving ? 'Saving...' : 'Save Settings'}
         </Button>
       </div>
     </div>

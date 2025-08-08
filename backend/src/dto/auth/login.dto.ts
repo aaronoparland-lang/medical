@@ -23,7 +23,9 @@ export class LoginDto {
 
   @IsString()
   @IsNotEmpty()
-  @MinLength(4) // Reduced minimum length to allow test accounts
+  @MinLength(process.env.NODE_ENV === 'development' ? 4 : 8, {
+    message: `Password must be at least ${process.env.NODE_ENV === 'development' ? 4 : 8} characters long`
+  })
   password: string;
   @ApiProperty({ description: 'Device identifier', required: false })
   @IsString()

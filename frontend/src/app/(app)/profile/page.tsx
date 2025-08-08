@@ -43,10 +43,10 @@ export default function ProfilePage() {
       setProfile({
         name: session.user.name || '',
         email: session.user.email || '',
-        bio: '',
+        bio: session.user.bio || '',
         specialization: session.user.specialization || '',
         year: session.user.year || '',
-        institution: '',
+        institution: session.user.institution || '',
         location: '',
         phone: '',
         avatar: null,
@@ -136,6 +136,7 @@ export default function ProfilePage() {
                     accept="image/*"
                     className="hidden"
                     onChange={handleImageChange}
+                    aria-label="Upload profile picture"
                   />
                 </label>
               </div>
@@ -145,31 +146,36 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Full Name</label>
+              <label htmlFor="name" className="block text-sm font-medium mb-1">Full Name</label>
               <input
+                id="name"
                 type="text"
                 name="name"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
                 value={profile.name}
                 onChange={handleChange}
+                placeholder="Enter your full name"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium mb-1">Email</label>
               <input
+                id="email"
                 type="email"
                 name="email"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100"
                 value={profile.email}
                 readOnly
+                placeholder="Your email address"
               />
               <p className="text-xs text-gray-500 mt-1">Email cannot be changed</p>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium mb-1">Bio</label>
+              <label htmlFor="bio" className="block text-sm font-medium mb-1">Bio</label>
               <textarea
+                id="bio"
                 name="bio"
                 rows={4}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
@@ -180,13 +186,15 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Phone Number</label>
+              <label htmlFor="phone" className="block text-sm font-medium mb-1">Phone Number</label>
               <input
+                id="phone"
                 type="tel"
                 name="phone"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
                 value={profile.phone}
                 onChange={handleChange}
+                placeholder="Enter your phone number"
               />
             </div>
 
@@ -224,12 +232,14 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Year</label>
+              <label htmlFor="year" className="block text-sm font-medium mb-1">Year</label>
               <select
+                id="year"
                 name="year"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
                 value={profile.year}
                 onChange={handleChange}
+                title="Select your current year of study"
               >
                 <option value="">Select Year</option>
                 <option value="1">1st Year</option>
@@ -259,8 +269,13 @@ export default function ProfilePage() {
             {saveMessage}
           </div>
         )}
-        <Button variant="primary" onClick={handleSaveProfile} isLoading={isSaving}>
-          Save Profile
+        <Button
+          variant="default"
+          onClick={handleSaveProfile}
+          disabled={isSaving}
+          className={isSaving ? 'opacity-50 cursor-not-allowed' : ''}
+        >
+          {isSaving ? 'Saving...' : 'Save Profile'}
         </Button>
       </div>
     </div>

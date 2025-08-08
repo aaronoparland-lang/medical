@@ -16,13 +16,14 @@ RUN addgroup -g 1001 -S nodejs && \
 COPY --chown=nextjs:nodejs package.json ./
 COPY --chown=nextjs:nodejs package-lock.json* ./
 
-# Install dependencies with clean install for reproducible builds
-RUN npm ci --only=production --no-audit --no-fund || npm install --only=production --no-audit --no-fund
+# Install all dependencies (including dev dependencies for build)
+RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
 # Copy source code with proper ownership
 COPY --chown=nextjs:nodejs . .
 
-# Build the application
+# Set Docker build environment variable and build the application
+ENV DOCKER_BUILD=true
 RUN npm run build
 
 # Production stage
@@ -60,9 +61,9 @@ RUN mkdir -p /app/logs && \
 # Switch to non-root user
 USER nextjs
 
-# Add health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-  CMD curl -f http://localhost:${PORT}/api/health || exit 1
+# Add health check with better error handling
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD curl -f http://localhost:${PORT}/api/health || curl -f http://localhost:${PORT}/ || exit 1
 
 # Expose the port
 EXPOSE 3000

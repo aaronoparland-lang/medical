@@ -4,6 +4,26 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { FaLock, FaKey, FaShieldAlt, FaMobile, FaEnvelope, FaHistory } from 'react-icons/fa';
 
+interface ActiveSession {
+  id: string;
+  device: string;
+  deviceType: string;
+  location: string;
+  lastActive: string;
+  lastAccessed: string;
+  ipAddress: string;
+  current?: boolean;
+}
+
+interface SecurityEvent {
+  id: string;
+  type: string;
+  eventType: string;
+  description: string;
+  timestamp: string;
+  ipAddress: string;
+}
+
 export default function SecuritySettingsPage() {
   const { user } = useAuth();
   const [settings, setSettings] = useState({
@@ -11,8 +31,8 @@ export default function SecuritySettingsPage() {
     emailNotificationsEnabled: true,
     securityQuestions: [],
   });
-  const [activeSessions, setActiveSessions] = useState([]);
-  const [securityEvents, setSecurityEvents] = useState([]);
+  const [activeSessions, setActiveSessions] = useState<ActiveSession[]>([]);
+  const [securityEvents, setSecurityEvents] = useState<SecurityEvent[]>([]);
   const [showQRCode, setShowQRCode] = useState(false);
   const [qrCodeData, setQRCodeData] = useState('');
   const [verificationCode, setVerificationCode] = useState('');

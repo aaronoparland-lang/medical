@@ -7,13 +7,12 @@ import {
 import { UsersRepository } from './repositories/users.repository';
 import { CacheService } from '../../cache/cache.service';
 import { User, UserRole } from '../../entities/user.entity';
-import * as bcryptjs from 'bcryptjs';
+import * as argon2 from 'argon2';
 
 @Injectable()
 export class UsersService {
   private readonly CACHE_PREFIX = 'user';
   private readonly CACHE_TTL = 3600; // 1 hour
-  private readonly SALT_ROUNDS = 12; // Increased from 10 for better security
 
   constructor(
     private readonly usersRepository: UsersRepository,
@@ -142,7 +141,7 @@ export class UsersService {
       console.log(
         `[USERS-SERVICE] Hashing password for new user: ${emailOrUser}`,
       );
-      user.password_hash = await bcryptjs.hash(password, this.SALT_ROUNDS);
+      user.password_hash = await argon2.hash(password);
       user.role = UserRole.STUDENT;
       user.createdAt = new Date();
       user.updatedAt = new Date();
@@ -255,9 +254,9 @@ export class UsersService {
       throw new UnauthorizedException('Invalid username or password');
     }
 
-    const isPasswordValid = await bcryptjs.compare(
-      password,
+    const isPasswordValid = await argon2.verify(
       user.password_hash,
+      password,
     );
     if (!isPasswordValid) {
       throw new UnauthorizedException('Invalid username or password');
@@ -283,7 +282,7 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const newPasswordHash = await bcryptjs.hash(newPassword, this.SALT_ROUNDS);
+    const newPasswordHash = await argon2.hash(newPassword);
     await this.usersRepository.update(user.id, {
       password_hash: newPasswordHash,
       updatedAt: new Date(),
@@ -314,15 +313,15 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const isPasswordValid = await bcryptjs.compare(
-      oldPassword,
+    const isPasswordValid = await argon2.verify(
       user.password_hash,
+      oldPassword,
     );
     if (!isPasswordValid) {
       throw new UnauthorizedException('Current password is incorrect');
     }
 
-    const newPasswordHash = await bcryptjs.hash(newPassword, this.SALT_ROUNDS);
+    const newPasswordHash = await argon2.hash(newPassword);
     await this.usersRepository.update(userId, {
       password_hash: newPasswordHash,
       updatedAt: new Date(),

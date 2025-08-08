@@ -86,6 +86,8 @@ class PerformanceMonitor {
   }
 
   private setupApiMonitoring(): void {
+    if (typeof window === 'undefined') return;
+
     const originalFetch = window.fetch;
     window.fetch = async (...args) => {
       const startTime = performance.now();
@@ -163,6 +165,8 @@ class PerformanceMonitor {
   }
 
   private startPeriodicFlush(): void {
+    if (typeof window === 'undefined') return;
+
     setInterval(() => {
       this.flushMetrics();
     }, this.FLUSH_INTERVAL);

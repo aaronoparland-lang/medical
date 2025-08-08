@@ -117,11 +117,36 @@ async def auth_status(current_user: Dict[str, Any] = Depends(verify_token)) -> D
         }
     }
 
+@app.on_event("startup")
+async def startup_event():
+    """Log startup information"""
+    port = int(os.getenv("PORT", "5000"))
+    environment = os.getenv("NODE_ENV", "development")
+    jwt_secret = os.getenv("JWT_SECRET", "")
+
+    print("=======================================================")
+    print("🐍 MedTrack Analytics Service Started Successfully!")
+    print("=======================================================")
+    print(f"🌍 Environment: {environment.upper()}")
+    print(f"🔗 Service URL: http://0.0.0.0:{port}")
+    print(f"❤️  Health Check: http://0.0.0.0:{port}/health")
+    print(f"🔐 JWT Authentication: {'✅ Configured' if jwt_secret else '❌ Missing JWT_SECRET'}")
+    print("📊 Available Endpoints:")
+    print(f"   - GET /analytics/user/{{user_id}}")
+    print(f"   - GET /analytics/patterns/{{user_id}}")
+    print(f"   - GET /analytics/predictions/{{user_id}}")
+    print(f"   - GET /auth/status")
+    print("=======================================================")
+
 if __name__ == "__main__":
     import uvicorn
+    port = int(os.getenv("PORT", "5000"))
+    environment = os.getenv("NODE_ENV", "development")
+
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
-        port=int(os.getenv("PYTHON_ANALYTICS_PORT", "5000")),
-        reload=True
+        port=port,
+        reload=environment == "development",
+        log_level="info"
     )

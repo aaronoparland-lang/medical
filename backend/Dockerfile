@@ -47,10 +47,12 @@ RUN npm install -g pnpm@9.12.3
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nextjs -u 1001
 
-# Set production environment
+# Set production environment with enhanced logging
 ENV NODE_ENV=production \
     PORT=3002 \
-    HOSTNAME="0.0.0.0"
+    HOSTNAME="0.0.0.0" \
+    FORCE_COLOR=1 \
+    NPM_CONFIG_COLOR=always
 
 # Copy built application with proper ownership
 COPY --from=builder --chown=nextjs:nodejs /app/dist ./dist
@@ -69,9 +71,9 @@ RUN mkdir -p /app/logs && \
 # Switch to non-root user
 USER nextjs
 
-# Add health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-  CMD curl -f http://localhost:${PORT}/api/health || exit 1
+# Add health check with better error reporting
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD curl -f http://localhost:${PORT}/health || curl -f http://localhost:${PORT}/api/health || exit 1
 
 # Expose the port
 EXPOSE 3002
@@ -80,4 +82,4 @@ EXPOSE 3002
 ENTRYPOINT ["tini", "--"]
 
 # Start the application
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]

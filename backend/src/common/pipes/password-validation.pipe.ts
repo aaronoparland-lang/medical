@@ -1,44 +1,76 @@
 import { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+
+interface PasswordConfig {
+  minLength: number;
+  requireUppercase: boolean;
+  requireLowercase: boolean;
+  requireNumbers: boolean;
+  requireSpecialChars: boolean;
+  allowedSpecialChars: string;
+}
+
+interface ValueWithPassword {
+  password?: string;
+  [key: string]: any;
+}
 
 @Injectable()
 export class PasswordValidationPipe implements PipeTransform {
-  transform(value: any) {
-    if (!value.password) {
+  constructor(private readonly configService: ConfigService) {}
+
+  transform(value: ValueWithPassword): ValueWithPassword {
+    if (!value?.password) {
       return value;
     }
 
-    const passwordRegex =
-      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})/;
-    const passwordErrors = [];
+    const passwordConfig = this.configService.get<PasswordConfig>('app.security.password') || {
+      minLength: process.env.NODE_ENV === 'development' ? 4 : 8,
+      requireUppercase: true,
+      requireLowercase: true,
+      requireNumbers: true,
+      requireSpecialChars: true,
+      allowedSpecialChars: '!@#$%^&*',
+    };
 
-    if (value.password.length < 8) {
-      passwordErrors.push('Password must be at least 8 characters long');
+    const password = value.password;
+    const passwordErrors: string[] = [];
+
+    // Length validation
+    if (password.length < passwordConfig.minLength) {
+      passwordErrors.push(`Password must be at least ${passwordConfig.minLength} characters long`);
     }
-    if (!/[A-Z]/.test(value.password)) {
-      passwordErrors.push(
-        'Password must contain at least one uppercase letter',
-      );
+
+    // Uppercase validation
+    if (passwordConfig.requireUppercase && !/[A-Z]/.test(password)) {
+      passwordErrors.push('Password must contain at least one uppercase letter');
     }
-    if (!/[a-z]/.test(value.password)) {
-      passwordErrors.push(
-        'Password must contain at least one lowercase letter',
-      );
+
+    // Lowercase validation
+    if (passwordConfig.requireLowercase && !/[a-z]/.test(password)) {
+      passwordErrors.push('Password must contain at least one lowercase letter');
     }
-    if (!/[0-9]/.test(value.password)) {
+
+    // Number validation
+    if (passwordConfig.requireNumbers && !/[0-9]/.test(password)) {
       passwordErrors.push('Password must contain at least one number');
     }
-    if (!/[!@#$%^&*]/.test(value.password)) {
-      passwordErrors.push(
-        'Password must contain at least one special character (!@#$%^&*)',
-      );
+
+    // Special character validation
+    if (passwordConfig.requireSpecialChars) {
+      const specialCharsRegex = new RegExp(`[${passwordConfig.allowedSpecialChars.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}]`);
+      if (!specialCharsRegex.test(password)) {
+        passwordErrors.push(`Password must contain at least one special character (${passwordConfig.allowedSpecialChars})`);
+      }
     }
 
-    if (!passwordRegex.test(value.password)) {
+    if (passwordErrors.length > 0) {
       throw new BadRequestException({
         message: 'Password does not meet security requirements',
         details: passwordErrors,
       });
     }
+
     return value;
   }
 }

@@ -141,17 +141,46 @@ async function bootstrap() {
   app.use(apiLimiter);
 
   const port = process.env.PORT || 3002;
-  await app.listen(port);
+  const hostname = process.env.HOSTNAME || '0.0.0.0';
 
-  // Enhanced logging
-  const serverUrl = `http://localhost:${port}`;
+  await app.listen(port, hostname);
+
+  // Get configuration service for enhanced logging
+  const configService = app.get(ConfigService);
+  const environment = configService.get('NODE_ENV', 'development');
+  const dbHost = configService.get('POSTGRES_HOST', 'localhost');
+  const redisHost = configService.get('REDIS_HOST', 'localhost');
+
+  // Enhanced logging with environment info
+  const serverUrl = `http://${hostname === '0.0.0.0' ? 'localhost' : hostname}:${port}`;
   console.log(`=======================================================`);
-  console.log(`🚀 MedTrack Hub Backend server is running on port: ${port}`);
+  console.log(`🚀 MedTrack Hub Backend Server Started Successfully!`);
+  console.log(`=======================================================`);
+  console.log(`🌍 Environment: ${environment.toUpperCase()}`);
+  console.log(`🔗 Server URL: ${serverUrl}`);
+  console.log(`📡 Listening on: ${hostname}:${port}`);
+  console.log(`🗄️  Database: ${dbHost}:${configService.get('POSTGRES_PORT', 5432)}`);
+  console.log(`🔴 Redis: ${redisHost}:${configService.get('REDIS_PORT', 6379)}`);
+  console.log(`=======================================================`);
   console.log(`📝 API Documentation: ${serverUrl}/api/docs`);
-  console.log(`🔐 Auth endpoints:`);
-  console.log(`   - POST ${serverUrl}/auth/register`);
-  console.log(`   - POST ${serverUrl}/auth/login`);
-  console.log(`   - GET ${serverUrl}/auth/profile`);
+  console.log(`❤️  Health Check: ${serverUrl}/health`);
+  console.log(`🔐 Authentication Endpoints:`);
+  console.log(`   - POST ${serverUrl}/v1/auth/register`);
+  console.log(`   - POST ${serverUrl}/v1/auth/login`);
+  console.log(`   - GET ${serverUrl}/v1/auth/profile`);
+  console.log(`   - POST ${serverUrl}/v1/auth/refresh`);
+  console.log(`📊 Analytics Service: ${configService.get('ANALYTICS_SERVICE_URL', 'http://localhost:5000')}`);
   console.log(`=======================================================`);
+
+  // Log password requirements based on environment
+  const passwordConfig = configService.get('app.security.password');
+  if (passwordConfig) {
+    console.log(`🔒 Password Requirements (${environment}):`);
+    console.log(`   - Minimum length: ${passwordConfig.minLength || (environment === 'development' ? 4 : 8)} characters`);
+    console.log(`   - Uppercase required: ${passwordConfig.requireUppercase !== false}`);
+    console.log(`   - Numbers required: ${passwordConfig.requireNumbers !== false}`);
+    console.log(`   - Special chars required: ${passwordConfig.requireSpecialChars !== false}`);
+    console.log(`=======================================================`);
+  }
 }
 bootstrap();

@@ -2,17 +2,16 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService } from './auth.service';
 import { JwtService } from '@nestjs/jwt';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import * as bcryptjs from 'bcryptjs';
+import * as argon2 from 'argon2';
 import { User } from '../../entities/user.entity';
 import { UserSession } from '../../entities/security.entity';
 import { SecurityService } from './security.service';
 import { RefreshTokenService } from './refresh-token.service';
 import { TokenBlacklistService } from './token-blacklist.service';
 
-jest.mock('bcryptjs', () => ({
-  compare: jest.fn(),
+jest.mock('argon2', () => ({
+  verify: jest.fn(),
   hash: jest.fn(),
-  genSalt: jest.fn(),
 }));
 
 describe('AuthService', () => {

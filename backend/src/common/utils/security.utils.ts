@@ -22,30 +22,61 @@ export class SecurityUtils {
   }
 
   /**
-   * Validate password strength
+   * Validate password strength with configurable requirements
    */
-  static validatePasswordStrength(password: string): {
+  static validatePasswordStrength(
+    password: string,
+    config?: {
+      minLength?: number;
+      requireUppercase?: boolean;
+      requireLowercase?: boolean;
+      requireNumbers?: boolean;
+      requireSpecialChars?: boolean;
+      allowedSpecialChars?: string;
+    }
+  ): {
     isValid: boolean;
     errors: string[];
   } {
+    // Default configuration (can be overridden)
+    const defaultConfig = {
+      minLength: process.env.NODE_ENV === 'development' ? 4 : 8,
+      requireUppercase: true,
+      requireLowercase: true,
+      requireNumbers: true,
+      requireSpecialChars: true,
+      allowedSpecialChars: '!@#$%^&*',
+    };
+
+    const finalConfig = { ...defaultConfig, ...config };
     const errors: string[] = [];
 
-    if (password.length < 8) {
-      errors.push('Password must be at least 8 characters long');
+    // Length validation
+    if (password.length < finalConfig.minLength) {
+      errors.push(`Password must be at least ${finalConfig.minLength} characters long`);
     }
-    if (!/[A-Z]/.test(password)) {
+
+    // Uppercase validation
+    if (finalConfig.requireUppercase && !/[A-Z]/.test(password)) {
       errors.push('Password must contain at least one uppercase letter');
     }
-    if (!/[a-z]/.test(password)) {
+
+    // Lowercase validation
+    if (finalConfig.requireLowercase && !/[a-z]/.test(password)) {
       errors.push('Password must contain at least one lowercase letter');
     }
-    if (!/[0-9]/.test(password)) {
+
+    // Number validation
+    if (finalConfig.requireNumbers && !/[0-9]/.test(password)) {
       errors.push('Password must contain at least one number');
     }
-    if (!/[!@#$%^&*]/.test(password)) {
-      errors.push(
-        'Password must contain at least one special character (!@#$%^&*)',
-      );
+
+    // Special character validation
+    if (finalConfig.requireSpecialChars) {
+      const specialCharsRegex = new RegExp(`[${finalConfig.allowedSpecialChars.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}]`);
+      if (!specialCharsRegex.test(password)) {
+        errors.push(`Password must contain at least one special character (${finalConfig.allowedSpecialChars})`);
+      }
     }
 
     return {

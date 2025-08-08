@@ -38,8 +38,7 @@ export default registerAs('database', (): TypeOrmModuleOptions => {
 
     // Connection pool settings
     maxQueryExecutionTime: parseInt(process.env.DATABASE_QUERY_TIMEOUT || '30000', 10),
-    acquireTimeout: parseInt(process.env.DATABASE_ACQUIRE_TIMEOUT || '60000', 10),
-    timeout: parseInt(process.env.DATABASE_TIMEOUT || '60000', 10),
+    connectTimeoutMS: parseInt(process.env.DATABASE_TIMEOUT || '60000', 10),
 
     // SSL configuration for production
     ssl: isProduction ? {

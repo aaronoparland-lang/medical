@@ -20,7 +20,9 @@ export class RegisterDto {
   username: string;
 
   @IsNotEmpty()
-  @MinLength(4) // Reduced to allow test accounts
+  @MinLength(process.env.NODE_ENV === 'development' ? 4 : 8, {
+    message: `Password must be at least ${process.env.NODE_ENV === 'development' ? 4 : 8} characters long`
+  })
   password: string;
 
   @IsEnum(UserRole)

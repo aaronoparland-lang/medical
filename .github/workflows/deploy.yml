@@ -9,6 +9,9 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  NODE_VERSION: '20'
+  PYTHON_VERSION: '3.11'
+  PNPM_VERSION: '9.12.3'
 
 jobs:
   test:
@@ -45,19 +48,19 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: ${{ env.NODE_VERSION }}
         cache: 'npm'
         cache-dependency-path: frontend/package.json
 
     - name: Setup pnpm for backend
       uses: pnpm/action-setup@v2
       with:
-        version: 9.12.3
+        version: ${{ env.PNPM_VERSION }}
 
     - name: Setup Python
       uses: actions/setup-python@v4
       with:
-        python-version: '3.11'
+        python-version: ${{ env.PYTHON_VERSION }}
         cache: 'pip'
         cache-dependency-path: backend/python_analytics/requirements.txt
 
@@ -106,11 +109,11 @@ jobs:
 
     # Analytics Tests
     - name: Install analytics dependencies
-      working-directory: ./analytics
+      working-directory: ./backend/python_analytics
       run: pip install -r requirements.txt
 
     - name: Run analytics tests
-      working-directory: ./analytics
+      working-directory: ./backend/python_analytics
       run: pytest --cov=. --cov-report=xml
       env:
         DATABASE_URL: postgresql://postgres:postgres@localhost:5432/medtrack_test
@@ -120,7 +123,7 @@ jobs:
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3
       with:
-        files: ./backend/coverage/lcov.info,./analytics/coverage.xml
+        files: ./backend/coverage/lcov.info,./backend/python_analytics/coverage.xml
         fail_ci_if_error: true
 
   security:
@@ -179,8 +182,8 @@ jobs:
     - name: Build and push Docker image
       uses: docker/build-push-action@v5
       with:
-        context: ./${{ matrix.service }}
-        file: ./${{ matrix.service }}/Dockerfile.prod
+        context: ${{ matrix.service == 'analytics' && './backend/python_analytics' || format('./{0}', matrix.service) }}
+        file: ${{ matrix.service == 'analytics' && './backend/python_analytics/Dockerfile.prod' || format('./{0}/Dockerfile.prod', matrix.service) }}
         push: true
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}

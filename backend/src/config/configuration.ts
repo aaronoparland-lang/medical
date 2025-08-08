@@ -115,10 +115,18 @@ export default registerAs('app', () => ({
 
   // Security configuration
   security: {
-    bcryptRounds: parseInt(process.env.BCRYPT_ROUNDS || '12', 10),
     sessionSecret: process.env.SESSION_SECRET,
     csrfSecret: process.env.CSRF_SECRET,
     encryptionKey: process.env.ENCRYPTION_KEY,
+    // Password validation configuration
+    password: {
+      minLength: parseInt(process.env.PASSWORD_MIN_LENGTH || (process.env.NODE_ENV === 'development' ? '4' : '8'), 10),
+      requireUppercase: process.env.PASSWORD_REQUIRE_UPPERCASE !== 'false',
+      requireLowercase: process.env.PASSWORD_REQUIRE_LOWERCASE !== 'false',
+      requireNumbers: process.env.PASSWORD_REQUIRE_NUMBERS !== 'false',
+      requireSpecialChars: process.env.PASSWORD_REQUIRE_SPECIAL !== 'false',
+      allowedSpecialChars: process.env.PASSWORD_SPECIAL_CHARS || '!@#$%^&*',
+    },
   },
 
   // Logging configuration

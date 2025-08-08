@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { Client } = require('pg');
-const bcrypt = require('bcryptjs');
+const argon2 = require('argon2');
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
@@ -91,7 +91,7 @@ app.post('/v1/auth/register', async (req, res) => {
     }
     
     // Hash password
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const hashedPassword = await argon2.hash(password);
     
     // Insert new user
     const result = await client.query(`
@@ -192,7 +192,7 @@ app.post('/v1/auth/login', async (req, res) => {
     }
     
     // Verify password
-    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+    const isPasswordValid = await argon2.verify(user.password_hash, password);
     
     if (!isPasswordValid) {
       return res.status(401).json({

@@ -2,7 +2,7 @@
 
 import { DataSource } from 'typeorm';
 import { runSeeds } from '../database/seeds';
-import { AppDataSource } from '../database/data-source';
+import { AppDataSource } from '../database/datasource';
 
 async function seedDatabase() {
   console.log('Initializing database connection...');

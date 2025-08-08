@@ -108,9 +108,9 @@ export class AuthController {
     console.log(`[AUTH] Login attempt for user: ${identifier}`);
     try {
       // Convert LoginDto to LoginRequest with device information
-      // Use email if provided, otherwise use username as email for lookup
       const loginRequest = {
-        email: loginDto.email || loginDto.username || '',
+        email: loginDto.email,
+        username: loginDto.username,
         password: loginDto.password,
         deviceId: loginDto.deviceId,
         twoFactorToken: loginDto.twoFactorToken,

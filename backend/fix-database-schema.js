@@ -53,8 +53,8 @@ async function fixDatabaseSchema() {
 
     // Create a test user
     console.log('Creating test user...');
-    const bcrypt = require('bcryptjs');
-    const hashedPassword = await bcrypt.hash('test', 10);
+    const argon2 = require('argon2');
+    const hashedPassword = await argon2.hash('test');
     
     await client.query(`
       INSERT INTO "user" (username, email, password_hash, first_name, last_name, role)

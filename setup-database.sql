@@ -5,7 +5,7 @@
 -- and store it securely in your environment variables
 
 -- Create the medical user
-CREATE USER medical WITH PASSWORD 'your_secure_password';
+CREATE USER medical WITH PASSWORD 'AU110s/6081/2021MT';
 
 -- Create the database
 CREATE DATABASE medical_tracker OWNER medical;

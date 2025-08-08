@@ -13,7 +13,7 @@ import { UserSession } from '../../entities/security.entity';
 import { SecurityService } from './security.service';
 import { RefreshTokenService } from './refresh-token.service';
 import { TokenBlacklistService } from './token-blacklist.service';
-import * as bcrypt from 'bcryptjs';
+import * as argon2 from 'argon2';
 import {
   LoginRequest,
   RegisterRequest,
@@ -44,22 +44,28 @@ export class AuthService {
     ipAddress?: string,
     userAgent?: string,
   ): Promise<AuthResponse> {
-    const { email, password, deviceId, twoFactorToken } = loginRequest;
-    const identifier = email || 'unknown';
+    const { email, username, password, deviceId, twoFactorToken } = loginRequest;
+    const identifier = email || username || 'unknown';
     const logContext = { identifier, ipAddress, userAgent };
 
     try {
-      // Find user by email first, then by username if email not provided
+      // Find user by email or username
       let user = null;
       if (email) {
         user = await this.userRepository.findOne({ where: { email } });
+      } else if (username) {
+        user = await this.userRepository.findOne({ where: { username } });
       }
 
-      // If no user found by email and we have a potential username, try username lookup
-      if (!user && email) {
-        user = await this.userRepository.findOne({
-          where: { username: email },
-        });
+      // If no user found and we have an identifier that could be either email or username
+      if (!user && (email || username)) {
+        const searchValue = email || username;
+        // Try to find by email first
+        user = await this.userRepository.findOne({ where: { email: searchValue } });
+        // If not found, try username
+        if (!user) {
+          user = await this.userRepository.findOne({ where: { username: searchValue } });
+        }
       }
 
       if (!user) {
@@ -95,9 +101,9 @@ export class AuthService {
       }
 
       // Verify password
-      const isPasswordValid = await bcrypt.compare(
-        password,
+      const isPasswordValid = await argon2.verify(
         user.password_hash,
+        password,
       );
       if (!isPasswordValid) {
         this.logger.warn('Login attempt failed: Invalid password', {
@@ -248,7 +254,7 @@ export class AuthService {
     }
 
     // Hash password
-    const passwordHash = await bcrypt.hash(password, 12);
+    const passwordHash = await argon2.hash(password);
 
     // Create user
     const user = this.userRepository.create({
@@ -451,7 +457,7 @@ export class AuthService {
       return null;
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+    const isPasswordValid = await argon2.verify(user.password_hash, password);
     if (!isPasswordValid) {
       return null;
     }

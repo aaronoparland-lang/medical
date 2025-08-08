@@ -31,7 +31,8 @@ export interface DeviceInfo {
 }
 
 export interface LoginRequest {
-  email: string;
+  email?: string;
+  username?: string;
   password: string;
   deviceId?: string;
   twoFactorToken?: string;
