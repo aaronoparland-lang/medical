@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { ChevronDown } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { cn } from "../../utils/cn"
 
 // Simple select replacement without Radix UI dependency
 interface SelectContextType {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { syncService } from '@/lib/offline/syncService';
+import { syncService } from '@/services/syncService';
 import { AlertCircle, CheckCircle2, Clock } from 'lucide-react';
 
 interface SyncStatus {

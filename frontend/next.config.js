@@ -1,3 +1,4 @@
+const path = require('path');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Enable standalone output for Docker deployment
@@ -19,6 +20,13 @@ const nextConfig = {
   },
   // Webpack configuration to handle problematic packages
   webpack: (config, { isServer }) => {
+    // Ensure alias for '@/'
+    config.resolve = config.resolve || {};
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      '@': path.resolve(__dirname, 'src'),
+    };
+
     // Exclude Node.js specific packages from client bundle
     if (!isServer) {
       config.resolve.fallback = {
