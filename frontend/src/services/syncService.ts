@@ -132,6 +132,28 @@ class SyncService {
       return offlineStorage.getProgress(userId);
     }
   }
+
+  async getSyncStatus() {
+    // Basic status derived from navigator and sync queue
+    const queue = await offlineStorage.getSyncQueue();
+    return {
+      lastSyncTimestamp: Date.now(),
+      isOnline: this.isOnline,
+      pendingChanges: queue.length,
+    };
+  }
+
+  async addToOutbox(endpoint: string, method: 'POST' | 'PATCH' | 'DELETE', payload?: any) {
+    // Add a generic action to the outbox for later sync
+    const idBase = `${method.toLowerCase()}-${endpoint}-${Date.now()}`;
+    await offlineStorage.addToSyncQueue({
+      id: idBase,
+      type: method === 'DELETE' ? 'delete' : method === 'PATCH' ? 'update' : 'create',
+      data: { endpoint, payload },
+      timestamp: new Date(),
+      retryCount: 0,
+    });
+  }
 }
 
 export const syncService = new SyncService();

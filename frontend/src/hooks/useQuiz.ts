@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { quizStorage } from '../services/quizStorage';
 import { v4 as uuidv4 } from 'uuid';
-import { syncService } from '@/lib/offline/syncService';
+import { syncService } from '@/services/syncService';
 
 interface QuizQuestion {
   id: string;
