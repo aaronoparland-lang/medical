@@ -1,3 +1,15 @@
-// This file serves as the root page and will show the marketing content
-// The marketing layout and content are handled by the (marketing) route group
-export { default } from './(marketing)/page';
+import { MarketingHeader } from '@/components/marketing/MarketingHeader';
+import { MarketingFooter } from '@/components/marketing/MarketingFooter';
+import MarketingPage from './(marketing)/page';
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-white">
+      <MarketingHeader />
+      <main>
+        <MarketingPage />
+      </main>
+      <MarketingFooter />
+    </div>
+  );
+}

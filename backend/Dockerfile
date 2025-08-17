@@ -1,85 +1,60 @@
-# backend/Dockerfile
-FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS builder
-
+# Stage 1: Dependencies
+FROM node:20-alpine AS deps
 WORKDIR /app
 
-# Install security updates and required packages
-RUN apk update && apk upgrade && \
-    apk add --no-cache dumb-init && \
-    rm -rf /var/cache/apk/*
+# Install build dependencies
+RUN apk add --no-cache python3 make g++
 
-# Install pnpm with specific version for security
-RUN npm install -g pnpm@9.12.3
+# Copy package files
+COPY package.json ./
 
-# Create non-root user for build process
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nextjs -u 1001
+# Install pnpm and dependencies
+RUN npm install -g pnpm@8.15.0 && \
+    pnpm install
 
-# Copy package files with proper ownership
-COPY --chown=nextjs:nodejs package.json pnpm-lock.yaml ./
+# Stage 2: Builder
+FROM node:20-alpine AS builder
+WORKDIR /app
 
-# Install dependencies
-RUN pnpm install --frozen-lockfile
+# Install pnpm
+RUN npm install -g pnpm@8.15.0
 
-# Copy source code with proper ownership
-COPY --chown=nextjs:nodejs . .
+# Copy dependencies and source
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
 
 # Build the application
 RUN pnpm run build
 
-# Production stage
-FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS runner
-
+# Stage 3: Runner
+FROM node:20-alpine AS runner
 WORKDIR /app
 
-# Install security updates and essential runtime dependencies
-RUN apk update && apk upgrade && \
-    apk add --no-cache \
-    dumb-init \
-    curl \
-    tini && \
-    rm -rf /var/cache/apk/*
+# Create non-root user
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nodeapp && \
+    apk add --no-cache curl
 
-# Install pnpm with specific version
-RUN npm install -g pnpm@9.12.3
+# Copy built application
+COPY --from=builder --chown=nodeapp:nodejs /app/dist ./dist
+COPY --from=builder --chown=nodeapp:nodejs /app/package.json ./
 
-# Create non-root user for production
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nextjs -u 1001
-
-# Set production environment with enhanced logging
-ENV NODE_ENV=production \
-    PORT=3002 \
-    HOSTNAME="0.0.0.0" \
-    FORCE_COLOR=1 \
-    NPM_CONFIG_COLOR=always
-
-# Copy built application with proper ownership
-COPY --from=builder --chown=nextjs:nodejs /app/dist ./dist
-COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
-COPY --from=builder --chown=nextjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
-
-# Install only production dependencies
-RUN pnpm install --frozen-lockfile --prod && \
-    pnpm store prune && \
-    rm -rf ~/.npm ~/.pnpm-store
-
-# Create necessary directories with proper permissions
-RUN mkdir -p /app/logs && \
-    chown -R nextjs:nodejs /app/logs
+# Install production dependencies only
+RUN npm install -g pnpm@8.15.0 && \
+    pnpm install --prod
 
 # Switch to non-root user
-USER nextjs
+USER nodeapp
 
-# Add health check with better error reporting
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:${PORT}/health || curl -f http://localhost:${PORT}/api/health || exit 1
+# Set environment variables
+ENV NODE_ENV=production
+ENV PORT=3002
+ENV HOSTNAME="0.0.0.0"
 
-# Expose the port
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD curl -f http://localhost:3002/v1/health || exit 1
+
 EXPOSE 3002
 
-# Use tini as init system for proper signal handling
-ENTRYPOINT ["tini", "--"]
-
-# Start the application
-CMD ["node", "dist/src/main.js"]
+CMD ["node", "dist/main"]

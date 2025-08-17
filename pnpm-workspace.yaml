@@ -1,0 +1,7 @@
+packages:
+  - 'frontend'
+  - 'backend'
+  - 'backend/python_analytics'
+  - 'scripts'
+  - 'monitoring'
+  - 'nginx'

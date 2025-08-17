@@ -13,39 +13,55 @@ A comprehensive medical education platform API providing:
 
 ## 🔐 Authentication & Authorization
 - JWT-based authentication with refresh tokens
-- Role-based access control (Student, Instructor, Admin)
-- Two-factor authentication support
-- Session management
+- Role-based access control (Student, Instructor, Admin, Attending Physician)
+- Two-factor authentication with TOTP support
+- Session management and security monitoring
+- Password hashing with Argon2
 
 ## 📚 Learning Management
-- Course and unit management
-- Study materials with file uploads
+- Comprehensive course and unit management
+- Study materials with file uploads (AWS S3)
+- Learning paths with milestone tracking
+- Learning goals with SMART objectives
 - Progress tracking and analytics
 - Interactive quizzes and assessments
 
 ## 🏥 Clinical Features
-- Clinical case studies
+- Clinical case studies with complexity levels
 - Patient simulation scenarios
-- Diagnostic workflows
-- Medical knowledge base
+- Diagnostic workflows and decision trees
+- Medical knowledge base integration
+- Specialty-specific content organization
 
 ## 🤖 AI-Powered Features
-- AI tutoring and chat assistance
+- AI tutoring and chat assistance (Claude integration)
 - Personalized learning recommendations
 - Performance prediction analytics
 - Adaptive learning paths
+- Smart content suggestions
+- Automated study plan generation
 
 ## 📊 Analytics & Reporting
 - Learning pattern analysis
-- Performance metrics
-- Study habit insights
-- Predictive analytics
+- Performance metrics and insights
+- Study habit tracking
+- Predictive analytics for outcomes
+- Real-time progress monitoring
+- Comprehensive reporting dashboards
 
-## 🔔 Communication
-- Real-time notifications
-- User feedback system
-- Discussion forums
+## 🔔 Communication & Collaboration
+- Real-time notifications system
+- User feedback and rating system
+- Discussion forums and chat
 - Collaborative study groups
+- Peer learning features
+
+## 🛡️ Security & Compliance
+- Role-based permissions system
+- Data encryption and security
+- Audit logging and monitoring
+- HIPAA-compliant data handling
+- Rate limiting and throttling
 
 ---
 
@@ -58,15 +74,20 @@ A comprehensive medical education platform API providing:
     .addTag('auth', '🔐 Authentication & Authorization')
     .addTag('users', '👥 User Management')
     .addTag('courses', '📚 Course Management')
+    .addTag('course-categories', '📂 Course Categories')
     .addTag('materials', '📄 Study Materials')
     .addTag('units', '📖 Learning Units')
+    .addTag('learning-paths', '🎯 Learning Paths')
+    .addTag('learning-goals', '🎯 Learning Goals')
     .addTag('progress', '📈 Progress Tracking')
     .addTag('quiz', '🧪 Quizzes & Assessments')
     .addTag('clinical-cases', '🏥 Clinical Cases')
     .addTag('chat', '🤖 AI Chat & Tutoring')
+    .addTag('ai-recommendations', '🧠 AI Recommendations')
     .addTag('analytics', '📊 Analytics & Insights')
     .addTag('notifications', '🔔 Notifications')
     .addTag('feedback', '💬 User Feedback')
+    .addTag('roles', '🛡️ Roles & Permissions')
     .addTag('health', '❤️ System Health')
     .addTag('test', '🧪 Testing Endpoints')
     .addBearerAuth(

@@ -41,7 +41,7 @@ export default registerAs('database', (): TypeOrmModuleOptions => {
     connectTimeoutMS: parseInt(process.env.DATABASE_TIMEOUT || '60000', 10),
 
     // SSL configuration for production
-    ssl: isProduction ? {
+    ssl: isProduction && process.env.DATABASE_SSL_ENABLED === 'true' ? {
       rejectUnauthorized: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false',
       ca: process.env.DATABASE_SSL_CA,
       cert: process.env.DATABASE_SSL_CERT,

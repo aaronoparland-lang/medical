@@ -8,7 +8,7 @@ import {
 } from '@nestjs/terminus';
 import { RedisHealthIndicator } from './redis.health';
 
-@Controller('health')
+@Controller('v1/health')
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -19,19 +19,22 @@ export class HealthController {
   ) {}
 
   @Get()
+  quick() {
+    // Quick health check for container probes
+    return { status: 'ok' };
+  }
+
+  @Get('full')
   @HealthCheck()
   check() {
     return this.health.check([
       // Database check
       () => this.db.pingCheck('database'),
-
       // Redis check
       () => this.redis.isHealthy('redis'),
-
       // Memory usage check - 200MB heap, 3GB RSS
       () => this.memory.checkHeap('memory_heap', 200 * 1024 * 1024),
       () => this.memory.checkRSS('memory_rss', 3000 * 1024 * 1024),
-
       // Storage check - 90% threshold
       () =>
         this.disk.checkStorage('storage', {

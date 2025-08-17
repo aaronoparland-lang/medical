@@ -12,16 +12,14 @@ export class RedisService {
 
   constructor(private configService: ConfigService) {
     this.redis = new Redis({
-      host: this.configService.get('REDIS_HOST', 'localhost'),
-      port: this.configService.get('REDIS_PORT', 6379),
-      password: this.configService.get('REDIS_PASSWORD'),
-      db: this.configService.get('REDIS_DB', 0),
-      retryStrategy: (times) => {
-        const delay = Math.min(times * 50, 2000);
-        return delay;
-      },
-      maxRetriesPerRequest: 3,
-      enableOfflineQueue: false,
+      host: this.configService.get('redis.host'),
+      port: this.configService.get('redis.port'),
+      password: this.configService.get('redis.password'),
+      db: this.configService.get('redis.db'),
+      keyPrefix: this.configService.get('redis.keyPrefix'),
+      retryStrategy: this.configService.get('redis.retryStrategy'),
+      maxRetriesPerRequest: this.configService.get('redis.maxRetriesPerRequest'),
+      enableOfflineQueue: this.configService.get('redis.enableOfflineQueue'),
     });
 
     this.redis.on('connect', () => {

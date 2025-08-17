@@ -20,9 +20,7 @@ export class RedisService {
       db: this.configService.get('redis.db'),
       keyPrefix: this.configService.get('redis.keyPrefix'),
       retryStrategy: this.configService.get('redis.retryStrategy'),
-      maxRetriesPerRequest: this.configService.get(
-        'redis.maxRetriesPerRequest',
-      ),
+      maxRetriesPerRequest: this.configService.get('redis.maxRetriesPerRequest'),
       enableOfflineQueue: this.configService.get('redis.enableOfflineQueue'),
     });
 

@@ -1,41 +1,87 @@
-# 🏥 MedTrack Hub
+# MedTrack Hub
 
-> A comprehensive medical education and tracking platform built with modern technologies
+> A comprehensive medical education and tracking platform
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://docker.com/)
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Using Docker (Recommended)
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd medical
+git clone https://github.com/Pkowech/medtrackhub.git
+cd medtrackhub
 
 # Copy environment template
-cp .env.example .env
-# Edit .env with your configuration
+cp env.template .env
 
 # Start all services
 docker-compose up -d
 
 # Check service health
-./scripts/health-check.sh
+pwsh scripts/health-check.ps1
 ```
 
 ### Manual Setup
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start development environment
-npm run dev:all
+pnpm run dev
 ```
+
+## 🚀 Features
+
+### 🔐 Authentication & Security
+- **JWT Authentication** with refresh tokens and secure session management
+- **Role-based Access Control** (Student, Instructor, Admin, Attending Physician)
+- **Two-Factor Authentication** with TOTP support using Speakeasy
+- **Password Security** with Argon2 hashing
+- **Security Monitoring** with audit logging and threat detection
+
+### 📚 Learning Management
+- **Course Management** with hierarchical categories and enrollment tracking
+- **Learning Paths** with milestone-based progression
+- **Learning Goals** with SMART objectives and progress tracking
+- **Study Materials** with AWS S3 file upload support
+- **Interactive Quizzes** with multiple question types and instant feedback
+- **Progress Analytics** with detailed performance insights
+
+### 🏥 Clinical Education
+- **Clinical Case Studies** with complexity levels and specialty focus
+- **Patient Simulation** scenarios with diagnostic workflows
+- **Medical Knowledge Base** with evidence-based content
+- **Specialty-specific Learning** paths for different medical fields
+- **Assessment Tools** for clinical competency evaluation
+
+### 🤖 AI-Powered Features
+- **AI Tutoring** with Claude integration for personalized assistance
+- **Smart Recommendations** based on learning patterns and performance
+- **Performance Prediction** using advanced analytics algorithms
+- **Adaptive Learning Paths** with dynamic content adjustment
+- **Automated Study Plans** generated based on individual needs
+- **Content Suggestions** powered by machine learning
+
+### 📊 Analytics & Insights
+- **Learning Pattern Analysis** with Python-based ML algorithms
+- **Performance Metrics** with real-time progress tracking
+- **Study Habit Insights** and personalized recommendations
+- **Predictive Analytics** for learning outcome optimization
+- **Comprehensive Reporting** with exportable dashboards
+- **Collaborative Analytics** for peer comparison and group insights
+
+### 🔔 Communication & Collaboration
+- **Real-time Notifications** system with customizable preferences
+- **User Feedback** and rating system for continuous improvement
+- **Discussion Forums** and chat functionality
+- **Collaborative Study Groups** with shared resources
+- **Peer Learning** features and mentorship programs
 
 ## 📁 Project Structure
 
@@ -149,10 +195,13 @@ npm run dev:analytics
 npm run test:all
 
 # Build for production
-npm run build:all
+pnpm run build
 
 # Health check all services
-npm run health-check
+# On Windows:
+powershell -ExecutionPolicy Bypass -File scripts/health-check.ps1
+# On Unix/Linux:
+./scripts/health-check.sh
 ```
 
 ## 🐳 Docker Development
@@ -207,12 +256,18 @@ docker-compose logs -f
 
 ```bash
 # Check all services
+# On Windows:
+powershell -ExecutionPolicy Bypass -File scripts/health-check.ps1
+# On Unix/Linux:
 ./scripts/health-check.sh
 
 # Individual service checks
-node frontend/scripts/health-check.js
-node backend/scripts/health-check.js
-python backend/python_analytics/scripts/health-check.py
+# Frontend health check
+cd frontend && pnpm run health-check
+# Backend health check  
+cd backend && pnpm run health-check
+# Analytics health check
+cd backend/python_analytics && python -m uvicorn main:app --host 0.0.0.0 --port 5000 --reload
 ```
 
 ## 🧪 Testing
@@ -221,13 +276,13 @@ python backend/python_analytics/scripts/health-check.py
 
 ```bash
 # Run all tests
-npm run test:all
+pnpm run test
 
 # Frontend tests
-cd frontend && npm test
+cd frontend && pnpm test
 
 # Backend tests
-cd backend && npm run test:all
+cd backend && pnpm run test:all
 
 # Analytics tests
 cd backend/python_analytics && python -m pytest
@@ -237,13 +292,34 @@ cd backend/python_analytics && python -m pytest
 
 ```bash
 # Generate coverage reports
-npm run test:coverage
+pnpm run test:coverage
 ```
 
 ## 📚 API Documentation
 
-- **Backend API**: `http://localhost:3002/api/docs` (Swagger)
+### Interactive Documentation
+- **Backend API**: `http://localhost:3002/api/docs` (Swagger UI)
 - **Analytics API**: `http://localhost:5000/docs` (FastAPI docs)
+- **API JSON**: `http://localhost:3002/api/docs-json` (OpenAPI spec)
+
+### Documentation Files
+- **[API Documentation](backend/API_DOCUMENTATION.md)** - Comprehensive API reference
+- **[Environment Configuration](docs/ENVIRONMENT_CONFIGURATION.md)** - Environment setup guide
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment instructions
+- **[Docker Setup](docs/DOCKER_SETUP.md)** - Docker configuration guide
+- **[Contributing Guidelines](docs/CONTRIBUTING.md)** - Development guidelines
+- **[Relevant Files List](RELEVANT_FILES_LIST.md)** - Complete file structure overview
+
+### API Features
+- **RESTful Design** with consistent response formats
+- **JWT Authentication** with role-based access control
+- **Rate Limiting** and request throttling
+- **Input Validation** with detailed error messages
+- **Comprehensive Error Handling** with proper HTTP status codes
+- **Pagination Support** for list endpoints
+- **File Upload** capabilities with AWS S3 integration
+- **Real-time Features** with WebSocket support
+- **Health Monitoring** with detailed system status
 
 ## 🚀 Deployment
 

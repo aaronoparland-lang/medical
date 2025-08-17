@@ -1,75 +1,63 @@
-# frontend/Dockerfile
-FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS builder
-
+# Stage 1: Dependencies
+FROM node:20-alpine AS deps
 WORKDIR /app
 
-# Install security updates and required packages
-RUN apk update && apk upgrade && \
-    apk add --no-cache dumb-init && \
-    rm -rf /var/cache/apk/*
+# Install pnpm
+RUN npm install -g pnpm@8.15.0
 
-# Create non-root user for build process
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nextjs -u 1001
+# Copy package files
+COPY package.json ./
 
-# Copy package files with proper ownership
-COPY --chown=nextjs:nodejs package.json ./
-COPY --chown=nextjs:nodejs package-lock.json* ./
+# Install dependencies with pnpm
+RUN pnpm install --prod=false
 
-# Install all dependencies (including dev dependencies for build)
-RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+# Stage 2: Builder
+FROM node:20-alpine AS builder
+WORKDIR /app
 
-# Copy source code with proper ownership
-COPY --chown=nextjs:nodejs . .
+# Install pnpm
+RUN npm install -g pnpm@8.15.0
 
-# Set Docker build environment variable and build the application
+# Set Next.js telemetry to disabled and enable Docker build
+ENV NEXT_TELEMETRY_DISABLED=1
 ENV DOCKER_BUILD=true
-RUN npm run build
 
-# Production stage
-FROM node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 AS runner
+# Copy dependencies from deps stage
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
 
+# Build the Next.js application
+RUN pnpm run build
+
+# Stage 3: Runner
+FROM node:20-alpine AS runner
 WORKDIR /app
 
-# Install security updates and essential runtime dependencies
-RUN apk update && apk upgrade && \
-    apk add --no-cache \
-    dumb-init \
-    curl \
-    tini && \
-    rm -rf /var/cache/apk/*
+# Set production environment
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# Create non-root user for production
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nextjs -u 1001
+# Create non-root user
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
 
-# Set production environment variables
-ENV NODE_ENV=production \
-    PORT=3000 \
-    HOSTNAME="0.0.0.0" \
-    NEXT_TELEMETRY_DISABLED=1
-
-# Copy built application with proper ownership
+# Copy only the necessary files
+COPY --from=builder --chown=nextjs:nodejs /app/next.config.js ./
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Create necessary directories with proper permissions
-RUN mkdir -p /app/logs && \
-    chown -R nextjs:nodejs /app/logs
-
 # Switch to non-root user
 USER nextjs
 
-# Add health check with better error handling
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:${PORT}/api/health || curl -f http://localhost:${PORT}/ || exit 1
-
-# Expose the port
+# Set the proper port
 EXPOSE 3000
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
-# Use tini as init system for proper signal handling
-ENTRYPOINT ["tini", "--"]
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1
 
 # Start the application
 CMD ["node", "server.js"]

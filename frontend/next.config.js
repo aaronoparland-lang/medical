@@ -1,3 +1,4 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Enable standalone output for Docker deployment
@@ -13,9 +14,11 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
 
-  // Disable experimental features that cause HMR issues
+  // Configure experimental features for better stability
   experimental: {
-    turbo: undefined, // Disable Turbopack
+    serverActions: {
+      enabled: true
+    }
   },
   // Webpack configuration to handle problematic packages
   webpack: (config, { isServer }) => {

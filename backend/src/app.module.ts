@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import databaseConfig from './config/database.config';
+import redisConfig from './config/redis.config';
 import { CacheModule } from './cache/cache.module';
 import { RedisModule } from './redis/redis.module';
 import { AppController } from './app.controller';
@@ -37,7 +38,7 @@ import { LearningGoalsModule } from './modules/learning-goals/learning-goals.mod
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env', '../.env'],
-      load: [databaseConfig],
+      load: [databaseConfig, redisConfig],
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],

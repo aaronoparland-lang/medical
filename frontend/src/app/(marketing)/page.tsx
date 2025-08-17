@@ -28,10 +28,19 @@ export default function HomePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-700">
         <div className="text-center">
-          <Stethoscope className="h-12 w-12 text-blue-600 mx-auto mb-4 animate-pulse" />
-          <h1 className="text-2xl font-bold text-gray-900">Loading MedTrack Hub...</h1>
+          <div className="flex items-center space-x-4 mb-6">
+            <Stethoscope className="h-12 w-12 text-white animate-pulse" />
+            <Brain className="h-12 w-12 text-white/80 animate-pulse delay-100" />
+            <Heart className="h-12 w-12 text-white/60 animate-pulse delay-200" />
+            <Activity className="h-12 w-12 text-white/40 animate-pulse delay-300" />
+          </div>
+          <h1 className="text-3xl font-bold text-white">
+            Loading MedTrack Hub
+            <span className="animate-pulse">...</span>
+          </h1>
+          <p className="mt-2 text-blue-100">Your medical education journey begins here</p>
         </div>
       </div>
     );
@@ -39,33 +48,36 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
-
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-600/20 to-indigo-700/20 backdrop-blur-sm"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <div className="space-y-8">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
                 Transform Your Medical Education with
-                <span className="block text-blue-200">Intelligent Learning</span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-indigo-200 mt-2">
+                  AI-Powered Learning
+                </span>
               </h1>
-              <p className="text-lg sm:text-xl text-blue-100 mb-8 leading-relaxed">
-                Join thousands of medical students and professionals who are advancing their careers
-                with our comprehensive learning platform.
+              <p className="text-lg sm:text-xl text-blue-100 mb-8 leading-relaxed max-w-2xl">
+                Experience the future of medical education with our AI-powered platform. 
+                Personalized learning paths, real-time analytics, and expert guidance to 
+                accelerate your medical career.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/auth/register"
-                  className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center"
+                  className="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-blue-50 transition-all transform hover:scale-105 flex items-center justify-center shadow-lg"
                 >
                   Start Free Trial
                   <ArrowRight className="h-5 w-5 ml-2" />
                 </Link>
                 <Link
                   href="#features"
-                  className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/10 transition-all transform hover:scale-105 backdrop-blur-sm"
                 >
-                  Learn More
+                  Explore Features
                 </Link>
               </div>
             </div>

@@ -7,6 +7,7 @@ import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { ConfigService } from '@nestjs/config';
+import { DataSource } from 'typeorm';
 import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 
@@ -15,6 +16,19 @@ async function bootstrap() {
     logger: ['error', 'warn', 'log'],
     bufferLogs: true,
   });
+  
+  // Run database migrations on startup
+  try {
+    const dataSource = app.get(DataSource);
+    if (dataSource.isInitialized) {
+      console.log('🔄 Running database migrations...');
+      await dataSource.runMigrations();
+      console.log('✅ Database migrations completed successfully');
+    }
+  } catch (error) {
+    console.error('❌ Error running migrations:', error);
+    // Continue startup even if migrations fail
+  }
 
   // Global pipes with validation (production-optimized)
   app.useGlobalPipes(
@@ -59,6 +73,9 @@ async function bootstrap() {
     defaultVersion: '1',
   });
 
+  // Setup Swagger documentation
+  setupSwagger(app);
+
   // CORS configuration  // Enhanced CORS configuration
   app.enableCors({
     origin: process.env.ALLOWED_ORIGINS
@@ -86,18 +103,18 @@ async function bootstrap() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          styleSrc: ["'self'", "'unsafe-inline'"],
-          scriptSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", 'data:', 'https:'],
-          connectSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:"],
+          scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https:", "blob:"],
+          imgSrc: ["'self'", 'data:', 'https:', 'blob:'],
+          connectSrc: ["'self'", "https:", "wss:", "http:", "ws:"],
           fontSrc: ["'self'", 'https:', 'data:'],
           objectSrc: ["'none'"],
-          mediaSrc: ["'self'"],
-          frameSrc: ["'none'"],
+          mediaSrc: ["'self'", "https:"],
+          frameSrc: ["'self'", "https:"],
           formAction: ["'self'"],
-          workerSrc: ["'self'", 'blob:'],
+          workerSrc: ["'self'", 'blob:', "https:"],
           baseUri: ["'self'"],
-          manifestSrc: ["'self'"],
+          manifestSrc: ["'self'", "https:"],
         },
       },
       crossOriginEmbedderPolicy: true,

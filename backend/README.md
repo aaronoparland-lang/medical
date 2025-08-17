@@ -1,60 +1,130 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# MedTrack Hub Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+> Secure, scalable backend for medical education platform built with NestJS
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+[![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-11+-red.svg)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)](https://typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-blue.svg)](https://postgresql.org/)
+[![Redis](https://img.shields.io/badge/Redis-7+-red.svg)](https://redis.io/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Description
+## 🚀 Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### 🔐 Authentication & Security
+- **JWT Authentication** with refresh tokens and secure session management
+- **Role-based Access Control** (Student, Instructor, Admin, Attending Physician)
+- **Two-Factor Authentication** with TOTP support using Speakeasy
+- **Password Security** with Argon2 hashing
+- **Security Monitoring** with audit logging and threat detection
+- **Rate Limiting** and request throttling
 
-## Project setup
+### 📚 Learning Management
+- **Course Management** with hierarchical categories and enrollment tracking
+- **Learning Paths** with milestone-based progression
+- **Learning Goals** with SMART objectives and progress tracking
+- **Study Materials** with AWS S3 file upload support
+- **Interactive Quizzes** with multiple question types and instant feedback
+- **Progress Analytics** with detailed performance insights
+
+### 🏥 Clinical Education
+- **Clinical Case Studies** with complexity levels and specialty focus
+- **Patient Simulation** scenarios with diagnostic workflows
+- **Medical Knowledge Base** with evidence-based content
+- **Specialty-specific Learning** paths for different medical fields
+- **Assessment Tools** for clinical competency evaluation
+
+### 🤖 AI-Powered Features
+- **AI Tutoring** with Claude integration for personalized assistance
+- **Smart Recommendations** based on learning patterns and performance
+- **Performance Prediction** using advanced analytics algorithms
+- **Adaptive Learning Paths** with dynamic content adjustment
+- **Automated Study Plans** generated based on individual needs
+
+### 📊 Analytics & Insights
+- **Learning Pattern Analysis** with Python-based ML algorithms
+- **Performance Metrics** with real-time progress tracking
+- **Study Habit Insights** and personalized recommendations
+- **Predictive Analytics** for learning outcome optimization
+- **Comprehensive Reporting** with exportable dashboards
+
+### 🔔 Communication & Collaboration
+- **Real-time Notifications** system with customizable preferences
+- **User Feedback** and rating system for continuous improvement
+- **Discussion Forums** and chat functionality
+- **Collaborative Study Groups** with shared resources
+
+## 🛠️ Tech Stack
+
+- **Framework**: NestJS (Node.js)
+- **Language**: TypeScript
+- **Database**: PostgreSQL with TypeORM
+- **Cache**: Redis with ioredis
+- **Authentication**: JWT with Passport
+- **Password Hashing**: Argon2
+- **2FA**: Speakeasy (TOTP)
+- **File Storage**: AWS S3
+- **AI**: Anthropic Claude API
+- **Testing**: Jest (Unit, Integration, E2E)
+- **Documentation**: Swagger/OpenAPI
+- **Validation**: class-validator & class-transformer
+- **Rate Limiting**: @nestjs/throttler
+- **Health Checks**: @nestjs/terminus
+- **Containerization**: Docker
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 20+
+- PostgreSQL 15+
+- Redis 7+
+- pnpm (recommended) or npm
+
+### Installation
 
 ```bash
-$ pnpm install
+# Install dependencies
+pnpm install
+
+# Copy environment template
+cp .env.example .env
+# Edit .env with your configuration
 ```
 
-## Compile and run the project
+### Development
 
 ```bash
-# development
-$ pnpm run start
+# Start in development mode
+pnpm run start:dev
 
-# watch mode
-$ pnpm run start:dev
+# Start with debug mode
+pnpm run start:debug
 
-# production mode
-$ pnpm run start:prod
+# Build for production
+pnpm run build
+
+# Start production server
+pnpm run start:prod
 ```
 
-## Run tests
+### Testing
 
 ```bash
-# unit tests
-$ pnpm run test
+# Run unit tests
+pnpm run test
 
-# e2e tests
-$ pnpm run test:e2e
+# Run e2e tests
+pnpm run test:e2e
 
-# test coverage
-$ pnpm run test:cov
+# Run integration tests
+pnpm run test:integration
+
+# Run all tests
+pnpm run test:all
+
+# Generate test coverage
+pnpm run test:cov
 ```
 
 ## Deployment
