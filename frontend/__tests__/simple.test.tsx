@@ -1,4 +1,5 @@
-import { describe, expect, it } from '@jest/globals';
+// Vitest basic sanity test
+import { describe, expect, it } from 'vitest';
 
 describe('Simple Test', () => {
   it('should pass', () => {

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, jest, beforeAll, afterEach } from '@jest/globals';
+import { describe, expect, it, vi, beforeAll, afterEach } from 'vitest';
 // Import mock components instead of real Next.js components
 import MockHome from '../mocks/MockHome';
 import MockDashboard from '../mocks/MockDashboard';
@@ -10,11 +10,11 @@ import MockLoginPage from '../mocks/MockLoginPage';
 describe('App Integration Tests', () => {
   beforeAll(() => {
     // Mock fetch globally
-    global.fetch = jest.fn();
+    global.fetch = vi.fn();
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should render home page', () => {
@@ -23,7 +23,7 @@ describe('App Integration Tests', () => {
   });
 
   it('should handle login flow', async () => {
-    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+    (global.fetch as unknown as ReturnType<typeof vi.fn>).mockImplementationOnce(() =>
       Promise.resolve({
         ok: true,
         json: () => Promise.resolve({ access_token: 'test-token' }),
