@@ -40,7 +40,7 @@ pnpm run dev
 
 ### 🔐 Authentication & Security
 - **JWT Authentication** with refresh tokens and secure session management
-- **Role-based Access Control** (Student, Instructor, Admin, Attending Physician)
+- **Role-based Access Control** (Student, Instructor, Admin)
 - **Two-Factor Authentication** with TOTP support using Speakeasy
 - **Password Security** with Argon2 hashing
 - **Security Monitoring** with audit logging and threat detection
@@ -184,15 +184,15 @@ medical/
 
 ```bash
 # Start all services in development mode
-npm run dev:all
+pnpm run dev:all
 
 # Start individual services
-npm run dev:frontend
-npm run dev:backend
-npm run dev:analytics
+pnpm run dev:frontend
+pnpm run dev:backend
+pnpm run dev:analytics
 
 # Run tests
-npm run test:all
+pnpm run test:all
 
 # Build for production
 pnpm run build
