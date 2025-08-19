@@ -1,0 +1,10 @@
+import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+/**
+ * Merge conditional class names while resolving Tailwind CSS conflicts.
+ */
+export function cn(...inputs: unknown[]): string {
+  return twMerge(clsx(...inputs));
+}
+
