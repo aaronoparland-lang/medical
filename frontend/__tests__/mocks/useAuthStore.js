@@ -1,4 +1,5 @@
-export const useAuthStore = jest.fn(() => ({
+import { vi } from 'vitest';
+export const useAuthStore = vi.fn(() => ({
   user: {
     id: '1',
     name: 'Test User',
@@ -6,6 +7,6 @@ export const useAuthStore = jest.fn(() => ({
     role: 'student',
   },
   isAuthenticated: true,
-  login: jest.fn(),
-  logout: jest.fn(),
+  login: vi.fn(),
+  logout: vi.fn(),
 }));

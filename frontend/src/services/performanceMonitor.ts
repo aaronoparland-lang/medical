@@ -228,6 +228,14 @@ class PerformanceMonitor {
   getResourceMetrics(): ResourceMetric[] {
     return [...this.resourceMetrics];
   }
+
+  // Testing utility: clears all collected metrics
+  public resetAllMetrics(): void {
+    this.metrics = [];
+    this.pageLoadMetrics = [];
+    this.apiMetrics = [];
+    this.resourceMetrics = [];
+  }
 }
 
 export const performanceMonitor = PerformanceMonitor.getInstance();

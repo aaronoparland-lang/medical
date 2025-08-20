@@ -1,9 +1,10 @@
+import { vi } from 'vitest';
 export function useRouter() {
   return {
-    push: jest.fn(),
-    replace: jest.fn(),
-    back: jest.fn(),
-    forward: jest.fn(),
+    push: vi.fn(),
+    replace: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
   };
 }
 
